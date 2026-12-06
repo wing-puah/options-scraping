@@ -12,6 +12,10 @@ cover the ones that actually bite:
   * GitHub silently DROPS scheduled runs under load.
   * GitHub DISABLES scheduled workflows after 60 days with no repo commits.
   * A step exits 0 having done nothing (auth quietly returning empty).
+  * Compile Flow writes the WRONG file and never revisits it: the previous
+    session's trades under today's date (a pre-open or holiday scrape), or a
+    file frozen before the session's last snapshots landed. Every later stage
+    then enriches it without complaint.
 
 So this script asserts the EVIDENCE instead of the exit status: for every recent
 trading session, did each stage leave what it is supposed to leave, and is it as
@@ -65,6 +69,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 # The enrichment-coverage helpers live beside the enrichers, in scripts/collector/daily/.
 sys.path.insert(0, str(ROOT / "scripts" / "collector" / "daily"))
 
+from lib.csv_utils import COMPILED_PRIOR_SHARE  # noqa: E402 — needs ROOT on sys.path
+
 log = logging.getLogger("check_pipeline")
 
 CONFIG_PATH = ROOT / "config" / "pipeline-health.yml"
@@ -76,9 +82,13 @@ EXIT_USAGE = 2        # bad config / bad arguments
 EXIT_UNGROUNDED = 3   # could not reach yfinance or Drive — never reported as a pass
 
 OK, MISSING, PARTIAL, NOT_DUE, UNKNOWN = "ok", "MISSING", "PARTIAL", "not-due", "UNKNOWN"
-FAILING = (MISSING, PARTIAL, UNKNOWN)
+# A compiled file that exists and is full of the WRONG session's trades. Kept
+# apart from PARTIAL because the repair differs: a partial file is topped up, a
+# stale one is thrown away.
+STALE = "STALE"
+FAILING = (MISSING, PARTIAL, STALE, UNKNOWN)
 
-_GLYPH = {OK: "ok", MISSING: "MISS", PARTIAL: "PART", NOT_DUE: "-", UNKNOWN: "?"}
+_GLYPH = {OK: "ok", MISSING: "MISS", PARTIAL: "PART", STALE: "STALE", NOT_DUE: "-", UNKNOWN: "?"}
 
 # GitHub renders at most 10 annotations per step; past that they vanish silently.
 MAX_ANNOTATIONS = 10
@@ -92,6 +102,14 @@ MAX_ANNOTATIONS = 10
 # floor is deliberately generous: it exists to catch a corpse, not to flag a
 # volume regression (that would need its own, separately tuned gate).
 MIN_PREFIX_ROWS = 20
+
+# How much of a session must be sitting uncompiled in raw snapshots before the
+# compile counts as PARTIAL. The repair is a recompile that drops every
+# enrichment column and costs ~90 minutes of re-scraping per date, so this is
+# set to catch a file frozen part-way through the session (2026-11-30: 30% of
+# the day missing), not a backup scrape that landed after the compile with a
+# handful of after-close prints. Measured against the compiled file's own size.
+MIN_UNCOMPILED_SHARE = 0.05
 
 
 class StageSpec(NamedTuple):
@@ -199,6 +217,40 @@ def _judge(stage: StageSpec, session: str, state: dict) -> Finding:
         if missing:
             return Finding(stage.name, session, MISSING,
                            f"no compiled file for {', '.join(missing)}")
+        # A compiled file EXISTING is the weakest possible evidence: once one is
+        # there, `compile_flow.py --skip-existing` never looks at the date again,
+        # so a wrong file is permanent and every downstream stage enriches it
+        # happily. Two ways it has been wrong (both 2026-12-06), judged only when
+        # collect_state gathered the fact — an absent entry means "not measured",
+        # never "failed".
+        #
+        # (1) It holds the PREVIOUS session's trades: compiled from a snapshot
+        #     taken before the open or on a holiday.
+        #     The bar is COMPILED_PRIOR_SHARE, not the per-snapshot one: a
+        #     single stale snapshot among genuine ones taints well under half
+        #     the file, and a genuine file measures zero.
+        shares = state.get("prior_share", {}).get(session, {})
+        stale = [(p, *shares[p]) for p in stage.prefixes
+                 if p in shares and shares[p][0] >= COMPILED_PRIOR_SHARE]
+        if stale:
+            return Finding(stage.name, session, STALE, "; ".join(
+                f"{p}: {share:.0%} of rows are {prior}'s trades" for p, share, prior in stale)
+                + " — rebuild it from this session's snapshots, or trash it if none are genuine")
+        # (2) It was compiled before the session's last snapshots landed, so
+        #     trades sit in raw files that will never be folded in. Judged on
+        #     the share of the session that is missing — see MIN_UNCOMPILED_SHARE.
+        left = state.get("uncompiled", {}).get(session, {})
+        late = [(p, *left[p]) for p in stage.prefixes if left.get(p, (0, 0, 0))[0] > 0]
+        short = [(p, n, k) for p, n, k, total in late
+                 if total == 0 or n / total >= MIN_UNCOMPILED_SHARE]
+        if short:
+            return Finding(stage.name, session, PARTIAL, "; ".join(
+                f"{p}: {n} trade(s) in {k} snapshot(s) never compiled" for p, n, k in short)
+                + " — re-run compile_flow.py --date for it, then re-enrich")
+        if late:
+            return Finding(stage.name, session, OK, "compiled; " + ", ".join(
+                f"{p} lacks {n} late trade(s)" for p, n, _k, _t in late)
+                + f" (under the {MIN_UNCOMPILED_SHARE:.0%} floor)")
         return Finding(stage.name, session, OK, "compiled")
 
     if stage.kind == "enrichment":
@@ -385,11 +437,79 @@ def _commit_age_days(as_of: date) -> int | None:
     return (as_of - committed).days
 
 
+def _compile_integrity(client, flow: dict, sessions: list[str], prefixes: list[str],
+                       compiled_rows: dict) -> tuple[dict, dict]:
+    """`(prior_share, uncompiled)` — is each session's compiled file the right one?
+
+    ``prior_share[session][prefix] = (share, prior_date)``: the share of the
+    compiled file's trades that also sit in the newest EARLIER compiled file. A
+    genuine session scores 0.0; see lib.csv_utils (Trap B) for the measurement.
+
+    ``uncompiled[session][prefix] = (missing_trades, snapshots, compiled_trades)``:
+    trades in the session's live raw snapshots that the compiled file lacks,
+    beside the compiled file's own size. Stale snapshots and the prior session's
+    rows are left out, since compile_flow rightly never folds those in. In the
+    steady state gc_flow has trashed every raw, so this costs no downloads.
+
+    `compiled_rows` is `{(date, prefix): rows}` already downloaded by the caller;
+    anything else needed (normally one prior file per prefix) is fetched here.
+    """
+    from datetime import date as _date
+    from lib.csv_utils import (identity_keys, normalize_flow_rows, parse_csv,
+                               stale_snapshot_reason)
+    from compile_flow import compiled_name, snapshot_hhmm
+    from enrich_oi import _source_file
+
+    keys_cache: dict[tuple[str, str], set | None] = {}
+
+    def compiled_keys(d: str, prefix: str) -> set | None:
+        if (d, prefix) not in keys_cache:
+            rows = compiled_rows.get((d, prefix))
+            if rows is None:
+                file_id, file_name = _source_file(client, prefix, d)
+                rows = (parse_csv(client.download(file_id, name=file_name))
+                        if file_id and file_name == compiled_name(prefix, d) else None)
+            keys_cache[(d, prefix)] = None if rows is None else identity_keys(rows)
+        return keys_cache[(d, prefix)]
+
+    prior_share: dict[str, dict] = {}
+    uncompiled: dict[str, dict] = {}
+    for session in sessions:
+        for prefix in prefixes:
+            entry = flow.get(session, {}).get(prefix, {})
+            if not entry.get("compiled"):
+                continue
+            keys = compiled_keys(session, prefix)
+            if keys is None:
+                continue
+            earlier = [d for d in flow if d < session and flow[d].get(prefix, {}).get("compiled")]
+            prior_date = max(earlier) if earlier else None
+            prior_keys = (compiled_keys(prior_date, prefix) if prior_date else None) or set()
+            if prior_date and keys:
+                prior_share.setdefault(session, {})[prefix] = (
+                    len(keys & prior_keys) / len(keys), prior_date)
+            if entry.get("snapshots", 0) > 0:
+                fresh_rows: list[dict] = []
+                n_fresh = 0
+                for f in client.list_files_for_date(prefix, session):
+                    snap = normalize_flow_rows(
+                        parse_csv(client.download(f["id"], name=f["name"])),
+                        _date.fromisoformat(session))
+                    if stale_snapshot_reason(snapshot_hhmm(f["name"]), snap,
+                                             prior_keys, prior_date):
+                        continue
+                    fresh_rows.extend(snap)
+                    n_fresh += 1
+                uncompiled.setdefault(session, {})[prefix] = (
+                    len(identity_keys(fresh_rows) - keys - prior_keys), n_fresh, len(keys))
+    return prior_share, uncompiled
+
+
 def collect_state(client, stages, sessions: list[str]) -> dict:
     """Fetch every fact `evaluate()` needs. All Drive/Sheets I/O happens here."""
     from lib import sheets_client
     from lib.csv_utils import parse_csv
-    from compile_flow import FLOW_PREFIXES
+    from compile_flow import FLOW_PREFIXES, compiled_name
     from enrich_oi import _source_file
     from update_enrich_logs import _check_cp, _iv_fields, _oi_fields, _price_fields
 
@@ -412,6 +532,9 @@ def collect_state(client, stages, sessions: list[str]) -> dict:
     enrich: dict[str, dict] = {}
     counterpart: dict[str, tuple[int, int] | None] = {}
     flow_rows: dict[str, dict[str, int]] = {}
+    # Compiled files this loop downloads anyway, kept so the compile-integrity
+    # check below does not fetch them a second time.
+    compiled_rows: dict[tuple[str, str], list[dict]] = {}
     for session in sessions:
         row_counts: dict[str, int] = {}
         if needs_enrich:
@@ -423,6 +546,8 @@ def collect_state(client, stages, sessions: list[str]) -> dict:
                     continue
                 rows = parse_csv(client.download(file_id, name=file_name))
                 row_counts[prefix] = len(rows)
+                if file_name == compiled_name(prefix, session):
+                    compiled_rows[(session, prefix)] = rows
                 cov: dict[str, tuple[int, int] | None] = {}
                 if "oi" in needs_enrich:
                     f = _oi_fields(rows)
@@ -464,8 +589,13 @@ def collect_state(client, stages, sessions: list[str]) -> dict:
         except Exception as e:                               # noqa: BLE001
             log.warning("Could not read %s: %s", BASELINE_TAB, e)
 
+    compile_prefixes = sorted({p for s in stages if s.kind == "compiled_present"
+                               for p in s.prefixes})
+    prior_share, uncompiled = _compile_integrity(client, flow, sessions, compile_prefixes,
+                                                 compiled_rows)
+
     return {"flow": flow, "enrich": enrich, "counterpart": counterpart, "baseline": baseline,
-            "flow_rows": flow_rows}
+            "flow_rows": flow_rows, "prior_share": prior_share, "uncompiled": uncompiled}
 
 
 def main() -> int:

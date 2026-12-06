@@ -81,10 +81,15 @@ scripts/                    ← entry points, each maps to a workflow step
                               deduped CSV per type (trade-identity dedup) →
                               {prefix}-{YYYYMMDD}-compiled.csv in Drive. NOTE: a compile re-run
                               regenerates the file and DROPS every enrichment column; the next
-                              enrichment --backfill restores them
+                              enrichment --backfill restores them. Leaves STALE snapshots out
+                              (the prior session's tape under today's date) and, under
+                              --skip-existing, will not compile a session that is still open
+                              — see §The wrong-compile trap
   gc_flow.py                — garbage-collect raw snapshots: re-verifies every raw trade is in
                               the compiled file, then trashes the raws (recoverable). --all
                               sweeps all compiled dates. Daily after compile (GitHub Actions).
+                              A STALE snapshot is trashed first, on its own evidence, with or
+                              without a compiled file.
                               Second pass, for the unusual sections (nothing compiles those):
                               keeps the day's RICHEST snapshot and trashes the extras —
                               a thinning pass, no coverage proof; --skip-unusual turns it off
@@ -433,6 +438,80 @@ holiday rows.
 they are verified present in the compiled file. For any past session `snapshots == 0` is the
 HEALTHY steady state, so the `flow_present` check accepts a compiled file in their place.
 Counting snapshots would fail on every historical date.
+
+### The wrong-compile trap
+
+A compiled file that EXISTS is weak evidence. `compile_flow.py --skip-existing` never revisits
+a compiled date, so a wrong file is permanent, and every enricher fills it in without
+complaint. Found 2026-12-06, after the watchdog had reported all four dates `ok`:
+
+| Date | What the compiled file held | Cause |
+|---|---|---|
+| 2026-11-26 | 11-25's trades (500 of 500 rows) | A scrape on a holiday |
+| 2026-12-02 | 12-01's trades (475 of 500 rows) | A scrape at 06:56 ET, before the open |
+| 2026-12-04 | 12-03's trades | A 04:00 ET scrape, compiled by a cron delivered 13 hours late |
+| 2026-11-30 | The session to 12:42 ET only | A 23:08 ET snapshot landed after the compile |
+
+The first three share one cause. Barchart's LIVE flow page shows the previous session's tape
+until the next session prints, and the scraper files a snapshot under the date it ran on.
+The scraper's own staleness guard (Trap A in `lib/csv_utils.py`) passes such a payload: its
+expiries are near-dated and its SPY price is plausible.
+
+Three layers now cover it. All three use one predicate, `lib.csv_utils.stale_snapshot_reason`.
+
+- **`compile_flow.py` leaves stale snapshots out.** A snapshot is stale when it was taken
+  before 09:30 ET, or when at least half its trades are already in the newest earlier
+  compiled file. A date whose snapshots are all stale compiles to nothing. A snapshot that
+  passes can still carry a few of yesterday's rows (one from the first minutes of a
+  session); those are dropped row by row with the same identity match.
+- **`compile_flow.py --skip-existing` will not compile an open session.** Today's date is
+  held until the regular close (`COMPILE_AFTER_ET`). Both callers clear it when on time:
+  the Compile Flow cron fires after the close, and the laptop pacemaker compiles after its
+  last flow scrape. Only a late-delivered cron that has drifted into the next session is
+  held. A hand-run compile
+  without the flag is still allowed and logs a warning.
+- **`gc_flow.py` trashes a stale snapshot on its own evidence.** It re-reads both sides from
+  Drive. Without this the stale rows would fail the subset check forever and keep the
+  genuine raws beside them alive. With no compiled file for a date, readers
+  (`download_for_date`) fall back to the newest raw snapshot, so a stale one left in a
+  holiday folder would still be read as that date's flow. The sweep therefore covers dates
+  that have a raw snapshot and no compiled file. Under `--last N` those ride along beside
+  the N newest compiled dates and never take one of the N places (`flow_sweep_dates`).
+
+**Known loss.** A stale snapshot is about 95% to 98% a copy of the prior compiled file. The
+rest are the prior session's after-close prints, which that session's own snapshots missed
+(25 rows on 2026-12-02). Trashing the snapshot drops them. They are recoverable from Drive
+trash for about 30 days, and nothing folds them back into the prior date.
+
+The half-share threshold is not a tuning knob, because the two populations do not overlap.
+The measurement is in `lib/csv_utils.py` (Trap B):
+
+| What was compared with the prior compiled file | Share of trades in common |
+|---|---|
+| A genuine day (30 consecutive session pairs to 2026-12-04) | 0.0% |
+| The three stale files | 95% to 100% |
+
+The pre-open rule exists for one case the content check cannot see: a prior session that
+was never scraped leaves nothing to match.
+
+The watchdog's `compile` stage then asserts the file is the RIGHT one, not merely present
+(`_compile_integrity`, gathered in `collect_state`):
+
+- **`STALE`** — at least 2% of the compiled file's trades are the prior compiled date's
+  (`COMPILED_PRIOR_SHARE`). The bar is far below the per-snapshot one because a single stale
+  snapshot among genuine ones taints well under half the file. Repair: rebuild the file from
+  that session's snapshots, or trash it if none are genuine.
+- **`PARTIAL`** — live raw snapshots hold trades the compiled file lacks, worth at least 5%
+  of the file (`MIN_UNCOMPILED_SHARE`). Repair: re-run `compile_flow.py --date D`, then
+  re-enrich. It counts missing TRADES, never snapshots: raws that are fully compiled but not
+  yet collected are healthy. Below the floor the stage stays `ok` and its detail names the
+  count, because the repair costs a full re-enrichment and a backup scrape that lands after
+  the compile adds only a handful of after-close prints.
+
+The late-snapshot case (2026-11-30) is detected, not prevented. Healing it needs a recompile
+that keeps the enrichment columns, which does not exist yet. If the morning raws were already
+collected, restore them from Drive trash before recompiling, or the recompile will hold only
+the late snapshot's rows.
 
 ### Structure
 
@@ -1800,11 +1879,14 @@ python3 scripts/compile_flow.py                      # today (ET)
 python3 scripts/compile_flow.py --date 2026-06-09
 python3 scripts/compile_flow.py --start 2026-06-09 --end 2026-06-13   # weekdays in range
 python3 scripts/compile_flow.py --date 2026-06-09 --dry-run   # report dup counts, no upload
+python3 scripts/compile_flow.py --start D1 --end D2 --skip-existing   # what CI runs: never
+                                                      # recompiles a date, never compiles an open session
 
 # Garbage-collect raw snapshots once verified-present in their compiled file (→ Drive trash)
 python3 scripts/gc_flow.py                            # today (ET)
-python3 scripts/gc_flow.py --last 3                  # the 3 most recent compiled dates (what CI runs)
-python3 scripts/gc_flow.py --all                     # sweep every compiled date
+python3 scripts/gc_flow.py --last 3                  # the 3 most recent dates with a compiled file
+                                                      # or a raw flow snapshot (what CI runs)
+python3 scripts/gc_flow.py --all                     # sweep every such date
 python3 scripts/gc_flow.py --all --dry-run           # report what would be trashed
 python3 scripts/gc_flow.py --all --skip-unusual      # flow pass only, no unusual thinning
 

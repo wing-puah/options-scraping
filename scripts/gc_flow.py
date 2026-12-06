@@ -17,6 +17,17 @@ Only when all three hold are the raw snapshots moved to Drive trash (recoverable
 independent of whatever compile_flow.py did and is safe to re-run: a date whose
 raws are already trashed simply has nothing left to collect.
 
+STALE snapshots are the one exception to "verified in the compiled file", and
+they are judged first. A scrape taken before the open or on a holiday holds the
+PREVIOUS session's tape under today's date (lib.csv_utils.stale_snapshot_reason,
+re-evaluated here from Drive, not taken on compile_flow's word). compile_flow
+leaves such a snapshot out, so it can never appear in this date's compiled file;
+left alone it would fail the subset check forever and keep every genuine raw
+beside it alive too. It is also not harmless where it sits: with no compiled
+file for the date, readers fall back to the newest raw snapshot. So a stale
+snapshot is trashed on its own evidence, compiled file or not, and the subset
+check then runs on what remains.
+
 The UNUSUAL sections (`unusual-stocks`, `unusual-etfs`) have no compiled file —
 nothing compiles them, so the verified-subset check above cannot apply. They get
 their own, separate pass: a day's unusual snapshots are the same cumulative
@@ -49,9 +60,10 @@ load_dotenv(Path(__file__).parent.parent / ".env")
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lib.logger import setup_logging
-from lib.csv_utils import normalize_flow_rows, parse_csv
+from lib.csv_utils import identity_keys, normalize_flow_rows, parse_csv, stale_snapshot_reason
 from lib.drive_client import SNAPSHOT, classify_flow_name, get_drive_client, trading_day
-from compile_flow import DEDUP_KEY, FLOW_PREFIXES, compiled_name
+from compile_flow import (FLOW_PREFIXES, compiled_name, prior_compiled_keys,
+                          snapshot_hhmm)
 
 log = logging.getLogger("gc_flow")
 
@@ -59,11 +71,6 @@ log = logging.getLogger("gc_flow")
 # rather than appended to it: nothing compiles these, so they are collected by
 # the keep-the-richest pass below, never by the verified-subset one.
 UNUSUAL_PREFIXES = ["unusual-stocks", "unusual-etfs"]
-
-
-def _identity_keys(rows: list[dict]) -> set[tuple]:
-    """Trade-identity key set for a batch of flow rows (same key compile_flow dedups on)."""
-    return {tuple(r.get(c, "") for c in DEDUP_KEY) for r in rows}
 
 
 def _compiled_id(client, prefix: str, date_str: str) -> str | None:
@@ -75,53 +82,81 @@ def _compiled_id(client, prefix: str, date_str: str) -> str | None:
     return None
 
 
-def gc_prefix(client, prefix: str, date_str: str, dry_run: bool = False) -> dict:
-    """Verify the compile for one type/date, then trash its raw snapshots.
+def gc_prefix(client, prefix: str, date_str: str, dry_run: bool = False,
+              folders: dict[str, str] | None = None) -> dict:
+    """Trash one type/date's stale snapshots, then verify the compile and trash the rest.
 
-    Returns a stats dict with a ``status`` describing the outcome:
+    Returns a stats dict. ``stale`` counts the snapshots found to hold the prior
+    session's tape (trashed on that evidence alone; 0 trashed if dry-run), and
+    ``status`` describes what happened to the genuine ones:
       no-raw          — nothing left to collect (already clean)
-      no-compiled     — compiled file missing; raws kept
-      empty-compiled  — compiled file present but parsed to 0 rows; raws kept
-      incomplete      — compiled file is missing some raw trades; raws kept
+      stale-only      — every snapshot was stale; there was nothing genuine to verify
+      no-compiled     — compiled file missing; genuine raws kept
+      empty-compiled  — compiled file present but parsed to 0 rows; genuine raws kept
+      incomplete      — compiled file is missing some raw trades; genuine raws kept
       trashed         — verified, raws moved to trash (0 if dry-run)
     """
+    base = {"prefix": prefix, "date": date_str}
     raws = client.list_files_for_date(prefix, date_str)
     if not raws:
         log.info("%s %s: no raw snapshots — already clean", prefix, date_str)
-        return {"prefix": prefix, "date": date_str, "status": "no-raw", "raw": 0, "trashed": 0}
+        return {**base, "status": "no-raw", "raw": 0, "stale": 0, "trashed": 0}
+
+    prior_date, prior_keys = prior_compiled_keys(client, prefix, date_str, folders)
+    trade_date = date.fromisoformat(date_str)
+    fresh: list[dict] = []
+    fresh_rows: list[dict] = []
+    stale: list[dict] = []
+    for f in raws:
+        snap = normalize_flow_rows(parse_csv(client.download(f["id"], name=f["name"])),
+                                   trade_date)
+        reason = stale_snapshot_reason(snapshot_hhmm(f["name"]), snap, prior_keys, prior_date)
+        if reason:
+            stale.append(f)
+            log.warning("%s %s: stale snapshot '%s' — %s%s", prefix, date_str, f["name"], reason,
+                        " (would trash, dry-run)" if dry_run else " — trashing")
+            if not dry_run:
+                client.trash(f["id"])
+        else:
+            fresh.append(f)
+            fresh_rows.extend(snap)
+
+    n_stale = len(stale)
+    stale_trashed = 0 if dry_run else n_stale
+    base = {**base, "raw": len(raws), "stale": n_stale}
+    if not fresh:
+        return {**base, "status": "stale-only", "trashed": stale_trashed}
 
     compiled_id = _compiled_id(client, prefix, date_str)
     if not compiled_id:
-        log.warning("%s %s: no compiled file — keeping %d raw snapshot(s)", prefix, date_str, len(raws))
-        return {"prefix": prefix, "date": date_str, "status": "no-compiled", "raw": len(raws), "trashed": 0}
+        log.warning("%s %s: no compiled file — keeping %d raw snapshot(s)", prefix, date_str, len(fresh))
+        return {**base, "status": "no-compiled", "trashed": stale_trashed}
 
     compiled_rows = parse_csv(client.download(compiled_id, name=compiled_name(prefix, date_str)))
     if not compiled_rows:
-        log.warning("%s %s: compiled file is empty — keeping %d raw snapshot(s)", prefix, date_str, len(raws))
-        return {"prefix": prefix, "date": date_str, "status": "empty-compiled", "raw": len(raws), "trashed": 0}
+        log.warning("%s %s: compiled file is empty — keeping %d raw snapshot(s)", prefix, date_str, len(fresh))
+        return {**base, "status": "empty-compiled", "trashed": stale_trashed}
 
-    raw_rows: list[dict] = []
-    for f in raws:
-        raw_rows.extend(parse_csv(client.download(f["id"], name=f["name"])))
-    raw_rows = normalize_flow_rows(raw_rows, date.fromisoformat(date_str))
-
-    missing = _identity_keys(raw_rows) - _identity_keys(compiled_rows)
+    # prior_keys comes off too: compile_flow drops the prior session's rows from
+    # a genuine snapshot one by one, so their absence from the compiled file is
+    # the compile being right, not incomplete.
+    missing = identity_keys(fresh_rows) - identity_keys(compiled_rows) - prior_keys
     if missing:
         log.warning(
             "%s %s: compiled file is missing %d raw trade(s) — keeping %d raw snapshot(s)",
-            prefix, date_str, len(missing), len(raws),
+            prefix, date_str, len(missing), len(fresh),
         )
-        return {"prefix": prefix, "date": date_str, "status": "incomplete", "raw": len(raws), "trashed": 0}
+        return {**base, "status": "incomplete", "trashed": stale_trashed}
 
     if dry_run:
-        log.info("%s %s: verified — would trash %d raw snapshot(s) (dry-run)", prefix, date_str, len(raws))
-        return {"prefix": prefix, "date": date_str, "status": "trashed", "raw": len(raws), "trashed": 0}
+        log.info("%s %s: verified — would trash %d raw snapshot(s) (dry-run)", prefix, date_str, len(fresh))
+        return {**base, "status": "trashed", "trashed": 0}
 
-    for f in raws:
+    for f in fresh:
         client.trash(f["id"])
         log.info("%s %s: trashed raw snapshot '%s'", prefix, date_str, f["name"])
-    log.info("%s %s: verified — trashed %d raw snapshot(s)", prefix, date_str, len(raws))
-    return {"prefix": prefix, "date": date_str, "status": "trashed", "raw": len(raws), "trashed": len(raws)}
+    log.info("%s %s: verified — trashed %d raw snapshot(s)", prefix, date_str, len(fresh))
+    return {**base, "status": "trashed", "trashed": stale_trashed + len(fresh)}
 
 
 def gc_unusual_prefix(client, prefix: str, date_str: str, dry_run: bool = False) -> dict:
@@ -191,18 +226,43 @@ def _dates_with_compiled(client, prefix: str) -> set[str]:
     return out
 
 
-def _dates_with_snapshots(client, prefix: str) -> set[str]:
-    """Every trading date that has at least two raw snapshots for prefix in Drive.
+def _dates_with_snapshots(client, prefix: str, min_count: int = 2) -> set[str]:
+    """Every trading date that has at least `min_count` raw snapshots for prefix in Drive.
 
-    Dates with one snapshot are skipped: there is nothing extra to trash, so
-    listing them would only cost the sweep a Drive round-trip per date.
+    The unusual pass uses the default of two: with one snapshot there is nothing
+    extra to trash, so listing that date would only cost the sweep a Drive
+    round-trip. The flow pass asks for one, because a single stale snapshot on a
+    date nothing compiled (a holiday) is exactly what it has to find.
     """
     seen: dict[str, int] = {}
     for f in client.list_files(prefix):
         parsed = classify_flow_name(f["name"], prefix)
         if parsed and parsed[1] == SNAPSHOT:
             seen[parsed[0]] = seen.get(parsed[0], 0) + 1
-    return {d for d, n in seen.items() if n > 1}
+    return {d for d, n in seen.items() if n >= min_count}
+
+
+def flow_sweep_dates(compiled: set[str], with_snapshots: set[str],
+                     last: int | None = None) -> list[str]:
+    """Which dates the flow pass sweeps, oldest first. Pure.
+
+    A date qualifies by having a compiled file to verify against, or by having a
+    raw snapshot and NO compiled file — the shape a holiday scrape leaves, which
+    is where a stale snapshot would otherwise sit forever and be read as that
+    date's flow.
+
+    `last` bounds the sweep to the N most recent COMPILED dates, exactly as
+    before, so a missed run still heals across the same N sessions. Raw-only
+    dates ride along when they fall inside or after that window; they never take
+    one of its N places.
+    """
+    by_compile = sorted(compiled)
+    raw_only = with_snapshots - compiled
+    if last is None:
+        return sorted(compiled | raw_only)
+    window = by_compile[-last:]
+    floor = window[0] if window else ""
+    return sorted(set(window) | {d for d in raw_only if d > floor})
 
 
 def main() -> None:
@@ -232,38 +292,48 @@ def main() -> None:
     client = get_drive_client()
 
     # The two passes sweep DIFFERENT date sets: a flow date qualifies by having a
-    # compiled file to verify against, an unusual date by having extras to thin.
+    # compiled file to verify against OR a raw snapshot that may be stale (a
+    # holiday scrape leaves snapshots and no compiled file), an unusual date by
+    # having extras to thin.
     if args.all or args.last is not None:
-        dates = sorted({d for prefix in FLOW_PREFIXES for d in _dates_with_compiled(client, prefix)})
-        log.info("Sweep: %d date(s) with a compiled file", len(dates))
+        compiled = {d for prefix in FLOW_PREFIXES for d in _dates_with_compiled(client, prefix)}
+        with_snaps = {d for prefix in FLOW_PREFIXES
+                      for d in _dates_with_snapshots(client, prefix, min_count=1)}
+        dates = flow_sweep_dates(compiled, with_snaps, args.last)
+        log.info("Sweep: %d date(s) with a compiled file or raw flow snapshots", len(dates))
         unusual_dates = sorted(
             {d for prefix in UNUSUAL_PREFIXES for d in _dates_with_snapshots(client, prefix)}
         ) if not args.skip_unusual else []
         log.info("Sweep: %d date(s) with extra unusual snapshots", len(unusual_dates))
         if args.last is not None:
-            dates = dates[-args.last:]
             unusual_dates = unusual_dates[-args.last:]
-            log.info("Bounded to the %d most recent: %s", len(dates), ", ".join(dates))
+            log.info("Bounded to the %d most recent compiled date(s), plus raw-only "
+                     "dates beside them: %s", args.last, ", ".join(dates))
     else:
         dates = [args.date or trading_day()]
         unusual_dates = [] if args.skip_unusual else list(dates)
     log.info("GC flow%s — %d date(s)", " (dry-run)" if args.dry_run else "", len(dates))
 
-    results = [gc_prefix(client, prefix, d, dry_run=args.dry_run)
+    folders = client.list_date_folders()
+    results = [gc_prefix(client, prefix, d, dry_run=args.dry_run, folders=folders)
                for d in dates for prefix in FLOW_PREFIXES]
     results += [gc_unusual_prefix(client, prefix, d, dry_run=args.dry_run)
                 for d in unusual_dates for prefix in UNUSUAL_PREFIXES]
 
     total_trashed = sum(r["trashed"] for r in results)
+    total_stale = sum(r.get("stale", 0) for r in results)
     kept = [r for r in results
             if r["status"] in ("no-compiled", "empty-compiled", "incomplete", "unreadable")]
     log.info(
-        "Done — %d raw snapshot(s) trashed; %d type/date(s) kept for failing verification",
-        total_trashed, len(kept),
+        "Done — %d raw snapshot(s) trashed (%d of them stale); "
+        "%d type/date(s) kept for failing verification",
+        total_trashed, total_stale if not args.dry_run else 0, len(kept),
     )
     for r in results:
         if r["raw"]:  # only report type/dates that had raw snapshots to consider
-            print(f"{r['date']}  {r['prefix']:<12} {r['status']:<14} raw={r['raw']:>3}  trashed={r['trashed']:>3}")
+            print(f"{r['date']}  {r['prefix']:<12} {r['status']:<14} raw={r['raw']:>3}  "
+                  f"trashed={r['trashed']:>3}"
+                  + (f"  stale={r['stale']}" if r.get("stale") else ""))
 
 
 if __name__ == "__main__":

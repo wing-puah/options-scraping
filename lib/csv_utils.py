@@ -30,6 +30,28 @@ _MAX_DTE = 1100           # ~3y; LEAPS exist, but not beyond this on flow tape
 _SPY_TOLERANCE = 0.03     # SPY Price~ vs that date's close
 _FALLBACK_ROWS = 500      # the fallback's row count — corroborating only
 
+# ── Trap B thresholds (see stale_snapshot_reason) ─────────────────────────────
+# The LIVE flow page keeps showing the previous session's tape until the next
+# session prints. A scrape taken before the open, or on a holiday, is therefore
+# filed under today's date while holding yesterday's trades. Trap A's checks all
+# pass on it (near-dated expiries, a plausible SPY price), so it needs its own.
+#
+# MEASURED 2026-12-06 (stocks-flow and etfs-flow, 2026-10-20 → 2026-12-04, 30
+# consecutive session pairs): a genuine day shares 0.0% of its trade identities with the
+# prior session's compiled file — the identity carries the time to the second,
+# so a coincidence across sessions essentially cannot happen. The stale ones
+# shared 95.0% (2026-12-02 06:56), 97.8% (2026-12-04 04:00) and 100% (2026-11-26,
+# a holiday). The gap is so wide that the threshold is not a tuning knob: it only
+# has to sit above 0 and below the stale share, which the after-close prints the
+# prior day's last snapshot missed keep a little under 100%.
+PRIOR_SESSION_SHARE = 0.5
+SESSION_OPEN_HHMM = "0930"   # ET; a snapshot stamped earlier predates its session
+# The same question asked of a whole COMPILED file needs a far lower bar. One
+# stale snapshot folded in beside six genuine ones is only ~17-33% of the file,
+# well under the per-snapshot threshold, and it is just as wrong. A genuine file
+# measures 0.0%, so anything visibly above zero is contamination.
+COMPILED_PRIOR_SHARE = 0.02
+
 
 def parse_csv(raw: str) -> list[dict]:
     """Parse a Barchart-exported CSV, stopping at the 'Downloaded from' footer row."""
@@ -101,6 +123,65 @@ def flow_fingerprint(rows: list[dict]) -> str:
         digest.update("\x1f".join(str(row.get(c, "")) for c in DEDUP_KEY).encode())
         digest.update(b"\x1e")
     return digest.hexdigest()
+
+
+def identity_keys(rows: list[dict]) -> set[tuple]:
+    """Trade-identity key set for a batch of flow rows (the key compile dedups on)."""
+    return {tuple(r.get(c, "") for c in DEDUP_KEY) for r in rows}
+
+
+def prior_session_share(rows: list[dict], prior_keys: set[tuple]) -> float:
+    """Share of `rows`' distinct trades that already sit in the prior session's file.
+
+    Rows must be normalized first (normalize_flow_rows), so that `Expires` is
+    populated the same way on both sides. 0.0 when either side is empty: with
+    nothing to compare against there is no evidence of staleness.
+    """
+    keys = identity_keys(rows)
+    if not keys or not prior_keys:
+        return 0.0
+    return len(keys & prior_keys) / len(keys)
+
+
+def stale_snapshot_reason(hhmm: str | None, rows: list[dict], prior_keys: set[tuple],
+                          prior_date: str | None = None) -> str | None:
+    """Why a live snapshot is NOT its filename date's tape, or None when it is.
+
+    Two independent signals, either one sufficient:
+
+    * **pre-open** — the snapshot's own ET timestamp is before the session
+      opened, so it cannot hold that session's flow. Needs no other file, which
+      is what catches the case the content check cannot: a prior session that
+      was never scraped leaves nothing to compare against.
+    * **prior-session tape** — at least PRIOR_SESSION_SHARE of its trades are
+      already in the most recent earlier compiled file. This is the one that
+      catches a holiday or a weekend, where the timestamp looks unremarkable.
+
+    The returned string is for a log line. Callers must treat any non-None
+    value as "exclude this whole snapshot": the few rows that do not match are
+    the prior session's late prints, not this session's trades.
+    """
+    if hhmm is not None and hhmm < SESSION_OPEN_HHMM:
+        return f"taken {hhmm[:2]}:{hhmm[2:]} ET, before the {SESSION_OPEN_HHMM[:2]}:{SESSION_OPEN_HHMM[2:]} open"
+    share = prior_session_share(rows, prior_keys)
+    if share >= PRIOR_SESSION_SHARE:
+        return f"{share:.0%} of its trades are {prior_date or 'the prior session'}'s"
+    return None
+
+
+def drop_prior_rows(rows: list[dict], prior_keys: set[tuple]) -> tuple[list[dict], int]:
+    """`(rows without the prior session's trades, how many were dropped)`.
+
+    The row-level half of Trap B, for a snapshot that passed
+    stale_snapshot_reason but still carries some of yesterday's tape: one taken
+    in the first minutes of a session, before today's prints have pushed
+    yesterday's off the page. A genuine trade never matches (see the measurement
+    above), so this removes only what is provably not this session's.
+    """
+    if not prior_keys:
+        return rows, 0
+    kept = [r for r in rows if tuple(r.get(c, "") for c in DEDUP_KEY) not in prior_keys]
+    return kept, len(rows) - len(kept)
 
 
 def flow_staleness_report(rows: list[dict], target: date,
