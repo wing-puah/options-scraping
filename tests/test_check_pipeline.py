@@ -14,10 +14,13 @@ import pytest
 from datetime import datetime, timezone
 
 from check_pipeline import (
-    EXIT_GAP, EXIT_OK, MISSING, NOT_DUE, OK, PARTIAL,
-    HealthConfig, StageSpec, evaluate, load_config, settled_sessions, silence_gap,
-    summarise, CONFIG_PATH,
+    EXIT_GAP, EXIT_OK, MISSING, NOT_DUE, OK, PARTIAL, STALE,
+    HealthConfig, StageSpec, _compile_integrity, evaluate, load_config, settled_sessions,
+    silence_gap, summarise, CONFIG_PATH,
 )
+from compile_flow import compiled_name
+from lib.csv_utils import COMPILED_PRIOR_SHARE
+from tests.fake_flow_drive import FakeFlowDrive, flow_csv
 
 PREFIXES = ("etfs-flow", "stocks-flow")
 SESSIONS = ["2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20"]
@@ -231,6 +234,105 @@ def test_unknown_commit_age_does_not_alarm():
     """No git checkout is not evidence of a quiet repo."""
     assert summarise(evaluate(_healthy(), [SCRAPE], SESSIONS), SESSIONS,
                      "2026-08-20", 0, None, CFG)[0] == EXIT_OK
+
+
+# ── a compiled file that EXISTS but is the wrong file ───────────────────────
+#
+# `compile_flow.py --skip-existing` never revisits a compiled date, so a wrong
+# file is permanent and every enricher fills it in without complaint. Until
+# 2026-12-06 this stage only asked whether the file was there.
+
+def test_compiled_file_of_the_prior_sessions_trades_is_stale():
+    state = _healthy()
+    state["prior_share"] = {"2026-08-20": {"stocks-flow": (0.978, "2026-08-19"),
+                                           "etfs-flow": (0.0, "2026-08-19")}}
+    findings = evaluate(state, [COMPILE], SESSIONS)
+    assert _verdicts(findings, "compile")["2026-08-20"] == STALE
+    detail = next(f.detail for f in findings if f.verdict == STALE)
+    assert "stocks-flow" in detail and "2026-08-19" in detail and "etfs-flow" not in detail
+    code, report = summarise(findings, SESSIONS, "2026-08-20", 0, 3, CFG)
+    assert code == EXIT_GAP and "STALE" in report
+
+
+def test_one_stale_snapshot_among_genuine_ones_still_reads_stale():
+    # A 06:56 snapshot folded in beside six genuine ones is ~17% of the file:
+    # far under the per-snapshot threshold, and just as wrong.
+    state = _healthy()
+    state["prior_share"] = {"2026-08-20": {"stocks-flow": (0.17, "2026-08-19")}}
+    assert _verdicts(evaluate(state, [COMPILE], SESSIONS), "compile")["2026-08-20"] == STALE
+
+
+def test_stale_threshold_is_inclusive_and_a_genuine_day_is_quiet():
+    state = _healthy()
+    state["prior_share"] = {"2026-08-18": {"stocks-flow": (0.0, "2026-08-17")},
+                            "2026-08-19": {"stocks-flow": (COMPILED_PRIOR_SHARE, "2026-08-18")},
+                            "2026-08-20": {"stocks-flow": (0.001, "2026-08-19")}}
+    v = _verdicts(evaluate(state, [COMPILE], SESSIONS), "compile")
+    assert (v["2026-08-18"], v["2026-08-19"], v["2026-08-20"]) == (OK, STALE, OK)
+
+
+def test_trades_left_in_raw_snapshots_make_the_compile_partial():
+    # 2026-11-30: compiled at 12:42 ET's worth, then a 23:08 snapshot landed.
+    state = _healthy()
+    state["uncompiled"] = {"2026-08-20": {"stocks-flow": (340, 1, 1149)}}
+    findings = evaluate(state, [COMPILE], SESSIONS)
+    assert _verdicts(findings, "compile")["2026-08-20"] == PARTIAL
+    assert "340 trade(s) in 1 snapshot(s)" in next(
+        f.detail for f in findings if f.verdict == PARTIAL)
+
+
+def test_a_handful_of_after_close_prints_is_noted_not_alarmed():
+    # A backup scrape that lands after the compile. The repair costs a full
+    # re-enrichment, so it is reserved for a file missing a real share of the day.
+    state = _healthy()
+    state["uncompiled"] = {"2026-08-19": {"stocks-flow": (40, 1, 1000)},      # 4%
+                           "2026-08-20": {"stocks-flow": (50, 1, 1000)}}      # 5%: inclusive
+    findings = evaluate(state, [COMPILE], SESSIONS)
+    v = _verdicts(findings, "compile")
+    assert (v["2026-08-19"], v["2026-08-20"]) == (OK, PARTIAL)
+    assert "40 late trade(s)" in next(
+        f.detail for f in findings if f.session == "2026-08-19" and f.stage == "compile")
+
+
+def test_raw_snapshots_still_present_but_fully_compiled_are_not_a_gap():
+    # gc_flow simply has not run yet. Counting snapshots would cry wolf here;
+    # only a trade the compiled file lacks is a gap.
+    state = _healthy(snapshots=9)
+    state["uncompiled"] = {s: {p: (0, 9, 1200) for p in PREFIXES} for s in SESSIONS}
+    assert set(_verdicts(evaluate(state, [COMPILE], SESSIONS), "compile").values()) == {OK}
+
+
+def test_unmeasured_compile_integrity_is_not_a_failure():
+    # No "prior_share"/"uncompiled" facts at all (an older state, or a session
+    # whose files could not be resolved): absent means not measured.
+    assert set(_verdicts(evaluate(_healthy(), [COMPILE], SESSIONS), "compile").values()) == {OK}
+
+
+def test_compile_integrity_measures_both_faults_from_drive():
+    d0, d1, d2 = "2026-12-01", "2026-12-03", "2026-12-04"
+    tape0 = [("AAA", "10:00:00"), ("BBB", "11:00:00")]
+    tape1 = [("CCC", "10:00:00"), ("DDD", "11:00:00")]
+    drive = FakeFlowDrive({
+        d0: {compiled_name("stocks-flow", d0): flow_csv(*tape0)},
+        # Genuine, but compiled before its last snapshot: EEE is only in the raw.
+        d1: {compiled_name("stocks-flow", d1): flow_csv(*tape1),
+             "stocks-flow-20261203-0400.csv": flow_csv(*tape0),          # stale: ignored
+             "stocks-flow-20261203-2308.csv": flow_csv(*tape1, ("EEE", "15:00:00"))},
+        # Compiled from a re-export of d1's tape.
+        d2: {compiled_name("stocks-flow", d2): flow_csv(*tape1)},
+    })
+    flow = {d0: {"stocks-flow": {"compiled": True, "snapshots": 0}},
+            d1: {"stocks-flow": {"compiled": True, "snapshots": 2}},
+            d2: {"stocks-flow": {"compiled": True, "snapshots": 0}}}
+    prior_share, uncompiled = _compile_integrity(drive, flow, [d1, d2], ["stocks-flow"], {})
+    assert prior_share[d1]["stocks-flow"] == (0.0, d0)
+    assert prior_share[d2]["stocks-flow"] == (1.0, d1)
+    # EEE is missing; the stale 04:00 snapshot's AAA and BBB are not counted.
+    assert uncompiled == {d1: {"stocks-flow": (1, 1, 2)}}
+
+    state = {"flow": flow, "prior_share": prior_share, "uncompiled": uncompiled}
+    one_prefix = StageSpec("compile", "compiled_present", 0, 1.0, ("stocks-flow",), "")
+    assert _verdicts(evaluate(state, [one_prefix], [d1, d2]), "compile") == {d1: PARTIAL, d2: STALE}
 
 
 # ── the in-flight session ───────────────────────────────────────────────────

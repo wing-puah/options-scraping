@@ -22,6 +22,24 @@ Compiling only produces the compiled artifact; it never removes the raw
 snapshots. Reclaiming the raw files is a separate, independently-verified step —
 see scripts/gc_flow.py.
 
+Two guards keep a WRONG compiled file from being written, because once one
+exists `--skip-existing` never revisits the date (2026-12-06: three dates were
+found compiled from the previous session's trades, and one from a half-day).
+
+  * STALE SNAPSHOTS ARE LEFT OUT. The live page shows the previous session's
+    tape until the next one prints, so a scrape taken before the open or on a
+    holiday is filed under today while holding yesterday's trades. Each snapshot
+    is tested with lib.csv_utils.stale_snapshot_reason before it is used; a date
+    whose snapshots are ALL stale compiles to nothing, which is the truth.
+  * AN OPEN SESSION IS NOT COMPILED under `--skip-existing`. GitHub can deliver
+    the 22:30 UTC cron many hours late, at which point "today (ET)" is the next
+    session and only its first snapshots exist. Compiling then would freeze a
+    partial file, so the scheduled mode waits for COMPILE_AFTER_ET.
+
+A snapshot that passes the stale test can still carry a few of yesterday's rows
+(one taken in the session's first minutes). Those rows are dropped one by one,
+by the same identity match against the previous compiled file.
+
 Usage:
   python3 scripts/compile_flow.py                 # today's trading day (ET)
   python3 scripts/compile_flow.py --date 2026-06-09
@@ -31,7 +49,8 @@ Usage:
 import argparse
 import logging
 import sys
-from datetime import date, timedelta
+import re
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -41,8 +60,9 @@ load_dotenv(Path(__file__).parent.parent / ".env")
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lib.logger import setup_logging
-from lib.csv_utils import DEDUP_KEY, normalize_flow_rows, parse_csv
-from lib.drive_client import get_drive_client, trading_day
+from lib.csv_utils import (DEDUP_KEY, drop_prior_rows, identity_keys, normalize_flow_rows,
+                           parse_csv, stale_snapshot_reason)
+from lib.drive_client import ET, get_drive_client, trading_day
 
 log = logging.getLogger("compile_flow")
 
@@ -55,6 +75,22 @@ FLOW_PREFIXES = ["etfs-flow", "stocks-flow"]
 # scrape-time staleness fingerprint hashes exactly the columns dedup keys on.
 
 COMPILED_SUFFIX = "compiled"
+
+# How many date folders to walk back looking for the previous compiled file. A
+# stale snapshot can only hold the session immediately before it, so this is a
+# bound on Drive round-trips across a long weekend or a short outage, not a
+# search depth: past it the content check simply has nothing to compare against.
+PRIOR_LOOKBACK_FOLDERS = 10
+
+# Earliest ET time the scheduled (`--skip-existing`) mode will compile TODAY's
+# session: the regular close. Both callers clear it when on time — the Compile
+# Flow cron is 22:30 UTC (17:30 ET at the earliest), and the laptop pacemaker
+# compiles after its last flow scrape at 21:00 UTC, which is 16:00 ET in winter
+# and 17:00 ET in summer. What it holds back is a late-delivered cron that has
+# drifted into the NEXT session, hours before that session's close.
+COMPILE_AFTER_ET = time(16, 0)
+
+_SNAPSHOT_HHMM_RE = re.compile(r"-(\d{4})\.csv$")
 
 
 def trading_days(start: date, end: date) -> list[date]:
@@ -70,6 +106,46 @@ def trading_days(start: date, end: date) -> list[date]:
 def compiled_name(prefix: str, date_str: str) -> str:
     """Output filename for a compiled day, e.g. 'etfs-flow-20260609-compiled.csv'."""
     return f"{prefix}-{date_str.replace('-', '')}-{COMPILED_SUFFIX}.csv"
+
+
+def snapshot_hhmm(name: str) -> str | None:
+    """The ET `HHMM` stamp of a snapshot filename, or None for anything else."""
+    m = _SNAPSHOT_HHMM_RE.search(name)
+    return m.group(1) if m else None
+
+
+def prior_compiled_keys(client, prefix: str, date_str: str,
+                        folders: dict[str, str] | None = None) -> tuple[str | None, set[tuple]]:
+    """`(date, trade-identity keys)` of the newest compiled file before date_str.
+
+    That file is what a stale snapshot is recognised against. Returns
+    `(None, set())` when no earlier date within PRIOR_LOOKBACK_FOLDERS has one.
+    `folders` is list_date_folders()'s map; pass it when compiling several dates
+    so the folder listing is fetched once rather than once per date.
+    """
+    if folders is None:
+        folders = client.list_date_folders()
+    earlier = sorted((d for d in folders if d < date_str), reverse=True)
+    for d in earlier[:PRIOR_LOOKBACK_FOLDERS]:
+        name = compiled_name(prefix, d)
+        file_id = client.file_exists(name, folders[d])
+        if file_id:
+            return d, identity_keys(parse_csv(client.download(file_id, name=name)))
+    return None, set()
+
+
+def session_closed(date_str: str, now: datetime | None = None) -> bool:
+    """Has date_str's session finished, as far as compiling it is concerned?
+
+    True for any past date and for today from COMPILE_AFTER_ET on. Knows nothing
+    about holidays or half-days on purpose (the repo keeps no holiday table): it
+    only has to stop a compile that runs while snapshots are still arriving.
+    """
+    now = now or datetime.now(ET)
+    today = now.strftime("%Y-%m-%d")
+    if date_str != today:
+        return date_str < today
+    return now.time() >= COMPILE_AFTER_ET
 
 
 def dedup_rows(rows: list[dict]) -> tuple[pd.DataFrame, int]:
@@ -90,12 +166,14 @@ def dedup_rows(rows: list[dict]) -> tuple[pd.DataFrame, int]:
 
 
 def compile_prefix(client, prefix: str, date_str: str, dry_run: bool = False,
-                   skip_existing: bool = False) -> dict | None:
+                   skip_existing: bool = False,
+                   folders: dict[str, str] | None = None) -> dict | None:
     """Gather, dedup, and (unless dry_run) upload one flow type's snapshots.
 
-    Returns a stats dict, or None when no snapshots exist for the date (or the
+    Returns a stats dict, or None when there is nothing to compile: no snapshots
+    for the date, every snapshot stale (see the module docstring), or the
     compiled file already exists under skip_existing — recompiling would drop
-    enrichment columns). The raw snapshots are left in place — reclaiming them
+    enrichment columns. The raw snapshots are left in place — reclaiming them
     is gc_flow.py's job.
     """
     if skip_existing:
@@ -109,11 +187,31 @@ def compile_prefix(client, prefix: str, date_str: str, dry_run: bool = False,
         log.warning("%s: no snapshots for %s — nothing to compile", prefix, date_str)
         return None
 
+    prior_date, prior_keys = prior_compiled_keys(client, prefix, date_str, folders)
+    trade_date = date.fromisoformat(date_str)
     rows: list[dict] = []
+    stale: list[str] = []
+    prior_rows = 0
     for f in files:
-        rows.extend(parse_csv(client.download(f["id"], name=f["name"])))
+        snap = normalize_flow_rows(parse_csv(client.download(f["id"], name=f["name"])),
+                                   trade_date)
+        reason = stale_snapshot_reason(snapshot_hhmm(f["name"]), snap, prior_keys, prior_date)
+        if reason:
+            log.warning("%s: leaving out stale snapshot '%s' — %s", prefix, f["name"], reason)
+            stale.append(f["name"])
+            continue
+        snap, dropped = drop_prior_rows(snap, prior_keys)
+        if dropped:
+            log.warning("%s: dropped %d row(s) of %s's tape from '%s'",
+                        prefix, dropped, prior_date, f["name"])
+            prior_rows += dropped
+        rows.extend(snap)
 
-    rows = normalize_flow_rows(rows, date.fromisoformat(date_str))
+    if not rows:
+        log.warning("%s: all %d snapshot(s) for %s are stale or empty — nothing to compile",
+                    prefix, len(files), date_str)
+        return None
+
     deduped, n_dups = dedup_rows(rows)
     name = compiled_name(prefix, date_str)
 
@@ -126,7 +224,9 @@ def compile_prefix(client, prefix: str, date_str: str, dry_run: bool = False,
 
     stats = {
         "prefix": prefix,
-        "snapshots": len(files),
+        "snapshots": len(files) - len(stale),
+        "stale": len(stale),
+        "prior_rows": prior_rows,
         "rows_in": len(rows),
         "rows_out": len(deduped),
         "duplicates": n_dups,
@@ -141,11 +241,23 @@ def compile_prefix(client, prefix: str, date_str: str, dry_run: bool = False,
 
 
 def compile_date(client, date_str: str, dry_run: bool = False,
-                 skip_existing: bool = False) -> None:
+                 skip_existing: bool = False,
+                 folders: dict[str, str] | None = None,
+                 now: datetime | None = None) -> None:
     """Compile every flow type for one trading date and print the summary."""
+    if not session_closed(date_str, now):
+        if skip_existing:
+            log.info("%s: session still open (before %s ET) — left for a later pass",
+                     date_str, COMPILE_AFTER_ET.strftime("%H:%M"))
+            return
+        # A hand-run compile of an open session is allowed, but it is final as
+        # far as the scheduled job is concerned, so say what that costs.
+        log.warning("%s: compiling an OPEN session by hand. Snapshots that land after "
+                    "this are not folded in by the scheduled job (--skip-existing); "
+                    "re-run this command after the close.", date_str)
     log.info("Compiling flow for %s%s", date_str, " (dry-run)" if dry_run else "")
     results = [compile_prefix(client, prefix, date_str, dry_run=dry_run,
-                              skip_existing=skip_existing)
+                              skip_existing=skip_existing, folders=folders)
                for prefix in FLOW_PREFIXES]
 
     compiled = [r for r in results if r]
@@ -164,6 +276,7 @@ def compile_date(client, date_str: str, dry_run: bool = False,
             f"{r['prefix']:<12} {r['snapshots']:>3} snapshot(s)  "
             f"{r['rows_in']:>5} → {r['rows_out']:>5} rows  "
             f"{r['duplicates']:>5} duplicate(s) removed"
+            + (f"  {r['stale']} stale snapshot(s) left out" if r["stale"] else "")
             + ("" if dry_run else f"  → {r['name']}")
         )
 
@@ -199,9 +312,13 @@ def main() -> None:
         dates = [args.date or trading_day()]
 
     client = get_drive_client()
+    # One folder listing for the whole run: every date's stale-snapshot check
+    # looks up the compiled file before it, and dates are compiled oldest first
+    # so that file is already there when the next date needs it.
+    folders = client.list_date_folders()
     for date_str in dates:
         compile_date(client, date_str, dry_run=args.dry_run,
-                     skip_existing=args.skip_existing)
+                     skip_existing=args.skip_existing, folders=folders)
 
 
 if __name__ == "__main__":

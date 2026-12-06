@@ -1,6 +1,9 @@
 from unittest.mock import MagicMock
 
-from gc_flow import gc_prefix, gc_unusual_prefix, _dates_with_compiled, _dates_with_snapshots
+from compile_flow import compiled_name
+from gc_flow import (flow_sweep_dates, gc_prefix, gc_unusual_prefix, _dates_with_compiled,
+                     _dates_with_snapshots)
+from tests.fake_flow_drive import FakeFlowDrive, flow_csv
 
 
 # Two raw snapshots; the second repeats the first's trade (AAA) and adds BBB.
@@ -213,3 +216,111 @@ def test_dates_with_snapshots_only_reports_dates_holding_extras():
         {"id": "5", "name": "unusual-stocks-notes.csv"},           # off-convention
     ]
     assert _dates_with_snapshots(client, "unusual-stocks") == {"2026-06-09"}
+
+
+# ── stale snapshots: trashed on their own evidence, compiled file or not ─────
+#
+# compile_flow leaves a stale snapshot out, so it can never pass the subset
+# check. Left alone it would hold every genuine raw beside it hostage, and on a
+# date with no compiled file readers fall back to it as that date's flow.
+
+_D0, _D1 = "2026-12-03", "2026-12-04"
+_TAPE_D0 = [("AAA", "10:00:00"), ("BBB", "11:00:00"), ("CCC", "14:00:00"), ("DDD", "15:59:00")]
+_TAPE_D1 = [("AAA", "10:00:07"), ("EEE", "10:20:00")]
+_PRIOR = {compiled_name("stocks-flow", _D0): flow_csv(*_TAPE_D0)}
+
+
+def test_gc_trashes_a_stale_snapshot_on_a_date_nothing_compiled():
+    # A holiday scrape: the only file in the folder is yesterday's tape.
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {"stocks-flow-20261204-2301.csv": flow_csv(*_TAPE_D0)}})
+    stats = gc_prefix(drive, "stocks-flow", _D1)
+    assert (stats["status"], stats["stale"], stats["trashed"]) == ("stale-only", 1, 1)
+    assert drive.folders[_D1] == {}
+
+
+def test_gc_trashes_stale_and_verified_genuine_snapshots_together():
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {
+        "stocks-flow-20261204-0400.csv": flow_csv(*_TAPE_D0),
+        "stocks-flow-20261204-1029.csv": flow_csv(*_TAPE_D1),
+        compiled_name("stocks-flow", _D1): flow_csv(*_TAPE_D1),
+    }})
+    stats = gc_prefix(drive, "stocks-flow", _D1)
+    assert (stats["status"], stats["raw"], stats["stale"], stats["trashed"]) == ("trashed", 2, 1, 2)
+    assert list(drive.folders[_D1]) == [compiled_name("stocks-flow", _D1)]
+
+
+def test_gc_stale_snapshot_no_longer_blocks_the_subset_check():
+    # Before: the stale rows were "missing" from the compiled file, so the date
+    # read as incomplete forever and its genuine raws were never collected.
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {
+        "stocks-flow-20261204-0400.csv": flow_csv(*_TAPE_D0),
+        "stocks-flow-20261204-1029.csv": flow_csv(*_TAPE_D1),
+        compiled_name("stocks-flow", _D1): flow_csv(_TAPE_D1[0]),      # EEE never compiled
+    }})
+    stats = gc_prefix(drive, "stocks-flow", _D1)
+    # The genuine raw is kept (a real gap), the stale one still goes.
+    assert (stats["status"], stats["stale"], stats["trashed"]) == ("incomplete", 1, 1)
+    assert drive.trashed == ["stocks-flow-20261204-0400.csv"]
+
+
+def test_gc_keeps_genuine_raws_when_nothing_is_compiled_yet():
+    # An open session mid-day: nothing stale, nothing compiled, nothing trashed.
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {"stocks-flow-20261204-1029.csv": flow_csv(*_TAPE_D1)}})
+    stats = gc_prefix(drive, "stocks-flow", _D1)
+    assert (stats["status"], stats["stale"], stats["trashed"]) == ("no-compiled", 0, 0)
+    assert drive.trashed == []
+
+
+def test_gc_dry_run_counts_the_stale_snapshot_and_trashes_nothing():
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {"stocks-flow-20261204-2301.csv": flow_csv(*_TAPE_D0)}})
+    stats = gc_prefix(drive, "stocks-flow", _D1, dry_run=True)
+    assert (stats["status"], stats["stale"], stats["trashed"]) == ("stale-only", 1, 0)
+    assert drive.trashed == []
+
+
+def test_dates_with_snapshots_min_count_one_finds_a_lone_snapshot():
+    client = MagicMock()
+    client.list_files.return_value = [
+        {"id": "a", "name": "stocks-flow-20261126-2301.csv"},
+        {"id": "b", "name": "stocks-flow-20261125-compiled.csv"},
+    ]
+    assert _dates_with_snapshots(client, "stocks-flow") == set()
+    assert _dates_with_snapshots(client, "stocks-flow", min_count=1) == {"2026-11-26"}
+
+
+def test_gc_does_not_call_a_compile_incomplete_for_dropping_yesterdays_rows():
+    # compile_flow drops BBB (in the prior compiled file) from this genuine
+    # snapshot. Its absence is the compile being right; the raw must still go.
+    drive = FakeFlowDrive({_D0: _PRIOR, _D1: {
+        "stocks-flow-20261204-0931.csv": flow_csv(_TAPE_D0[1], *_TAPE_D1),
+        compiled_name("stocks-flow", _D1): flow_csv(*_TAPE_D1),
+    }})
+    stats = gc_prefix(drive, "stocks-flow", _D1)
+    assert (stats["status"], stats["stale"], stats["trashed"]) == ("trashed", 0, 1)
+
+
+# ── which dates the flow pass sweeps ─────────────────────────────────────────
+
+_COMPILED = {"2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30"}
+
+
+def test_sweep_window_is_still_the_last_n_compiled_dates():
+    assert flow_sweep_dates(_COMPILED, set(), last=3) == ["2026-11-25", "2026-11-27", "2026-11-30"]
+    assert flow_sweep_dates(_COMPILED, _COMPILED, last=3) == ["2026-11-25", "2026-11-27", "2026-11-30"]
+
+
+def test_raw_only_dates_ride_along_without_taking_a_window_slot():
+    # 11-26 is a holiday scrape inside the window; 12-01 is today's open session.
+    # Neither may push 11-25 out, or a missed run stops healing a session early.
+    snaps = {"2026-11-26", "2026-12-01"}
+    assert flow_sweep_dates(_COMPILED, snaps, last=3) == [
+        "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"]
+
+
+def test_raw_only_dates_older_than_the_window_are_left_to_a_full_sweep():
+    assert "2026-11-20" not in flow_sweep_dates(_COMPILED, {"2026-11-20"}, last=3)
+    assert "2026-11-20" in flow_sweep_dates(_COMPILED, {"2026-11-20"})
+
+
+def test_sweep_with_nothing_compiled_yet_still_finds_raw_only_dates():
+    assert flow_sweep_dates(set(), {"2026-11-26"}, last=3) == ["2026-11-26"]

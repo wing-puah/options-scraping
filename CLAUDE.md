@@ -151,6 +151,9 @@ Full text with incidents: §Agent rules in full → Invariants.
   run's rows by `created_datetime` rather than using `--allow-duplicate-date`.
 - **A play is backtested ONCE per results tab**, keyed by the single
   `scripts/backtest/shared/identity.py`. `core.py` never imports `proxy.py`.
+- **A compiled flow file holds only its own session's trades.** A pre-open or holiday scrape
+  carries the prior session's tape; `lib.csv_utils.stale_snapshot_reason` is the ONE test that
+  compile, gc and the watchdog share (`docs/architecture.md` §The wrong-compile trap).
 - **A missing greek is `None`, never `0.0`.** Never sum `delta_notional` without filtering on
   `PositionRisk.priced`; test sources by membership in `DELTA_SOURCES_REAL`.
 - **The model may annotate the deploy card; it may never promote a play.**
