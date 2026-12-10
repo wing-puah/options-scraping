@@ -92,6 +92,14 @@ CODE_INPUTS = {
     "tier_contrast_forward-looks.jsonl":
         "tier_contrast_forward's look log; deleting it hides earlier peeks "
         "at the forward counts",
+    "operator_read-verdict.json":
+        "operator_read's verdict of record; the registration pins it, and "
+        "deleting it lets a later interval replace the stored token",
+    "operator_read-looks.jsonl":
+        "operator_read's look log; deleting it hides earlier looks and the "
+        "fingerprints a re-price is checked against",
+    "operator_read-g5.json":
+        "operator_read's gate G5 calibration, run once at build; it sets MIN_COUNT",
 }
 
 # Citations look like `backtests/study_output/<file>` in the tuning write-ups.

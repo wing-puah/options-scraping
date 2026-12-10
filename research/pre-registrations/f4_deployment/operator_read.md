@@ -53,7 +53,7 @@ The analysis emits about ten plays a date. The operator reads the text and trade
 - `scripts/backtest_study/lib/confidence_sequence.py`, imported unchanged.
 - `scripts/backtest_study/lib/underlying.py::move_windows` and the underlying OHLC cache it reads, for the printed day-0 lines.
 - `capped_R_for` in `scripts/backtest_study/f4_deployment/tier_contrast_forward.py`, imported unchanged, for the printed capped-mark line.
-- The module `scripts/backtest_study/f4_deployment/operator_read.py` is OWED. It is built after this file is accepted. Its tests must pass before it reads any forward row.
+- The module `scripts/backtest_study/f4_deployment/operator_read.py` is OWED. It is built after this file is accepted. Its tests must pass before it reads any forward row. _Resolved at build: built and reviewed on 2026-12-10; see [Resolved at build](#resolved-at-build-2026-12-10)._
 
 ## Population and basis, fixed here
 
@@ -173,6 +173,51 @@ A failed gate prints `REFUSED (gate)` and its own figure only, never a mean or i
 - **After a verdict of record.** Every later run prints the stored token first. It then prints the current sequence, labelled descriptive. A later interval never replaces the stored token, and a re-price cannot withdraw it. _Resolved at second read (2026-12-10): the draft let two tokens stand at once after a re-price._
 - **Re-prices.** A re-price that changes an `X_i` already in the sequence recomputes the whole sequence and lists the changed dates.
 - **Look log.** Every run appends one line to `backtests/study_output/operator_read-looks.jsonl`: run date, `C`, prefix end, `t`, counts per arm, and the token.
+
+## Resolved at build (2026-12-10)
+
+These rulings were made while the module was built and reviewed. No forward row had a label: the journal ended 2026-11-25, and the first run printed counts of zero. They change no constant, window or verdict word.
+
+### Gate G5, as run
+
+| Figure | Value |
+|---|---|
+| Active in-sample dates | 14 |
+| Dates usable in the resample | 9 |
+| Block length | 3 |
+| Share of null sequences that ever exclude zero, at 30 | 0.032 |
+| Bound | 0.075 |
+| Minimum count | stays 30 |
+| Lag-1 autocorrelation, shuffled labels | −0.106 |
+
+- **Why 9 dates.** Five active dates had no closed row with an R in one arm. Three more dates were dropped because their labels were not final, and 34 pending rows were left out.
+- **The autocorrelation is on shuffled labels.** It is the median over 200 shuffles. The true labels are never contrasted, so the true figure was not computed. A value near −0.1 is what 9 points give by chance.
+- **What G5 does not test.** Labels are shuffled separately on each date, so a shuffled sequence has no day-to-day dependence by construction. G5 checks only the interval's false-alarm rate on nine dates' spreads. It does not test the dependence it was added for.
+- **What covers that instead.** Every run at or above the minimum count prints the lag-1 autocorrelation of the real `X_i`. The review of a `READ-SELECTS` or `READ-INVERTED` must also rebuild the interval under a block resample of the real sequence.
+
+### Labels
+
+- **First session after `D`.** The first date after `D` in the SPY price cache, or the next weekday when the cache holds none. A calendar built from analysis dates would move the bound past the backtest's entry after a missed scrape.
+- **HELD uses the journal's own snapshot reader**, `latest_snapshot` in `scripts/journal/s05b_bookwriter.py`. It takes the newest `as_of_date` on or before `D` and the latest generation of each position. The definition above says "rows sharing one `snapshot_utc`". A same-session journal re-run writes only the re-marked rows, so that reading could return a partial book.
+- **A known limit of HELD.** A session with no open position writes no snapshot row. A ticker closed in the last 7 days can therefore still read HELD.
+- **LATE needs an `OPEN` row with a TAKEN confidence.** A late `OVERLAY` row is not a play attempt, so its book row reads NOT TAKEN unless it is HELD.
+- **A journal row joins every book row that shares its identity key.** They are the same play.
+- **A date the backtest has not priced ends the prefix.** The sequence stops before the first analysis date later than the newest signal date in the book.
+- **Printed lines 4 and 5.** A date's sign is the sign of the mean signed `W0_pct` of its TAKEN rows.
+
+### Printing and privacy
+
+- **Below the minimum count** the run prints total counts only. Tier counts per arm and the lag-1 autocorrelation wait for the minimum count. With one date in the prefix, a tier count could identify the taken play.
+- **A printed line that fails** prints the error's type only. An error message could carry a ticker.
+- **Re-price state is private.** The previous sequence is kept in `journal/operator_read-state.json`. The look log holds only the fields listed under [The end of the read](#the-end-of-the-read).
+- **Printed lines 1 to 3** give means and `t`, with no interval.
+- **The capped line** uses `real` rows whose replay reproduces the stored R. The other rows are counted.
+- **The priced-share gap** is flagged above 0.10. Unpriced taken plays count in the TAKEN denominator.
+
+### Stop and storage
+
+- **Emission stop** reuses the `tier_contrast_forward` rule, which also needs an export written within 7 days. That is stricter than the text above.
+- **An unreadable verdict file is never overwritten.** The run says so and stores nothing.
 
 ## Verdicts, worded now
 
