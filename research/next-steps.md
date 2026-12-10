@@ -37,7 +37,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | S1 | DONE 2026-12-10 — backtest and proxy ran from 2026-10-26, the exports were refreshed and the cache was backed up. The watchdog fails only on 2026-12-09, whose compile had not yet run | one more pass after the 2026-12-09 analysis |
 | S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
 | S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 37 open reads; 14 rows need a ruling (item 26) | nothing |
-| S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
+| S4 | DONE 2026-12-10 — both owed parts of `tier_contrast_forward` are built and reviewed, and suite looks are logged by hand ([item 25](#tier-contrast-forward)) | nothing |
 | S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only after a counts-only census and a second read ([§2.5](#s2-5)) | the module build |
 | S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
 | S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
@@ -52,9 +52,11 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
   ([entry](current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
   This sell-off is the first on the v4 book, so the same mistake is cheap to
   repeat.
-- **Hold the full suite until S4 is settled.** On refreshed exports,
+- **The full-suite hold is lifted (S4, 2026-12-10).** On refreshed exports,
   `regime_map` and `v4_bridge` print v4 tier means that include rows dated from
-  2026-11-28. `tier_contrast_forward` has no way to log that look today.
+  2026-11-28. The registration already rules that such a print cannot move the
+  result. After a suite run, add one to the "Looks spent" cell of the
+  `tier_contrast_forward` row in the forward-reads table.
 - **S5 is the most direct test of the flow layer.** It grades the plays the
   operator took. The journal now holds more mapped closes than the gate in §2.5
   asks for. The registration is forward-only, because the operator has seen the
@@ -685,9 +687,7 @@ Decisions owed. None of these is a study.
 <a id="tier-contrast-forward"></a>
 25. **REGISTERED 2026-11-28 as
     [`tier_contrast_forward`](pre-registrations/f4_deployment/tier_contrast_forward.md); built
-    the same day, `STILL-OPEN`.** Two parts are owed before the read: a helper for the
-    capped-exit-mark line, and a decision on how a pipeline stop is declared (today the operator
-    passes `--pipeline-stopped`). The v4 tier gate had no graded A/B-versus-C contrast. `v4_bridge`
+    the same day, `STILL-OPEN`. Both owed parts were built on 2026-12-10.** The v4 tier gate had no graded A/B-versus-C contrast. `v4_bridge`
     prints `LADDER UNVALIDATED`, and `regime_map` tests cells against zero. The tier means are
     now printed, so an in-sample contrast would be graded after a look. No existing forward read
     covers it. The new read is forward-only, on rows dated from 2026-11-28. It fires once, when
