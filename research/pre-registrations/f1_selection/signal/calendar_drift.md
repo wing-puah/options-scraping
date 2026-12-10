@@ -1,7 +1,7 @@
 ## calendar_drift — do the pre-FOMC drift and the turn of the month still pay on SPY after publication?
 
 <!-- outcome:start -->
-> Latest outcome: no verdict yet — the first run refused at gate GE (`GE: SPY ends 2026-11-25, before the registration date 2026-11-27`), so no return was computed; the graded run is owed after the 2026-11-30 US close, the first session after the registration date (`python3 -m scripts.backtest_study run calendar_drift --refresh`), run 2026-11-27 · [record](../../../study-results/f1_selection/signal/calendar_drift.md)
+> Latest outcome: `>>> calendar_drift PF (SPY decision-day close-to-close return, net 2 bps a side, vs other days, 2012 on, Holm m=2): NULL <<<` (`Delta +0.99 bps per day  CI95 [-17.91 bps, +20.17 bps]  p 0.9316, Holm 1.0000`) and `>>> calendar_drift TOM (SPY last session plus first three of the month, net 2 bps a side, vs other days, 2009 on, Holm m=2): NULL <<<` (`Delta +0.45 bps per day  CI95 [-6.97 bps, +7.86 bps]  p 0.8936, Holm 1.0000`). GL fails on both arms, GP and GV pass; `>>> calendar_drift FORWARD (events after the registration date): PF STILL-OPEN TOM STILL-OPEN <<<`, one event each — era none (market closes and the FOMC calendar only), SPY sessions to 2026-12-09, first graded run 2026-12-10 from a clean tree at `8a31992`; the 2026-11-27 run refused at gate GE · [record](../../../study-results/f1_selection/signal/calendar_drift.md)
 <!-- outcome:end -->
 
 _Registered 2026-11-27._

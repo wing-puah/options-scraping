@@ -35,7 +35,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | Step | What | Waits on |
 |---|---|---|
 | S1 | Price the new dates: backtest and proxy bounded with `--start`, then `export_tabs.py` and `check_pipeline.py` | the 2026-12-09 analysis, for that date only |
-| S2 | Run `calendar_drift` graded with `--refresh`, then its record, catalog verdict, study-map row, outcome line and `study_review` grade | nothing |
+| S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
 | S3 | Build one table of the open forward reads (item 26) | nothing |
 | S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
 | S5 | Census the journal's mapped closes, then register `operator_read` forward-only ([§2.5](#s2-5)) | nothing |
@@ -596,7 +596,7 @@ Decisions owed. None of these is a study.
     [`current.md`](current.md#2026-11-21--state_map-no-market-state-warned-before-a-top)
     (addendum). Nothing is left to decide.
 
-20. **OPEN 2026-11-28 — three operator calls and one rerun owed after the shares-only rules.**
+20. **OPEN 2026-11-28 — three operator calls owed after the shares-only rules; the rerun is done.**
     Evidence:
     [`current.md`](current.md#2026-11-28--two-more-shares-only-rules-volatility-scaling-is-null-dips-pay-a-risk-premium).
     Defaults are the status quo in each case.
@@ -607,9 +607,10 @@ Decisions owed. None of these is a study.
     | Keep or withdraw the [§4](../docs/deployment-rules.md#s4) gap-up prohibition; `hedge_timing` H3-GAP now reads `NULL`, the card cites the September `CONTRARY` | Keep; the card is untouched | Withdrawing edits the operator card |
     | Rule on the DBC 2024-12-23 distribution in `multi_asset_trend` (gate GB passed it on a feed-implied jump; see the 2026-11-27 entry). The review confirms the distribution is real and worth 0.003 Sharpe at most; dropping DBC would make the study `UNDERPOWERED` | Ruling stands as built | Leaving the study `REFUSED` is the stricter choice |
 
-    Owed rerun, after the 2026-11-30 US close (the first session after the registration date):
-    `python3 -m scripts.backtest_study run calendar_drift --refresh`. The runner
-    passes `--` through, so the flag goes without it.
+    The rerun ran on 2026-12-10: `calendar_drift` prints `NULL` on both arms
+    ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)).
+    Later forward runs use `python3 -m scripts.backtest_study run calendar_drift --refresh`.
+    The runner passes `--` through, so the flag goes without it.
 
 <a id="drawdown-power-check"></a>
 21. **DONE 2026-11-28 — the power of the drawdown-difference bootstrap in `trend_overlay` and
@@ -670,6 +671,10 @@ Decisions owed. None of these is a study.
     study on the SPY option cache should record the cache state it ran on, as a file count or
     manifest hash in the report header. This is a tooling item. Evidence:
     [`current.md`](current.md#spy_put_write-a-beta-trade-with-nothing-left-over).
+
+    (c) Added 2026-12-10: the runner counts its inputs before a study's own `--refresh`. The
+    `calendar_drift` record shows the SPY file's row count from before the fetch. The report
+    body is right. The runner should count again after the study returns.
 
 <a id="tier-contrast-forward"></a>
 25. **REGISTERED 2026-11-28 as
