@@ -38,7 +38,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
 | S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 37 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | DONE 2026-12-10 — both owed parts of `tier_contrast_forward` are built and reviewed, and suite looks are logged by hand ([item 25](#tier-contrast-forward)) | nothing |
-| S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only after a counts-only census and a second read ([§2.5](#s2-5)) | the module build |
+| S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only and built; first run `STILL-OPEN` ([§2.5](#s2-5)) | a current journal |
 | S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
 | S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
 
@@ -951,8 +951,7 @@ realised in the PICK and only the journal can measure that.
   remove exactly what the operator reads.
 
 **REGISTERED 2026-12-10 as
-[`operator_read`](pre-registrations/f4_deployment/operator_read.md), forward-only.
-The module is owed.** The design above changed in three ways, each for a
+[`operator_read`](pre-registrations/f4_deployment/operator_read.md), forward-only.** The design above changed in three ways, each for a
 reason the census or the second reader found.
 
 - **Every tier counts.** A counts-only census on 2026-12-10 found 7 dates with
@@ -971,10 +970,22 @@ about 108 by the sunset of 2028-12-10. That resolves an effect of 0.41 R four
 times in five. The likely word for a smaller effect is `UNDERPOWERED-BY-DESIGN`,
 and `NULL` cannot print in the window. Nothing ships under any outcome.
 
-**Next:** build `scripts/backtest_study/f4_deployment/operator_read.py` with
-the 24 mechanics tests, run gate G5 on shuffled in-sample labels, and fold the
-minimum count in. The journal has not run since 2026-11-25; the read needs it
-current.
+**BUILT 2026-12-10.** The module, its 43 tests and the catalog entry are in.
+The first run prints `STILL-OPEN` with no observation
+([record](study-results/f4_deployment/operator_read.md)).
+
+- **Calibration.** Gate G5 kept the minimum count at 30. Its false-alarm share
+  was 0.032 against a bound of 0.075.
+- **Its limit.** Only 9 in-sample dates were usable, and G5 does not test
+  day-to-day dependence. The registration says what covers that instead.
+- **Review.** An independent code review found five faults, all fixed before
+  commit. One was a lookahead: after a missed scrape, a late fill could have
+  counted as taken.
+- **Private state.** The re-price state is kept in
+  `journal/operator_read-state.json`, which is gitignored.
+
+**Next:** run the journal. It last ran on 2026-11-25, and no forward date can
+be labelled until it is current. After that the study runs with the suite.
 
 <a id="s2-6"></a>
 ### 2.6 Rollback triggers — a trigger that printed nothing has not been checked

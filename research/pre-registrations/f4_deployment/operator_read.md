@@ -1,7 +1,7 @@
 ## operator_read — do the plays the operator takes beat the ones passed over
 
 <!-- outcome:start -->
-> Latest outcome: none yet. The module is not built, so no forward row has been read — accepted 2026-12-10.
+> Latest outcome: built 2026-12-10; first run `STILL-OPEN`. No forward date has a label yet, so the sequence holds 0 of 30 observations — v4, 2026-12-10 · [record](../../study-results/f4_deployment/operator_read.md).
 <!-- outcome:end -->
 
 _Registered 2026-12-10._
