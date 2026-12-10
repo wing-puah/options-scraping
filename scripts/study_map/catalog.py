@@ -1467,8 +1467,9 @@ STUDIES: dict[str, Study] = {
                  "earn more backtest R than the plays emitted on the same date that the "
                  "operator passes over (one confidence sequence on per-date differences, v4, "
                  "forward only)?",
-        verdict="Registered 2026-12-10 and built 2026-12-10, forward-only. Not yet run on "
-                "forward data. Nothing ships under any outcome.",
+        verdict="Registered and built 2026-12-10, forward-only. `STILL-OPEN`: the interval is "
+                "read once 30 active dates sit inside the complete prefix. Nothing but counts "
+                "prints before then. Nothing ships under any outcome.",
     ),
     "ruin_bound": Study(
         family="deployment", state="open",
