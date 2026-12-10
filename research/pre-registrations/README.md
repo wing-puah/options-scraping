@@ -217,6 +217,129 @@ check, the study that showed why, and the evidence in
 This list records what the 2026-11-28 reviews found. It does not change any registration
 already accepted.
 
+<a id="open-forward-reads"></a>
+## Open forward reads
+
+This table is the one list of every forward read that has not yet fired or lapsed. It was
+built on 2026-12-10 from the registration text alone; no study or census was run for it. A
+registration wins wherever this table disagrees with it.
+
+- **Before any run on refreshed exports, read the row.** A printed outcome on forward dates is a
+  look, whether or not the study logs it.
+- **Keep it current.** Add a row when a registration with a forward read is accepted. Edit the
+  row when a read fires, lapses, or a look is spent.
+- **The last column reads the rule only.** It asks whether the registered window admits the
+  sell-off that began in October 2026: SPY peak 2026-10-06, first 5% trigger in early November.
+  "Depends on census" means only the module's own count can say.
+- `era.SEAL_START` is 2026-09-23 ([`holdout_seal`](f4_deployment/holdout_seal.md)). The seal was
+  lifted on 2026-11-26.
+
+| Study | Window start | Fire condition | Sunset | Looks spent | Oct–Dec 2026 sell-off |
+|---|---|---|---|---|---|
+| [`baseline_read`](f1_selection/regime/baseline_read.md) | Signal dates on or after `era.SEAL_START` (2026-09-23), with closed windows | P1 and P2: 20 dates and 6 blocks per arm, closed 21-session windows. The first non-`STILL-OPEN` run is of record | none registered | The operator has viewed flow inside the window since 2026-11-06 ([entry](../current.md#2026-11-06--the-operator-views-flow-inside-baseline_reads-forward-window)) | counts |
+| [`calendar_drift`](f1_selection/signal/calendar_drift.md) | Events with first session after `REGISTERED` (2026-11-27). First `TOM`: buy at the 2026-11-27 close. First `PF`: 2026-12-09 | GN: 40 events over at least 3 calendar years per arm. The text expects `TOM` "around early 2030" and `PF` "around late 2031" | none registered | 1 forward census, 2026-12-10: one event per arm, `STILL-OPEN` | counts (events from 2026-11-27) |
+| [`dip_buy`](f1_selection/regime/dip_buy.md) | Every v4 signal date on or after `era.SEAL_START`. Readable only after `era.SEAL_LIFTED` | 30 signal dates and 60 positions per `DB1` arm. The text expects "about 142 forward signal dates, roughly seven months" | none registered (see `programme_gate`) | none recorded | counts |
+| [`direction_hit`](f1_selection/signal/direction_hit.md) | v4 signal dates on or after `era.SEAL_START`, once the seal lifts | 30 signal dates and 100 positions. Then `CONFIRMED` or `NOT-CONFIRMED` | none registered | none recorded | counts |
+| [`focus_list`](f1_selection/benchmark/focus_list.md) | Signal dates from 2026-11-16 | One read: ARM F holds 30 forward dates and 60 closed positions, on the first suite run after the unseal. Stored in `focus_list-forward-read.json` | none registered | none recorded | counts (dates from 2026-11-16) |
+| [`market_read`](f1_selection/regime/market_read.md) | Signal dates after 2026-10-23 (`FWD_AFTER`) | FORWARD: 60 dates in 8 blocks with closed 21-session windows. P4 LIVE: 8 blocks and 60 dates, "around April 2027 at the earliest" | none registered | none recorded | counts |
+| [`mechanical_baseline`](f1_selection/benchmark/mechanical_baseline.md) | Weekly signal dates from 2026-10-27 | Confidence sequence on `ARM X` mean net R. It enters at 30 forward dates with a closed trade, "about seven months" | none registered | none recorded | counts |
+| [`regime_confirm`](f1_selection/regime/regime_confirm.md) | `RC-FWD`: flips on SPY, QQQ or IWM whose flip date is after 2026-10-21 | `RC1` on `RC-FWD`: 20 uncensored events in 12 or more clusters. The text says "likely more than a decade away" | none registered | none recorded | depends on census (flip dates) |
+| [`regime_map`](f1_selection/regime/regime_map.md) | v4 signal dates on or after `era.SEAL_START` | Only `REPLICATED` cells are read: 30 positions and 10 signal dates per cell. Then `CONFIRMED` or `NOT-CONFIRMED` | none registered | none recorded | counts |
+| [`sector_momentum`](f1_selection/signal/sector_momentum.md) | Months 2026-12 to 2029-11, exactly 36 | Fires once, on the first run whose cache holds a session after 2029-11-30 | 2030-11-30: `LAPSED`, nothing concluded | none recorded | counts (from 2026-12 only) |
+| [`selloff_put_diagonal`](f1_selection/regime/selloff_put_diagonal.md) | Trigger days after 2026-11-01 (SPY at least 5% below its 63-session high, rule not armed) | Confirmation needs at least 3 forward triggers with mean R above 0 and `ARM K` minus `ARM C` above 0 | 2029-11-01; the printed word is not stated | none recorded | counts (if the rule was unarmed at the trigger) |
+| [`signal_call_calendar`](f1_selection/regime/signal_call_calendar.md) | Onsets from 2026-11-21 whose 10 re-arm sessions also fall on or after 2026-11-21 | 10 forward month clusters per arm. The first non-`STILL-OPEN` run is of record | 2028-11-21: an arm still `STILL-OPEN` keeps it as its final word | none recorded | depends on census (onsets inside the current E-DD8 episode's zone leave the graded cell) |
+| [`spy_dip_forward`](f1_selection/signal/spy_dip_forward.md) | Entries after `REGISTERED` (2026-11-27) | GN on forward entries: 20 dip episodes, 250 dip and 250 non-dip entries, largest episode at most a third. The text says "about four to seven years" | none registered | none recorded | depends on census (episode rule) |
+| [`state_map`](f1_selection/regime/state_map.md) | Q2: E-DD8 peaks at least 11 sessions after 2026-11-20. Q3: onsets from 2026-11-21 with 10 re-arm sessions | 10 forward episodes (Q2), or 10 onset clusters (Q3). The text says Q2 "needs a decade or more" | none registered | none recorded | excluded by start date (Q2 merge rule; Q3 zone split) |
+| [`tail_breach`](f1_selection/regime/tail_breach.md) | Forecast origins after the registration date (2026-11-14) | 250 rows and 10 episodes. The text says "roughly two years or more" | none registered | none recorded | depends on census |
+| [`tail_breach_intraday`](f1_selection/regime/tail_breach_intraday.md) | Forecast origins after the registration date (2026-11-14) | Per event (`PA`, `PB`): 250 rows and 10 episodes. The first non-`STILL-OPEN` run is of record | none registered | none recorded | depends on census |
+| [`tail_rebound`](f1_selection/regime/tail_rebound.md) | Entries after `REGISTERED` (2026-11-15) with complete windows. A trigger that chains to an earlier one is not forward | Per arm (`A21`, `B21`): 10 clusters, largest at most a third of entries | none registered | none recorded | depends on census (chaining) |
+| [`tail_rebound_etf`](f1_selection/regime/tail_rebound_etf.md) | Entries after `REGISTERED` (2026-11-15) with complete windows. Episodes are chained over the whole series | Per co-primary (QQQ/SMH A21, B21): 10 clusters, largest at most a third | none registered | none recorded | depends on census (chaining) |
+| [`ticker_class`](f1_selection/benchmark/ticker_class.md) | Signal dates after 2026-10-07 | P1 only: 30 or more forward dates per side. Then `FORWARD-CONFIRMED` or `FORWARD-REFUTED` | none registered | none recorded | counts |
+| [`ticker_regime_move`](f1_selection/regime/ticker_regime_move.md) | Signal dates after 2026-11-27 whose lag bin is LIVE | D: 50 rows in 6 blocks per arm, per stratum. S: 200 rows in 12 blocks per arm | none registered | none recorded | counts (dates from 2026-11-28) |
+| [`bear_fast_exit`](f2_management/bear_fast_exit.md) | "Sealed or post-registration signal dates" (seal from 2026-09-23; registered 2026-10-09) | C7, read once: same sign as on v4, at least 15 dates and 30 rows | none registered | none recorded | counts |
+| [`exit_mark_clock`](f2_management/exit_mark_clock.md) | Multi-leg rows signal-dated after the registration date (2026-10-29) | G-THIN: at least 25 affected dates on the PRIMARY tab | none registered | none recorded | counts |
+| [`daily_vol_structure`](f3_structure/daily_vol_structure.md) | LIVE read: LIVE rows after the holdout opens, once legs are fetched. FORWARD: signal dates from 2026-09-23 | FORWARD grades `CANDIDATE` cells only. The LIVE read is "its own forward test" on 36 cells, BH q ≤ 0.05 | none registered | none recorded | counts (LIVE read only) |
+| [`earnings_vol`](f3_structure/earnings_vol.md) | Events with E on or after `era.SEAL_START` | None registered. Forward events print `STILL-OPEN` and never enter the verdict | none registered | none recorded | counts |
+| [`spy_put_write`](f3_structure/spy_put_write.md) | Signal weeks from 2026-11-27, primary cell | Confidence sequence per monthly cycle. It starts at the cycle holding the 30th closed forward week | none registered | none recorded | counts (weeks from 2026-11-27) |
+| [`vol_expansion_long_vol`](f3_structure/vol_expansion_long_vol.md) | `E-VOL` onsets on or after 2026-11-27 whose 5 re-arm sessions also fall then | 20 priced forward trades per arm and 60 calm weeks per column. The text says "near mid-2030" | 2031-11-27: an arm still `STILL-OPEN` keeps it as its final word | none recorded | depends on census |
+| [`multi_asset_trend`](f4_deployment/multi_asset_trend.md) | Months from 2026-12 | At least 36 forward months. Fires once, on the first run after 2029-11 is complete | none registered | none recorded | counts (from 2026-12 only) |
+| [`narrow_to_fit`](f4_deployment/narrow_to_fit.md) | Signal dates after acceptance (registered 2026-10-01) | Scored "once the `holdout_seal` decision allows", with at least 15 dates | none registered | none recorded | counts |
+| [`programme_gate`](f4_deployment/programme_gate.md) | Reads `dip_buy` (`PG-D`) and `mechanical_benchmark` (`PG-M`) | `WAIT` while `dip_buy` is `STILL-OPEN`. Each read is recorded | 2027-10-13: by default an input with no read counts as not positive, so rows 4 and 5 become `RETIRE` | none recorded | counts (via `dip_buy`) |
+| [`refuse_floor_forward`](f4_deployment/refuse_floor_forward.md) | First forward date 2026-10-08 | Every suite run. The interval is read after 30 dates and 60 taken positions. A drawdown breach fires at any count | none registered ("the operator wants none") | none recorded | counts |
+| [`tier_contrast_forward`](f4_deployment/tier_contrast_forward.md) | Signal dates on or after 2026-11-28 | One read: 377 positions on 120 dates per arm. The text says "near September 2027" | 2028-11-27: `LAPSED` if no D\* by then | 1 look, 2026-11-28: counts 0, `STILL-OPEN` (`tier_contrast_forward-looks.jsonl`) | counts (dates from 2026-11-28) |
+| [`trend_overlay`](f4_deployment/trend_overlay.md) | SPY sessions from 2026-11-21 (first session 2026-11-23) | Fires once, at the recovery of the first 20% fall from a forward peak (peak on or after 2026-11-21) | 2029-11-21: `NO-EPISODE` with no forward episode | none recorded | depends on census (needs a 20% fall from a peak on or after 2026-11-21) |
+| [`vol_managed_spy`](f4_deployment/vol_managed_spy.md) | Months 2026-12 to 2029-11, exactly | 36 forward months. Fires once, on the first run after 2029-11 is complete | 2030-11-30: `LAPSED`, nothing concluded | none recorded | counts (from 2026-12 only) |
+| [`hedge_sizing`](f5_hedging/hedge_sizing.md) | Signal dates after 2026-08-11 | Re-run when the v4 book holds 20 or more multi-candidate bear dates. D2 needs 20 overlapping new dates | none registered | none recorded | counts |
+| [`hedge_timing`](f5_hedging/hedge_timing.md) | Book dates with a live strict N ≥ 4 SPY down-run, or signal dates after 2025-11-04 | Re-run at 25 or more of either | none registered | 2026-11-21 bear-strategies peek spent it ([`holdout_seal`](f4_deployment/holdout_seal.md), "Disclosed reads") | counts |
+| [`index_bear_hedge`](f5_hedging/index_bear_hedge.md) | E-DD5 episodes with a peak after 2026-10-09 | 5 evaluable forward episodes, each graded once trough + 10 sessions closes. A declared confirmation line needs 2 | 3 years from acceptance (2029-10-09): `UNDERPOWERED` below the floor | 2026-11-21 bear-strategies peek spent it ([`holdout_seal`](f4_deployment/holdout_seal.md), "Disclosed reads") | excluded by start date |
+
+### Left out of the table, and why
+
+- `adaptive_ladder`: forward read already graded `NULL`. Its registration's verdict of record is the first non-`STILL-OPEN` run (lines 153-156).
+- `holdout_seal`: lifted 2026-11-26, and its one read has run.
+- `ticker_class_regime`: still `draft`, not registered.
+- `bear_arm` B2: its registration defines no forward read. `holdout_seal` still lists it as spent by the 2026-11-21 peek.
+- `mechanical_benchmark`, `emission_timing`, `text_features`, `ticker_pattern`: no forward read in the registration. `ticker_pattern` line 29 says "Not a forward read".
+
+### Rows that need a ruling
+
+- **`mechanical_baseline`.** The forward read is set out unconditionally (lines 422-437). Line 517 says only `REPLACEMENT-CANDIDATE` or `DRIFT-REPLACEMENT` "earns the forward read". The recorded verdict is `NO-REPLACEMENT`.
+- **`spy_put_write`.** Same tension. The forward read is at lines 538-556. Line 577 says `PUT-WRITE-ALPHA` "earns the forward read as a candidate". The recorded verdict is `NULL`.
+- **`daily_vol_structure`.** FORWARD grades `CANDIDATE` cells only (line 633), and none exist, so only the LIVE read (lines 485-497) can move. That read has no single-fire rule.
+- **`earnings_vol`.** Line 103 defines a forward population, but there is no floor, read or verdict of record.
+- **`regime_map`.** Line 163 reads "cells `REPLICATED` in-sample", but which cells are `REPLICATED` changed between runs: A x below-SMA on 2026-10-12, B x C-VOL on 2026-11-27. There is no verdict-of-record rule in lines 161-172.
+- **`index_bear_hedge`.** Line 28 says episodes that "start after 2026-10-09". Line 296 counts peaks after that date. Lines 395-397 say the 5-episode and 2-episode clauses disagree, and both print.
+- **`hedge_timing`.** The trigger at line 212 is a re-run condition, and its second clause is very likely already met. The registration names no single read, and the study re-ran on 2026-11-27.
+- **`hedge_sizing`.** The trigger at lines 119-121 may already be met; I could not check without a census. Its window overlaps the 2026-11-21 peek dates, but `holdout_seal` does not list it as spent.
+- **`selloff_put_diagonal`.** The sunset at line 356 states no word to print.
+- **`narrow_to_fit`.** Line 460 says "after acceptance" without a date; the file is registered 2026-10-01. Lines 185-186 call `refuse_floor_forward` "its clean test", so the two reads overlap.
+- **`bear_fast_exit`.** Line 356 admits "sealed or post-registration" dates, so the start is 2026-09-23 or 2026-10-09 depending on reading.
+- **`baseline_read`.** The registration records no look. The table takes its look from the 2026-11-06 entry in `current.md`.
+- **Book-based reads opening before 2026-10-22.** `holdout_seal` lines 71-73 disclose a descriptive pass over 83 sealed rows on 2026-10-22. It names `structure_sweep` only, and its spend on other forward reads is unstated.
+- **`signal_call_calendar` and `state_map` Q3.** Exclusion depends on whether the current fall is an E-DD8 episode peaking on or before 2026-11-20. That is a census fact (lines 479-481 and 803-814).
+
+### Source lines, as of 2026-12-10
+
+Each entry gives the registration lines for window start; fire condition; sunset.
+
+- `f1_selection/regime/baseline_read.md`: 176; 407, 449-452; none.
+- `f1_selection/signal/calendar_drift.md`: 173-178, 188-189; 379-381, 455-460; none.
+- `f1_selection/regime/dip_buy.md`: 83-88; 157-172; none.
+- `f1_selection/signal/direction_hit.md`: 275-279; 256, 281-285; none.
+- `f1_selection/benchmark/focus_list.md`: 11, 104; 270-285; none.
+- `f1_selection/regime/market_read.md`: 153, 283; 325-326, 372, 413-415; none.
+- `f1_selection/benchmark/mechanical_baseline.md`: 327, 426; 429-441, 517; none.
+- `f1_selection/regime/regime_confirm.md`: 128, 140; 258-265, 288-289; none.
+- `f1_selection/regime/regime_map.md`: 63; 119, 161-172; none.
+- `f1_selection/signal/sector_momentum.md`: 197, 640; 643-644; 645.
+- `f1_selection/regime/selloff_put_diagonal.md`: 57-58, 210, 350; 352-355; 356.
+- `f1_selection/regime/signal_call_calendar.md`: 224, 472-481; 415, 487-489; 490.
+- `f1_selection/signal/spy_dip_forward.md`: 188, 196; 487-489, 505, 580-585; none.
+- `f1_selection/regime/state_map.md`: 124, 801-814; 710-711, 819-821; none.
+- `f1_selection/regime/tail_breach.md`: 117; 292, 311-315; none.
+- `f1_selection/regime/tail_breach_intraday.md`: 149; 361, 383-385; none.
+- `f1_selection/regime/tail_rebound.md`: 92-97, 146-151; 303-306, 333-335; none.
+- `f1_selection/regime/tail_rebound_etf.md`: 113-114, 144-149; 320-323, 351-353; none.
+- `f1_selection/benchmark/ticker_class.md`: 229, 233; 231; none.
+- `f1_selection/regime/ticker_regime_move.md`: 153-154; 189-193, 216-218; none.
+- `f2_management/bear_fast_exit.md`: 356; 356-359, 364-366; none.
+- `f2_management/exit_mark_clock.md`: 45-47; 92, 107-110; none.
+- `f3_structure/daily_vol_structure.md`: 223, 490; 485-497, 633-636; none.
+- `f3_structure/earnings_vol.md`: 103-104; none; none.
+- `f3_structure/spy_put_write.md`: 542; 543-556, 577; none.
+- `f3_structure/vol_expansion_long_vol.md`: 338, 674-677; 678-685; 686.
+- `f4_deployment/multi_asset_trend.md`: 177, 506-507; 508-509; none.
+- `f4_deployment/narrow_to_fit.md`: 7, 460; 460-462; none.
+- `f4_deployment/programme_gate.md`: 69; 33-34, 167-180; 182-191.
+- `f4_deployment/refuse_floor_forward.md`: 7; 25-27, 504-512; 430.
+- `f4_deployment/tier_contrast_forward.md`: 53, 61; 119-131, 150-155; 156.
+- `f4_deployment/trend_overlay.md`: 147, 478-480; 481-486; 484-485, 492.
+- `f4_deployment/vol_managed_spy.md`: 199, 530-536; 532-534; 538-539.
+- `f5_hedging/hedge_sizing.md`: 121; 121; none.
+- `f5_hedging/hedge_timing.md`: 212; 212; none.
+- `f5_hedging/index_bear_hedge.md`: 28, 66-80, 296; 291-298, 386-391; 393.
+- Looks: `f4_deployment/holdout_seal.md` 66-74; `backtests/study_output/tier_contrast_forward-looks.jsonl` (1 line).
+
 ## Terminology legend
 
 Every registration is a scientific pre-registration. Its recurring sections
