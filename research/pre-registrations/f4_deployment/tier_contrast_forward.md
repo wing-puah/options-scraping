@@ -45,7 +45,7 @@ The in-sample tier means are now printed, so any in-sample contrast would be gra
 
 - The analysis pipeline keeps emitting v4 plays. The operator may stop it in the move to a mechanical book. Then the read lapses and says so.
 - The backtest keeps pricing those plays into the v4 `BacktestResults` tab.
-- The module `scripts/backtest_study/f4_deployment/tier_contrast_forward.py` is OWED. It must be built and its tests must pass before the first forward row can close. No outcome can exist before the build.
+- The module `scripts/backtest_study/f4_deployment/tier_contrast_forward.py` is OWED. It must be built and its tests must pass before the first forward row can close. No outcome can exist before the build. _Resolved at build: the module was built on 2026-11-28, and its two owed parts on 2026-12-10._
 
 ## Population and basis, fixed here
 
@@ -106,7 +106,7 @@ Every row the ladder would refuse for its tier. Vetoed rows are not Tier C.
 
 1. A minus C, and B minus C, each with its interval.
 2. Each tier's mean R against zero, with its interval.
-3. The contrast with exit marks capped inside the closing quote ([the exit-mark finding](../../current.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)).
+3. The contrast with exit marks capped inside the closing quote ([the exit-mark finding](../../current.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)). How the cap is computed is fixed under [Resolved at build (2026-12-10)](#resolved-at-build-2026-12-10).
 4. The within-date contrast: for each date with both arms, that date's AB mean minus its C mean; then the mean over those dates, with a date bootstrap. This is the robustness line. If its sign differs from the graded contrast, the report says so in one line.
 5. Rows and dates per tier, vetoed rows, and proxy rows.
 6. The option-cache state at the run (check 12 below).
@@ -154,8 +154,37 @@ On the firing run, in order. A failed gate prints `REFUSED (gate)` and writes no
 - Every later run prints that file and regrades nothing.
 - **Look log.** Every run, before or after the read, appends one line to `backtests/study_output/tier_contrast_forward-looks.jsonl`: run date, prefix end, counts per arm, and the token printed. Peeks stay visible.
 - **Sunset 2028-11-27.** If no D\* exists on signal dates up to then, once every forward row dated to then has closed, the word is `LAPSED`.
-- **Pipeline stop.** If v4 plays stop being emitted, and the floors still fail once every v4 row has closed, the word is `LAPSED`, with the reason.
+- **Pipeline stop.** If v4 plays stop being emitted, and the floors still fail once every v4 row has closed, the word is `LAPSED`, with the reason. What counts as stopped is fixed under [Resolved at build (2026-12-10)](#resolved-at-build-2026-12-10).
 - **Peeks elsewhere.** Other modules, such as `regime_map` and `v4_bridge`, may print v4 tier means that include forward dates. Such a print is a peek this file cannot log. It cannot move the result, because the floors, D\*, the statistic and the words are fixed here. Any change after such a peek is a new registration. _Resolved at second read (2026-11-28)._
+
+## Resolved at build (2026-12-10)
+
+These rulings were made while the two owed parts were built. No forward R had been read: both runs so far printed counts only. They change no constant, gate, floor or verdict word.
+
+### The capped exit mark, printed figure 3
+
+- **What is capped.** On a junk-quote day the backtest marks a contract at that day's last trade. When that day's closing quote has a bid and an ask, the capped mark is the last trade moved inside the quote.
+- **A carried last trade is capped too.** A later junk day with no trade carries the earlier mark forward. If that mark was a junk day's last trade, it is capped inside that earlier day's quote.
+- **What is left alone.** Every other mark is unchanged. That covers a day with a clean quote, a mark carried from a clean day, and a junk day with no bid. A no-bid day keeps its last trade even above the ask.
+- **Exits are replayed.** The cap applies to every daily mark on the path. A capped mark can move the exit day, so each graded row is simulated again from the option cache. Nothing is fetched.
+- **Same basis.** Each row is replayed twice, under the production mark and under the cap. A row counts only when the replay rebuilt its stored legs and the production replay returns the stored R to within 0.000001.
+- **What prints.** The capped contrast, beside the uncapped contrast on the same rows. Three counts print with it: rows used, rows not rebuilt, and rows rebuilt but not reproduced.
+- **When it runs.** Only on the firing run, after the gates pass. A refused run never calls it. If the replay fails, the line prints the failure, and the token, the stored read and the look log are unaffected.
+- **Config.** The replay reads the working `config/backtest.yml`. The same-basis rule drops any row whose result has drifted since it was stored.
+- **Checked in-sample.** On the 1,101 real rows dated on or before 2026-11-27, every row was rebuilt, 1,100 were reproduced, and the cap changed 92. No R was printed.
+
+### Pipeline stop
+
+- **The rule.** v4 emission has stopped when the newest signal date in the v4 AnalysisClaude export is more than 45 calendar days before the run date. An export with no v4 date also counts as stopped.
+- **The export must be fresh.** The rule reads only an export file written within 7 calendar days of the run date. A stale export never stops the read; the run says the export must be refreshed. A missing or unreadable export is unknown, and unknown is not stopped.
+- **The flag only records a reason.** `--pipeline-stopped REASON` is stored in the look log. It never produces `LAPSED` on its own.
+- **`LAPSED` by a stop is not sticky.** The verdict table still also requires that no forward row is pending. If emission resumes, a later run prints `STILL-OPEN` again.
+- **A known limit.** Freshness is read from the file's modification time. An old export copied back from a backup looks fresh. Refresh the exports before trusting a stop.
+- **Why 45 days.** It matches the daily loop's default pricing lookback. A gap that long means the loop has priced nothing new.
+
+### Looks by other runs
+
+The "Peeks elsewhere" clause already covers a suite re-run that prints v4 tier means on forward dates. No code logs such a print. It is recorded by hand in the [open forward reads](../README.md#open-forward-reads) table, in this study's "Looks spent" cell. The daily loop's backtest summary carries no tier label and is not a look at the contrast.
 
 ## Verdicts, worded now
 
