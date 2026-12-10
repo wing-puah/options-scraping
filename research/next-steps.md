@@ -695,6 +695,19 @@ Decisions owed. None of these is a study.
     2027. Evidence:
     [`current.md`](current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime).
 
+    - **The capped line (2026-12-10).** On the firing run each graded row is replayed from the
+      cache with junk-day last trades moved inside the closing quote. It prints beside the
+      uncapped contrast on the same rows, and it is never graded.
+    - **Pipeline stop (2026-12-10).** Emission has stopped when a fresh v4 export holds no
+      signal date in the last 45 days. The `--pipeline-stopped` flag now only records a reason.
+    - **Review.** An independent code review found three faults in the first build, all fixed
+      before commit. The rulings are in the registration under
+      [Resolved at build](pre-registrations/f4_deployment/tier_contrast_forward.md#resolved-at-build-2026-12-10).
+    - **Second look, 2026-12-10.** The run printed counts only and `STILL-OPEN`: 45 forward
+      rows, and one closed position in the complete prefix.
+    - **Not fixed.** `main()` never passes `era_ok`, so gate G1 always passes. The module
+      still refuses any other era at start. Worth one line at the next touch.
+
 <a id="forward-reads-table"></a>
 26. **DONE 2026-12-10 — the open forward reads are listed in one table; 14 rows need a ruling.**
     [The table](pre-registrations/README.md#open-forward-reads) holds 37 open reads. Each row
