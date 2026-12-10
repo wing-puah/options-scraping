@@ -36,7 +36,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 |---|---|---|
 | S1 | Price the new dates: backtest and proxy bounded with `--start`, then `export_tabs.py` and `check_pipeline.py` | the 2026-12-09 analysis, for that date only |
 | S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
-| S3 | Build one table of the open forward reads (item 26) | nothing |
+| S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 36 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
 | S5 | Census the journal's mapped closes, then register `operator_read` forward-only ([§2.5](#s2-5)) | nothing |
 | S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
@@ -690,14 +690,19 @@ Decisions owed. None of these is a study.
     [`current.md`](current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime).
 
 <a id="forward-reads-table"></a>
-26. **OPEN 2026-12-10 — no single place lists the open forward reads.** About twenty studies
-    hold one. Each start date, fire condition and sunset lives only in its own registration.
-    `status-2026-11-21.md` §4 is a snapshot from before the unseal. Build one table in
-    [`pre-registrations/README.md`](pre-registrations/README.md) with these columns: study,
-    window start, fire condition, expected date, sunset, looks spent, and whether the sell-off
-    that began in October 2026 counts. Fill each row from the registration and the module's own
-    census. A first pass suggests several reads exclude this sell-off by their own start dates;
-    the table confirms or corrects that. Plan step S3.
+26. **DONE 2026-12-10 — the open forward reads are listed in one table; 14 rows need a ruling.**
+    [The table](pre-registrations/README.md#open-forward-reads) holds 36 open reads. Each row
+    gives the window start, fire condition, sunset, looks spent, and whether the sell-off that
+    began in October 2026 counts. It was built from the registration text alone, and nine rows
+    were checked against their source lines. No census was run.
+
+    - **What it shows about this sell-off.** `index_bear_hedge` and `state_map` exclude it by
+      their start dates. Nine rows depend on a census. The book-based reads count it.
+    - **Rulings owed.** The list under the table names 14 rows whose registration is silent or
+      contradicts itself. The two that matter first are `mechanical_baseline` and
+      `spy_put_write`: each has a clause saying a null verdict never earned its forward read.
+    - **Upkeep.** Add a row when a registration with a forward read is accepted. Edit the row
+      when a read fires, lapses, or a look is spent.
 
 <a id="selloff-risk-budget"></a>
 27. **CANDIDATE 2026-12-10 — `selloff_risk_budget`, drafted nowhere yet.** It asks how many
@@ -723,8 +728,9 @@ Decisions owed. None of these is a study.
     and none printed a positive verdict. They are `market_read`, `baseline_read`, `state_map`,
     `regime_confirm`, `tail_breach`, `tail_breach_intraday`, `tail_rebound`,
     `tail_rebound_etf`, `ticker_regime_move` and `signal_call_calendar`. Their forward reads
-    keep accruing, and no decision waits on them. Recommended: adopt. Also check, before the
-    next leg fetch, whether the `daily_vol_structure` forward fetch still has a cell to grade.
+    keep accruing, and no decision waits on them. Recommended: adopt. The `daily_vol_structure`
+    forward fetch stays: its LIVE read grades rows after the holdout once their legs are
+    fetched, so stopping the fetch would freeze that read at `UNDERPOWERED`.
 
 <a id="s0c"></a>
 ## 0c. Study suite — historical, resolved 2026-08-14
