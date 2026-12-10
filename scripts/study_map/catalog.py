@@ -1461,6 +1461,15 @@ STUDIES: dict[str, Study] = {
                 "each arm holds 377 closed positions on 120 signal dates inside the complete "
                 "prefix. No tier statistic prints before then. Nothing ships under any outcome.",
     ),
+    "operator_read": Study(
+        family="deployment", state="open",
+        question="On signal dates from 2026-12-10, do the emitted plays the operator takes "
+                 "earn more backtest R than the plays emitted on the same date that the "
+                 "operator passes over (one confidence sequence on per-date differences, v4, "
+                 "forward only)?",
+        verdict="Registered 2026-12-10 and built 2026-12-10, forward-only. Not yet run on "
+                "forward data. Nothing ships under any outcome.",
+    ),
     "ruin_bound": Study(
         family="deployment", state="open",
         question="The operator will accept a deeper drawdown for more return if a guardrail "
