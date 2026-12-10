@@ -36,9 +36,9 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 |---|---|---|
 | S1 | DONE 2026-12-10 — backtest and proxy ran from 2026-10-26, the exports were refreshed and the cache was backed up. The watchdog fails only on 2026-12-09, whose compile had not yet run | one more pass after the 2026-12-09 analysis |
 | S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
-| S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 36 open reads; 14 rows need a ruling (item 26) | nothing |
+| S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 37 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
-| S5 | Census the journal's mapped closes, then register `operator_read` forward-only ([§2.5](#s2-5)) | nothing |
+| S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only after a counts-only census and a second read ([§2.5](#s2-5)) | the module build |
 | S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
 | S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
 
@@ -697,13 +697,13 @@ Decisions owed. None of these is a study.
 
 <a id="forward-reads-table"></a>
 26. **DONE 2026-12-10 — the open forward reads are listed in one table; 14 rows need a ruling.**
-    [The table](pre-registrations/README.md#open-forward-reads) holds 36 open reads. Each row
+    [The table](pre-registrations/README.md#open-forward-reads) holds 37 open reads. Each row
     gives the window start, fire condition, sunset, looks spent, and whether the sell-off that
     began in October 2026 counts. It was built from the registration text alone, and nine rows
     were checked against their source lines. No census was run.
 
-    - **What it shows about this sell-off.** `index_bear_hedge` and `state_map` exclude it by
-      their start dates. Nine rows depend on a census. The book-based reads count it.
+    - **What it shows about this sell-off.** `index_bear_hedge`, `state_map` and `operator_read`
+      exclude it by their start dates. Nine rows depend on a census. The book-based reads count it.
     - **Rulings owed.** The list under the table names 14 rows whose registration is silent or
       contradicts itself. The two that matter first are `mechanical_baseline` and
       `spy_put_write`: each has a clause saying a null verdict never earned its forward read.
@@ -936,6 +936,32 @@ realised in the PICK and only the journal can measure that.
 - A positive result is a statement about the operator's read, not the prompt.
   Do NOT test this with a stripped-text `prompt_eval` candidate, which would
   remove exactly what the operator reads.
+
+**REGISTERED 2026-12-10 as
+[`operator_read`](pre-registrations/f4_deployment/operator_read.md), forward-only.
+The module is owed.** The design above changed in three ways, each for a
+reason the census or the second reader found.
+
+- **Every tier counts.** A counts-only census on 2026-12-10 found 7 dates with
+  two Tier A or B plays and one of them taken. The operator mostly takes plays
+  the ladder refuses. The floor of 25 ladder-eligible dates could not be met
+  for years.
+- **It is graded by a confidence sequence, not one look.** The operator sees
+  the account daily, so a single-look test would be spoiled. Every run is a
+  look, and the interval is read after 30 active dates.
+- **Late fills and held tickers are in neither arm.** A fill after the first
+  session after the signal date is LATE. A ticker already in the open book is
+  HELD.
+
+What it can see is limited. About 4.5 active dates a month are expected, so
+about 108 by the sunset of 2028-12-10. That resolves an effect of 0.41 R four
+times in five. The likely word for a smaller effect is `UNDERPOWERED-BY-DESIGN`,
+and `NULL` cannot print in the window. Nothing ships under any outcome.
+
+**Next:** build `scripts/backtest_study/f4_deployment/operator_read.py` with
+the 24 mechanics tests, run gate G5 on shuffled in-sample labels, and fold the
+minimum count in. The journal has not run since 2026-11-25; the read needs it
+current.
 
 <a id="s2-6"></a>
 ### 2.6 Rollback triggers — a trigger that printed nothing has not been checked
