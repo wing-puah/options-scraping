@@ -34,7 +34,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 
 | Step | What | Waits on |
 |---|---|---|
-| S1 | Price the new dates: backtest and proxy bounded with `--start`, then `export_tabs.py` and `check_pipeline.py` | the 2026-12-09 analysis, for that date only |
+| S1 | DONE 2026-12-10 — backtest and proxy ran from 2026-10-26, the exports were refreshed and the cache was backed up. The watchdog fails only on 2026-12-09, whose compile had not yet run | one more pass after the 2026-12-09 analysis |
 | S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
 | S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 36 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
@@ -61,6 +61,12 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
   realized results.
 - **S6 is the only new study.** Three other candidates failed a power screen;
   item 27 names them so they are not proposed again.
+
+**Noted on the S1 run.** The exports now hold 1,254 results rows and 2,315 proxy rows, through
+signal date 2026-12-08. The backtest's closing summary prints pooled P&L and its five best and
+worst rows for the whole bounded window, and that window now includes dates from 2026-11-28.
+The summary carries no tier label, so it is not the tier contrast. S4 should still decide
+whether the daily loop's summary needs a cut at the forward start.
 
 **Do not look before the read.**
 
