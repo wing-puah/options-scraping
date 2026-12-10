@@ -29,3 +29,23 @@ REFUSED — GE: the SPY input check failed. Exit 3.
 fetched before the 2026-11-27 session ends on 2026-11-25. The registration requires data through
 the registration date, so no return was computed. The graded run is owed after the 2026-11-27
 close: rerun with `--refresh` after 16:30 New York time that day.
+
+## era none · inputs 0a46a2b · sha 8a31992 — recorded 2026-12-10
+<!-- key era=none sha=8a31992 inputs=0a46a2b -->
+
+population  8,515 SPY · 313 fomc-history · 237 macro-events  (inputs dated 2026-11-27 17:05 … 2026-11-27 19:39)
+run         2026-12-10 12:10:33 · git 8a31992 (main, working tree clean) · exit 0 · 2.5s
+command     python -m scripts.backtest_study.f1_selection.signal.calendar_drift --refresh
+excerpt     verdict
+
+```
+VERDICT
+  GRADED: PF 118 decision days from 2012-01-01, TOM 214 month turns from 2009-01-01, through 2026-11-27; SPY sessions to 2026-12-09; 10000 cycle draw…
+  >>> calendar_drift PF (SPY decision-day close-to-close return, net 2 bps a side, vs other days, 2012 on, Holm m=2): NULL <<<
+  >>> calendar_drift TOM (SPY last session plus first three of the month, net 2 bps a side, vs other days, 2009 on, Holm m=2): NULL <<<
+  >>> calendar_drift FORWARD (events after the registration date): PF STILL-OPEN TOM STILL-OPEN <<<
+  STILL-PAYS needs the CI wholly above 0, a Holm-adjusted p below 0.05, and GL, GP
+  and GV all passing. PRIOR lines are never graded.
+  Nothing ships from this study (calendar_drift.md).
+```
+

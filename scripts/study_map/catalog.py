@@ -608,10 +608,18 @@ STUDIES: dict[str, Study] = {
                  "days, 2012 on) and the turn of the month (the last session plus the first three "
                  "of the next, 2009 on) still beat SPY's other days after publication, net of 2 bps "
                  "a side?",
-        verdict="Registered 2026-11-27. First run 2026-11-27 refused at gate GE, as designed: "
-                "`GE: SPY ends 2026-11-25, before the registration date 2026-11-27`. No return "
-                "was computed. The graded run is owed after the 2026-11-30 US close, "
-                "`python3 -m scripts.backtest_study run calendar_drift --refresh`. Nothing ships.",
+        verdict="Registered 2026-11-27. First graded run 2026-12-10 (yfinance closes to "
+                "2026-12-09, clean tree at `8a31992`): `>>> calendar_drift PF (SPY decision-day "
+                "close-to-close return, net 2 bps a side, vs other days, 2012 on, Holm m=2): "
+                "NULL <<<` on `Delta +0.99 bps per day  CI95 [-17.91 bps, +20.17 bps]  p 0.9316, "
+                "Holm 1.0000`, and `>>> calendar_drift TOM (SPY last session plus first three of "
+                "the month, net 2 bps a side, vs other days, 2009 on, Holm m=2): NULL <<<` on "
+                "`Delta +0.45 bps per day  CI95 [-6.97 bps, +7.86 bps]  p 0.8936, Holm 1.0000`. "
+                "The published years are printed only: PF `Delta +27.44 bps per day  CI95 "
+                "[+6.84 bps, +48.23 bps]  p 0.0084`, TOM `Delta +5.75 bps per day  CI95 "
+                "[-2.47 bps, +13.88 bps]  p 0.1630`. Forward `PF STILL-OPEN TOM STILL-OPEN`, one "
+                "event each against a floor of 40. The 2026-11-27 run refused at gate GE, as "
+                "designed. Nothing ships.",
     ),
     "spy_dip_forward": Study(
         family="selection", state="open",
