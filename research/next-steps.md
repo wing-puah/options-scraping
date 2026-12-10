@@ -12,6 +12,77 @@ its number as a one-line stub with a link. Written 2026-08-31, cut to queue-only
 <a id="s0"></a>
 ## 0. Repo state — read first
 
+<a id="plan-20261210"></a>
+### Plan from 2026-12-10 — clear the owed runs, track the forward reads, one new study
+
+**The position.** No research ran between 2026-11-28 and 2026-12-10, and the
+study exports still end at 2026-11-25. This plan clears the owed runs first,
+then builds one table of the open forward reads, then drafts at most one new
+study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
+
+**What a read-only check found on 2026-12-10.**
+
+- The analysis and backtest exports were last written on 2026-11-27. They hold
+  no row dated after 2026-11-25.
+- The shares-only price files under `backtests/<study>/` also end at
+  2026-11-25. So `calendar_drift` never had its graded run.
+- `BaselineDaily` runs to 2026-12-08. It has no row for 2026-12-02, because
+  that session has no scrape.
+- The analyses for 2026-12-07 and 2026-12-08 were written on 2026-12-10. Both
+  label the market `BEAR` with expanding volatility. The 2026-12-09 analysis
+  waits on its compile.
+
+| Step | What | Waits on |
+|---|---|---|
+| S1 | Price the new dates: backtest and proxy bounded with `--start`, then `export_tabs.py` and `check_pipeline.py` | the 2026-12-09 analysis, for that date only |
+| S2 | Run `calendar_drift` graded with `--refresh`, then its record, catalog verdict, study-map row, outcome line and `study_review` grade | nothing |
+| S3 | Build one table of the open forward reads (item 26) | nothing |
+| S4 | Finish the two owed parts of `tier_contrast_forward` ([item 25](#tier-contrast-forward)), and decide how a suite re-run logs a look at forward tier means | the capped line waits on [item 22](#exit-mark-clock) |
+| S5 | Census the journal's mapped closes, then register `operator_read` forward-only ([§2.5](#s2-5)) | nothing |
+| S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
+| S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
+
+**Why this order.**
+
+- **S2 loses nothing by running late.** Gate `GE` fixes the final session, and
+  each refreshed run counts forward events by event date. The 2026-12-09 FOMC
+  day still counts.
+- **S3 comes before any re-run on refreshed exports.** The 2026-11-21 peek
+  spent three forward reads
+  ([entry](current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
+  This sell-off is the first on the v4 book, so the same mistake is cheap to
+  repeat.
+- **Hold the full suite until S4 is settled.** On refreshed exports,
+  `regime_map` and `v4_bridge` print v4 tier means that include rows dated from
+  2026-11-28. `tier_contrast_forward` has no way to log that look today.
+- **S5 is the most direct test of the flow layer.** It grades the plays the
+  operator took. The journal now holds more mapped closes than the gate in §2.5
+  asks for. The registration is forward-only, because the operator has seen the
+  realized results.
+- **S6 is the only new study.** Three other candidates failed a power screen;
+  item 27 names them so they are not proposed again.
+
+**Do not look before the read.**
+
+- Tier A and B against Tier C on rows dated from 2026-11-28.
+- `focus_list` outcomes inside its forward window.
+- Option P&L on a sell-off trigger or a volatility onset dated after its
+  study's registration.
+- Any ad hoc bear or index-hedge tally for this sell-off.
+
+`refuse_floor_forward` is the exception. It is graded by a confidence sequence,
+so each suite run may read it.
+
+**Owed by the operator, most blocking first.**
+
+1. [Item 22](#exit-mark-clock), the exit-mark rule. It holds `selection_order`
+   O3 and the capped line of `tier_contrast_forward`.
+2. Item 20: the `spy_dip_forward` evidence line, the §4 gap-up prohibition, and
+   the DBC ruling.
+3. Item 28: close the market-state forecast family to new registrations.
+4. §2.34 and §2.16, two production changes that wait on a go-ahead.
+5. The scraper: keep or stop. Undecided since 2026-10-23.
+
 <a id="plan-20261013"></a>
 ### Plan from 2026-10-13 — decide whether the flow layer earns its keep
 
@@ -612,6 +683,43 @@ Decisions owed. None of these is a study.
     each arm holds 377 closed positions on 120 signal dates. That is expected near September
     2027. Evidence:
     [`current.md`](current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime).
+
+<a id="forward-reads-table"></a>
+26. **OPEN 2026-12-10 — no single place lists the open forward reads.** About twenty studies
+    hold one. Each start date, fire condition and sunset lives only in its own registration.
+    `status-2026-11-21.md` §4 is a snapshot from before the unseal. Build one table in
+    [`pre-registrations/README.md`](pre-registrations/README.md) with these columns: study,
+    window start, fire condition, expected date, sunset, looks spent, and whether the sell-off
+    that began in October 2026 counts. Fill each row from the registration and the module's own
+    census. A first pass suggests several reads exclude this sell-off by their own start dates;
+    the table confirms or corrects that. Plan step S3.
+
+<a id="selloff-risk-budget"></a>
+27. **CANDIDATE 2026-12-10 — `selloff_risk_budget`, drafted nowhere yet.** It asks how many
+    fixed-stop long positions stop out together when volatility spikes. The answer would set a
+    cap on open same-direction positions that keeps the joint loss inside the `ruin_bound`
+    bounds. It is a risk calibration, not an edge search. Plan step S6.
+
+    - **Anchor.** Published work finds equity correlations rise in falling markets (Longin and
+      Solnik 2001; Ang and Chen 2002). Verify both citations and their effect sizes before the
+      draft.
+    - **Nearest studies.** `concurrency_correlation` and `ruin_bound` both read the 2024 to 2026
+      book. This one would read about 25 years of shares data, split by volatility state.
+    - **Power.** A rough screen says the test can see an effect of the published size. The
+      draft must confirm that with a planted effect before any outcome.
+    - **Data.** Sector, index and VIX histories are cached. Single names need a fetch.
+    - **Dropped at the power screen.** The variance risk premium as a SPY predictor, staged
+      re-entry against a lump sum, and a stop-loss rule on SPY. Do not propose them again
+      without a new power argument.
+
+<a id="close-state-forecast-family"></a>
+28. **OPEN 2026-12-10 — proposed: close the market-state forecast family to new
+    registrations.** Ten studies asked whether a market state forecasts SPY or times an entry,
+    and none printed a positive verdict. They are `market_read`, `baseline_read`, `state_map`,
+    `regime_confirm`, `tail_breach`, `tail_breach_intraday`, `tail_rebound`,
+    `tail_rebound_etf`, `ticker_regime_move` and `signal_call_calendar`. Their forward reads
+    keep accruing, and no decision waits on them. Recommended: adopt. Also check, before the
+    next leg fetch, whether the `daily_vol_structure` forward fetch still has a cell to grade.
 
 <a id="s0c"></a>
 ## 0c. Study suite — historical, resolved 2026-08-14
