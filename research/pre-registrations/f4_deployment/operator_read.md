@@ -176,7 +176,7 @@ A failed gate prints `REFUSED (gate)` and its own figure only, never a mean or i
 
 ## Resolved at build (2026-12-10)
 
-These rulings were made while the module was built and reviewed. No forward row had a label: the journal ended 2026-11-25, and the first run printed counts of zero. They change no constant, window or verdict word.
+These rulings were made while the module was built and reviewed. No forward row had a label, and the first run printed counts of zero. The journal copy read for the census and for G5 ended 2026-11-25. The scheduled job had journalled later sessions, which the laptop pulled after the build; both the census and G5 end at 2026-11-25 by design. They change no constant, window or verdict word.
 
 ### Gate G5, as run
 
