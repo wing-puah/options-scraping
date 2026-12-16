@@ -103,6 +103,25 @@ jobs:
         id: session
         run: python .github/scripts/pacemaker_gate.py
 
+      # A cron delivered many hours late lands before 09:00 UTC (12-11 at 03:08,
+      # 12-15 at 07:26). Its wait to 14:50 outlasted this job's 350-minute timeout,
+      # so the run was cancelled and scraped nothing. While it sat "in progress" the
+      # laptop kick and later dispatches read it as covering the day and stood
+      # down: both sessions were lost. A run that cannot wait out the gap now FAILS
+      # at once. A failed run covers nothing, so the 10:00 UTC kick still dispatches.
+      - name: Too early to wait for the window?
+        if: steps.session.outputs.open == 'true'
+        run: |
+          first=$(echo "$EARLY_TIMES $LATE_TIMES $UNUSUAL_TIMES" | awk '{print $1}')
+          [ -z "$first" ] && exit 0
+          now=$(date -u +%H%M)
+          now_m=$(( 10#${now:0:2} * 60 + 10#${now:2:2} ))
+          wait_m=$(( 10#${first:0:2} * 60 + 10#${first:2:2} - 10 - now_m ))
+          if [ "$wait_m" -gt 330 ]; then
+            echo "::error::Started at $now UTC, $wait_m min before the window; the gate times out at 350. Standing down without covering the day; dispatch nearer 15:00 UTC."
+            exit 1
+          fi
+
       - name: Has an earlier run already got today?
         id: dupe
         env:
