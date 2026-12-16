@@ -8,10 +8,23 @@
 #
 # Deliberately NOT `set -e` on the scrape itself: one failed capture must not
 # cost every later one. Failures surface as ::warning:: annotations.
+#
+# A refused Barchart login (exit $AUTH_EXIT) is retried after $AUTH_RETRY_DELAY
+# seconds, up to $AUTH_RETRIES more times. Barchart silently refuses about half
+# of fresh logins from GitHub runners; the same runner often gets in a few
+# minutes later (2026-12-16 tally of 28 runs). Without this, a refusal cost the
+# whole hourly slot. Any other failure is not retried.
 set -uo pipefail
 
 : "${TIMES:=}"
 : "${UNUSUAL_TIME:=}"
+: "${AUTH_RETRIES:=2}"
+: "${AUTH_RETRY_DELAY:=180}"
+# Overridable for tests only.
+: "${SCRAPE_CMD:=python scripts/collector/daily/scrape_flow.py}"
+
+# Must equal lib.barchart.session.BARCHART_AUTH_EXIT_CODE (pinned by a test).
+AUTH_EXIT=5
 
 now_hhmm() { date -u +%H%M; }
 
@@ -25,13 +38,24 @@ sleep_until() {
 }
 
 scrape() {
-  local mode="$1" label="$2"
-  echo "--- $(date -u +%H:%M) UTC — scraping --mode $mode ---"
-  if python scripts/collector/daily/scrape_flow.py --mode "$mode"; then
-    echo "--- $(date -u +%H:%M) UTC — $mode scrape OK ---"
-  else
-    echo "::warning::$mode scrape for $label UTC failed; continuing"
-  fi
+  local mode="$1" label="$2" try=0 rc
+  while :; do
+    echo "--- $(date -u +%H:%M) UTC — scraping --mode $mode ---"
+    $SCRAPE_CMD --mode "$mode"
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+      echo "--- $(date -u +%H:%M) UTC — $mode scrape OK ---"
+      return 0
+    fi
+    if [ "$rc" -eq "$AUTH_EXIT" ] && [ "$try" -lt "$AUTH_RETRIES" ]; then
+      try=$((try + 1))
+      echo "::warning::$mode scrape for $label UTC: Barchart refused the login; retry $try/$AUTH_RETRIES in ${AUTH_RETRY_DELAY}s"
+      sleep "$AUTH_RETRY_DELAY"
+      continue
+    fi
+    echo "::warning::$mode scrape for $label UTC failed (exit $rc); continuing"
+    return 0
+  done
 }
 
 for t in $TIMES; do
