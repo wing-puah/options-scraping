@@ -1,6 +1,6 @@
 # Archive 23 — 2026-09-27 to 10-09: suite re-runs, operator rulings, `narrow_to_fit`, and the parked drafts run
 
-_Status: historical (covers 2026-09-27 to 10-09). Conclusions stand as of 2026-12-22. Live record: [current.md](../current.md)._
+_Status: historical (covers 2026-09-27 to 10-09). Not re-reviewed when cut on 2026-12-22: entries were moved verbatim, and a later entry or volume may supersede one here. Check a figure against later volumes first. Live record: [current.md](../current.md)._
 
 Covers 2026-09-27 to 10-09: suite re-runs, operator rulings, `narrow_to_fit`, and the parked drafts run. Moved here verbatim from `current.md` on 2026-12-22; only its
 relative links were re-based one level. Sections run newest first, as they did in `current.md`.

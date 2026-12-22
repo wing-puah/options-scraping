@@ -1,6 +1,6 @@
 # Archive 28 — the state-of-play headline list through 2026-11-28, and the 2026-09-20 block
 
-_Status: historical (covers 2026-08-31 to 2026-11-28 for the headlines, and 2026-09-20 for the block). Conclusions stand as of 2026-12-22. Live record: [current.md](../current.md)._
+_Status: historical (covers 2026-08-31 to 2026-11-28 for the headlines, and 2026-09-20 for the block). Not re-reviewed when cut on 2026-12-22: moved verbatim, and the 2026-09-20 block was already marked stale in `current.md` (it describes the 09-19 book). Check a figure against later volumes first. Live record: [current.md](../current.md)._
 
 Moved here verbatim from `current.md` on 2026-12-22 when the log was archived to its ~400-line
 limit. It holds the one-paragraph headlines that sat under "State of play" for every entry that

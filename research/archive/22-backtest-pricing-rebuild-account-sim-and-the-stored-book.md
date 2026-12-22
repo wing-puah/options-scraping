@@ -1,6 +1,6 @@
 # Archive 22 — 2026-09-19 to 09-24: backtest pricing rebuilt, `account_sim` re-runs, and the stored-book repairs
 
-_Status: historical (covers 2026-09-19 to 09-24). Conclusions stand as of 2026-12-22. Live record: [current.md](../current.md)._
+_Status: historical (covers 2026-09-19 to 09-24). Not re-reviewed when cut on 2026-12-22: entries were moved verbatim, and a later entry or volume may supersede one here. Check a figure against later volumes first. Live record: [current.md](../current.md)._
 
 Covers 2026-09-19 to 09-24: backtest pricing rebuilt, `account_sim` re-runs, and the stored-book repairs. Moved here verbatim from `current.md` on 2026-12-22; only its
 relative links were re-based one level. Sections run newest first, as they did in `current.md`.

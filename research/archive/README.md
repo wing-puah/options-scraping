@@ -6,7 +6,8 @@ sections move into a new volume here and gain a row in the section index at the
 foot of this page.
 
 **Every volume carries a status line** directly under its title. It reads
-`_Status: historical (covers …). Conclusions stand as of <date>._`, or names
+`_Status: historical (covers …). Conclusions stand as of <date>._`, or says the
+volume was cut without a review (volumes 22 to 28, 2026-12-22), or names
 what superseded it after a `Superseded / qualified by:` label, as a link to the
 document and section that changed plus a few words on what changed. Read the top
 of any volume for the shape. The line exists because an agent sometimes reaches
