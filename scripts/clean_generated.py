@@ -54,6 +54,7 @@ Usage:
 import argparse
 import os
 import re
+import time
 import shutil
 import subprocess
 import sys
@@ -141,7 +142,8 @@ class Target:
     (`logs/*.log`), not the directory itself — the runtime dirs are gitignored
     and some scripts assume they exist, so they are emptied, never removed.
     `excludes` are subtracted from the match, for the case where one directory
-    holds both regenerable and irreplaceable output.
+    holds both regenerable and irreplaceable output. `min_age_days` keeps the
+    recent matches, for logs whose newest run something still reads.
     """
     name: str
     globs: tuple[str, ...]
@@ -150,6 +152,7 @@ class Target:
     excludes: tuple[str, ...] = ()
     expensive: bool = False         # needs --caches
     walk_pycache: bool = False      # special-cased: recursive, prunes vendored trees
+    min_age_days: int = 0           # only matches last written at least this long ago
 
 
 TARGETS: tuple[Target, ...] = (
@@ -158,6 +161,21 @@ TARGETS: tuple[Target, ...] = (
         globs=("logs/*.log", "logs/*.log.*"),
         what="rotating run logs; write-only, nothing reads them back",
         regen="written afresh by the next script run",
+    ),
+    Target(
+        name="run-logs",
+        # One file per run of the daily loop, pacemaker, ETF refresh, fetches and
+        # the study queue. Nothing prunes them, and one armu log alone reached
+        # 148 MB. scripts/dashboard.py reads the NEWEST daily-loop log, hence the
+        # age floor. Not matched, so kept: the `*.done` stamps (pacemaker and the
+        # study queue skip work on them), the rolling pacemaker-kick.log, and
+        # archives such as partial_bar_originals-*.tar.gz, which are data.
+        # logs/backfill/ is the same kind of file from backfill_supervisor.sh.
+        globs=("backtests/run_logs/*.log", "backtests/run_logs/*.out", "logs/backfill/*.log"),
+        excludes=("backtests/run_logs/pacemaker-kick.log",),
+        min_age_days=14,
+        what="per-run logs older than 14 days (stamps, the kick log and archives kept)",
+        regen="written afresh by the next run",
     ),
     Target(
         name="site",
@@ -351,10 +369,13 @@ def resolve(target: Target, root: Path) -> list[Path]:
     excluded: set[Path] = set()
     for pattern in target.excludes:
         excluded.update(root.glob(pattern))
+    newest_allowed = time.time() - target.min_age_days * 86400
     hits: set[Path] = set()
     for pattern in target.globs:
         for path in root.glob(pattern):
             if path.name in KEEP_NAMES or path in excluded:
+                continue
+            if target.min_age_days and path.lstat().st_mtime > newest_allowed:
                 continue
             hits.add(path)
     return sorted(hits)

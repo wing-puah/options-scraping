@@ -76,6 +76,27 @@ def test_rolling_result_csvs_are_not_matched_by_the_stamped_glob(tmp_path):
         "results_20260815_082109.csv", "proxy_results_20260815_084808.csv"}
 
 
+def test_run_logs_target_takes_only_old_logs_and_never_stamps_or_archives(tmp_path):
+    # scripts/dashboard.py reads the newest daily-loop log; pacemaker.sh and
+    # run_study_queue.sh skip work on the *.done stamps; the tar.gz is data.
+    import os
+    import time
+    old = time.time() - 30 * 86400
+    logs = tmp_path / "backtests" / "run_logs"
+    for name, aged in (("daily-loop-20261101-0100.log", True), ("study-x-20261101-0100.out", True),
+                       ("daily-loop-today.log", False), ("pacemaker-2026-11-01.done", True),
+                       ("pacemaker-kick.log", True), ("partial_bar_originals-20261127.tar.gz", True)):
+        _touch(logs / name)
+        if aged:
+            os.utime(logs / name, (old, old))
+    _touch(tmp_path / "logs" / "backfill" / "run-20260922-135401.log")
+    os.utime(tmp_path / "logs" / "backfill" / "run-20260922-135401.log", (old, old))
+    target = next(t for t in TARGETS if t.name == "run-logs")
+
+    assert {p.name for p in resolve(target, tmp_path)} == {
+        "daily-loop-20261101-0100.log", "study-x-20261101-0100.out", "run-20260922-135401.log"}
+
+
 def test_journal_pages_are_excluded_from_the_site_target(tmp_path):
     # `make study-docs` rebuilds the map and chart pages but NOT journal-*.html,
     # which needs a real journal run against that date's broker pull. A deleted
