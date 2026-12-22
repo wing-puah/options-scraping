@@ -113,7 +113,8 @@ Journal / production tier (`scripts/journal/`):
 - Flex is the ONLY broker transport. Fix a coverage gap by dropping an export into
   `portfolio/input/`, never by re-scoping the Flex query.
 - `/journal/` is gitignored in full (account ids, positions). The leading slash is
-  load-bearing. Nothing from it may enter a tracked fixture.
+  load-bearing. Nothing from it may enter a tracked fixture
+  (`tests/test_no_broker_data_tracked.py` fails on a tracked broker export or account number).
 - Exposure caps bind on a ticker's signed total against live NetLiquidation;
   `s03_risk.py::assess` and `s04b_page.py::_breach_count` are deliberate twins. Change both by hand.
 - ONE model call in the pipeline: `judge()` in `s06_recommend.py`.
