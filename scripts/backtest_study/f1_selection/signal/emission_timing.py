@@ -63,6 +63,7 @@ from scripts.backtest_study.lib import underlying as U  # noqa: E402
 from scripts.backtest_study.lib.book import CREDIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import PATH_CAP_DAYS, Trade, replay  # noqa: E402
 from scripts.backtest_study.lib.replay_basis import bounded  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # The runner promotes -latest.txt on these codes instead of deleting it. It
 # finds this by AST parse, so it must stay a PLAIN SET LITERAL — a
@@ -123,10 +124,6 @@ DEBIT_STOP_LOSS = 0.75
 OVERNIGHT_GAP_NOTE = ("recorded prior finding (research/archive/11-exit-conditioning.md "
                       "s6): the signal-close -> entry-open gap means +0.06% (-0.01 sigma) "
                       "on this book — quoted for context, nothing here rests on it")
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

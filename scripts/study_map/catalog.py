@@ -2052,6 +2052,11 @@ INFRA: dict[str, str] = {
                                   "ATR%, efficiency ratio, VRP, beta. This family is the ML "
                                   "re-open condition — none of it existed when B1 searched "
                                   "496 subsets.",
+    "lib/report.py": "Section-header printers (hdr, hdr100) the studies share instead of "
+                     "each carrying a copy; the text is byte-identical to the copies. "
+                     "Carries no verdict.",
+    "lib/provenance.py": "git read-outs for report headers (git, git_blank) the studies "
+                         "share instead of each carrying a private _git. Carries no verdict.",
     "lib/volume_features.py": "As-of-entry VOLUME columns: unusual-O/S (flow contracts / "
                           "share volume), relative-volume z, Amihud. Split-guarded, "
                           "rescaled tickers withheld from the window features. Built for "

@@ -43,6 +43,7 @@ from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import pbo as PBO  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import format_pending, load_book, norm_play  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 
 DESIGNED_REFUSAL_EXIT_CODES = {2, 3}
 
@@ -523,10 +524,6 @@ def run_cscv(M):
 # ════════════════════════════════════════════════════════════════════════════
 # Report helpers
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(t):
-    print("\n" + "=" * 100 + f"\n{t}\n" + "=" * 100)
-
 
 def sub(t):
     print("\n" + f"--- {t} ".ljust(100, "-"))

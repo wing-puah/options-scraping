@@ -65,6 +65,7 @@ from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import mtm_curve as MC  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 
 # Era refusals from `load_book` (exit 2 thin era, exit 3 wrong era).
 DESIGNED_REFUSAL_EXIT_CODES = {2, 3}
@@ -115,10 +116,6 @@ STILL_OPEN = "STILL-OPEN"
 FWD_CONFIRMED = "FORWARD-CONFIRMED"
 FWD_REFUTED = "FORWARD-REFUTED"
 FWD_NULL = "FORWARD-NULL"
-
-
-def hdr(t):
-    print("\n" + "=" * 100 + f"\n{t}\n" + "=" * 100)
 
 
 def sub(t):

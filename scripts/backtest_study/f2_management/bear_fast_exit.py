@@ -79,6 +79,7 @@ from scripts.backtest_study.lib.harness import MAX_LOSS_ABS, Trade, replay  # no
 from scripts.backtest_study.lib.replay_basis import (  # noqa: E402
     classify as _classify, unreachable_reasons,
 )
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 DESIGNED_REFUSAL_EXIT_CODES = frozenset({2, 3})
 
@@ -559,10 +560,6 @@ def verdict(prim: dict, repl: dict | None) -> tuple[str, list[str]]:
 # =============================================================================
 # Report
 # =============================================================================
-
-def hdr(t: str) -> None:
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def sub(t: str) -> None:
     print(f"\n--- {t} " + "-" * max(0, 72 - len(t)))

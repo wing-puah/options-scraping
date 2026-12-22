@@ -91,6 +91,7 @@ from scripts.backtest_study.lib.harness import Trade, replay  # noqa: E402
 from scripts.backtest_study.lib.ladder_targets import third_fridays  # noqa: E402
 from scripts.backtest_study.lib.replay_basis import bounded  # noqa: E402
 from scripts.backtest_study.lib.underlying import _load_ohlc_cache  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # Era refusals from `load_book` (exit 2 thin era, exit 3 wrong era).
 DESIGNED_REFUSAL_EXIT_CODES = {2, 3}
@@ -135,10 +136,6 @@ GRID_REACH = 8
 SPOT_CONTRACTS = 5
 
 log = logging.getLogger("mechanical_benchmark")
-
-
-def hdr(title: str) -> None:
-    print(f"\n{'=' * 78}\n{title}\n{'=' * 78}")
 
 
 # ════════════════════════════════════════════════════════════════════════════

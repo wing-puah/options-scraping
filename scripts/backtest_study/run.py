@@ -110,6 +110,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
+from scripts.backtest_study.lib.provenance import git  # noqa: E402
 
 PKG = "scripts.backtest_study"
 STUDY_DIR = Path(__file__).resolve().parent
@@ -373,11 +374,7 @@ def _bulk_run(name: str) -> bool:
 
 
 def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
+    return git(*args, root=ROOT)
 
 
 def _count_rows(p: Path) -> int:

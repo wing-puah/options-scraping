@@ -64,6 +64,7 @@ from scripts.backtest_study.lib import era  # noqa: E402
 from scripts.backtest_study.lib import hedge_criteria as HC  # noqa: E402
 from scripts.backtest_study.lib import mtm_curve as M  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # 2 thin era / 3 era mismatch belong to lib/era.py. G-MTM (4) and G-HASH (5)
 # are real failures, not designed refusals, so they are not listed here.
@@ -725,10 +726,6 @@ def early_read(deltas: list[float], carry_per_session: float,
 # ════════════════════════════════════════════════════════════════════════════
 # Printing helpers
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(title: str) -> None:
-    print(f"\n{'=' * 78}\n{title}\n{'=' * 78}")
-
 
 def money(v) -> str:
     if v is None or v != v:

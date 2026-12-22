@@ -61,6 +61,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib import text_corpus as TC  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # The runner promotes -latest.txt on these codes instead of deleting it. It
 # finds this by AST parse, so it must stay a PLAIN SET LITERAL -- a
@@ -197,10 +198,6 @@ FORBIDDEN_PAYLOAD_KEYS = frozenset({
 
 
 # ── printing ────────────────────────────────────────────────────────────────
-
-def hdr(t: str) -> None:
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def sub(t: str) -> None:
     print(f"\n--- {t} " + "-" * max(0, 72 - len(t)))

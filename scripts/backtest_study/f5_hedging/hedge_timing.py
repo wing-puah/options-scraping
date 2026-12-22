@@ -70,6 +70,7 @@ from scripts.backtest_study.lib import triggers as TRIG  # noqa: E402
 from scripts.backtest_study.lib import underlying_features as UF  # noqa: E402
 from scripts.backtest_study.lib.book import CREDIT_PROD, DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.underlying import Bar, load_bars  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # G2 (the SPY series cross-check) refuses rather than fails. 2 and 3 belong to
 # lib/era.py's thin-era and era-mismatch refusals; this study numbers from 4.
@@ -120,10 +121,6 @@ VERDICTS = ("NOT EVALUABLE", "UNDERPOWERED", "TIMING-CANDIDATE",
 # ════════════════════════════════════════════════════════════════════════════
 # printing helpers (shape copied from hedge_sizing.py, 2026-08-11)
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def sub(t):
     print(f"\n--- {t} " + "-" * max(0, 72 - len(t)))

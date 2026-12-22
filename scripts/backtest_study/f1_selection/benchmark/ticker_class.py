@@ -47,6 +47,7 @@ from scripts.backtest_study.lib import pbo as PBO  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import CREDIT_PROD, DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import replay  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 from scripts.journal.lib.mapping import ladder_tier as mapping_ladder_tier  # noqa: E402
 
 DESIGNED_REFUSAL_EXIT_CODES = {2, 3}
@@ -648,10 +649,6 @@ def run_cscv(rows, groups, weights, months):
 # ════════════════════════════════════════════════════════════════════════════
 # Report
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(t):
-    print("\n" + "=" * 100 + f"\n{t}\n" + "=" * 100)
-
 
 def sub(t):
     print("\n" + f"--- {t} ".ljust(100, "-"))

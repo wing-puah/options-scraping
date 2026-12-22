@@ -46,6 +46,7 @@ from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import CREDIT_PROD, DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import replay  # noqa: E402
 from scripts.backtest_study.lib import triggers  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 BEAR_STRUCTURES = ("bear_put_spread", "bear_call_spread", "long_put")
 
@@ -112,10 +113,6 @@ CREDIT_GRID = [
     ("sl 1.5x", {**CREDIT_PROD, "sl": 1.50}),
     ("trail .50 trig .50", {**CREDIT_PROD, "trig": 0.50, "trail": 0.50}),
 ]
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

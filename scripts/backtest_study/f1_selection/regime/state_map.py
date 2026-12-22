@@ -36,7 +36,6 @@ import contextlib
 import csv
 import io
 import math
-import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -57,6 +56,7 @@ from scripts.backtest_study.f5_hedging import index_bear_hedge as IBH  # noqa: E
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import pbo as PBO  # noqa: E402
 from scripts.backtest_study.lib.ruin_walk import wilson  # noqa: E402
+from scripts.backtest_study.lib.provenance import git as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/regime/state_map.md"
 # The registration commit's stamp. The file's own date line is still blank.
@@ -1321,14 +1321,6 @@ def res_txt(r: Result | None, scale: float = 100.0, nd: int = 2) -> str:
     if not math.isfinite(r.lo):
         return f"{scale * r.point:+.{nd}f} [—]"
     return f"{scale * r.point:+.{nd}f} [{scale * r.lo:+.{nd}f}, {scale * r.hi:+.{nd}f}] ±{scale * r.half:.{nd}f}"
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
 
 
 def _inventory(path: Path) -> str:

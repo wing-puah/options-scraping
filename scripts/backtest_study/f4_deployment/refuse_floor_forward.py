@@ -50,7 +50,6 @@ import argparse
 import csv
 import json
 import logging
-import subprocess
 import sys
 from collections import defaultdict
 from datetime import datetime
@@ -70,6 +69,7 @@ from scripts.backtest_study.lib import mtm_curve as MC  # noqa: E402
 from scripts.backtest_study.lib import path_bootstrap as PB  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
+from scripts.backtest_study.lib.provenance import git_blank as _git  # noqa: E402
 
 # Era refusals (2 thin era, 3 wrong era) from `load_book`, plus this study's
 # own: no forward date has a loaded row yet.
@@ -285,14 +285,6 @@ def _rel(path: Path) -> str:
         return str(path.relative_to(ROOT))
     except ValueError:
         return str(path)
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, check=False).stdout.strip()
-    except OSError:
-        return ""
 
 
 def export_census(first: str) -> tuple[list[tuple], dict]:

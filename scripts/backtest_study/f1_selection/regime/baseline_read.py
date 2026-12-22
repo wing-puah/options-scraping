@@ -59,7 +59,6 @@ from __future__ import annotations
 import argparse
 import csv
 import math
-import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -80,6 +79,7 @@ from scripts.backtest_study.f1_selection.regime import market_read as MR  # noqa
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import MECH_TABLE_CSV  # noqa: E402
+from scripts.backtest_study.lib.provenance import git as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/regime/baseline_read.md"
 REGISTERED = "2026-10-23"
@@ -272,14 +272,6 @@ def _inventory(path: Path) -> str:
     except ValueError:
         rel = Path(path)
     return f"  {n:>6,} rows  {mtime}  {rel}"
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
 
 
 # ════════════════════════════════════════════════════════════════════════════

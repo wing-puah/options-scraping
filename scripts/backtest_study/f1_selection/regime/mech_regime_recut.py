@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 from scripts.backtest_study.lib import era  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 
 # WHICH POPULATION THIS RUN READS — resolved through `lib/era.py`, never named.
 #
@@ -117,13 +118,6 @@ def side_of(structure):
     if structure in CREDIT_STRUCTS:
         return "credit"
     return np.nan
-
-
-def hdr(title):
-    print()
-    print("=" * 100)
-    print(title)
-    print("=" * 100)
 
 
 def subhdr(title):

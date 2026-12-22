@@ -47,6 +47,7 @@ from scripts.backtest_study.lib import macro_calendar as MC  # noqa: E402
 from scripts.backtest_study.lib import underlying_features as UF  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
 from scripts.backtest_study.lib.underlying import load_bars  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # The runner promotes -latest.txt on these codes instead of deleting it. It
 # finds this by AST parse, so it must stay a PLAIN SET LITERAL — a
@@ -71,10 +72,6 @@ TRIGGER_BUCKETS = ("EARLY", "MID", "LATE")   # ARM X hold-position terciles
 # Amendment 2: one trading month — long enough that EARLY/MID/LATE are all
 # mechanically reachable inside the hold. May not move after results are seen.
 SURVIVAL_MIN_HOLD = 20
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

@@ -48,6 +48,7 @@ if str(ROOT) not in sys.path:
 from scripts.backtest_study.lib.book import DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import replay  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 BEAR_DEBIT = ("bear_put_spread", "long_put")
 
@@ -60,10 +61,6 @@ DAYS_TO_MFE_BUCKETS = [(0, 3, "peak within 3d"), (3, 8, "peak 4-8d"),
                        (8, 20, "peak 9-20d"), (20, 999, "peak >20d")]
 UND_MOVE_BUCKETS = [(-999, -0.06, "stock -6% or worse"), (-0.06, -0.03, "stock -3% to -6%"),
                     (-0.03, -0.01, "stock -1% to -3%"), (-0.01, 999, "stock flat/up")]
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

@@ -50,7 +50,6 @@ from __future__ import annotations
 import argparse
 import csv
 import math
-import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass, field
@@ -69,6 +68,7 @@ from scripts.backtest_study.f1_selection.regime.tail_breach import (  # noqa: E4
     base_rate_problems, block_indices, ratio_problems)
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib.pbo import cscv  # noqa: E402
+from scripts.backtest_study.lib.provenance import git as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/signal/spy_dip_forward.md"
 REGISTERED: str | None = "2026-11-27"
@@ -1082,14 +1082,6 @@ def _span(path: Path, col: str = "date") -> str:
             last = d if last is None or d > last else last
     mtime = datetime.fromtimestamp(Path(path).stat().st_mtime).strftime("%Y-%m-%d %H:%M")
     return f"  {n:>6,} rows  {first} -> {last}  {mtime}  {_rel(path)}"
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
 
 
 # ════════════════════════════════════════════════════════════════════════════

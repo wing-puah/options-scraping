@@ -40,6 +40,7 @@ from scripts.backtest_study.lib.book import DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import replay  # noqa: E402
 from scripts.backtest_study.lib import replay_basis as RB  # noqa: E402
 from scripts.backtest_study.lib.underlying import load_bars  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 MIN_CELL_N = 20
 
@@ -52,10 +53,6 @@ GIVEBACK_LO, GIVEBACK_HI = 0.01, 0.50
 CAPTURE_MIN_MFE = 0.05
 
 TERCILE_ORDER = ("LOW", "MID", "HIGH")
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

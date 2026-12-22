@@ -49,6 +49,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.backtest_study.lib import era  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 OUT_DIR = ROOT / "backtests" / "study_output"
 SEED = 20260811
@@ -107,10 +108,6 @@ GROUPS = {
     "scores": ([], NUM_SCORES, ["post13c_flag"]),
     "calendar": ([], NUM_CALENDAR, []),
 }
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

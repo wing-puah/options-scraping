@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 from scripts.backtest_study.lib import era  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 
 # WHICH POPULATION THIS RUN READS — resolved through `lib/era.py`, never named.
 #
@@ -134,13 +135,6 @@ def fmt_spearman(label, n, rho, p):
     rho_s = f"{rho:7.4f}" if pd.notna(rho) else "    nan"
     p_s = f"{p:7.4f}" if pd.notna(p) else "    nan"
     print(f"    {label:55s} n={n:5d}  rho={rho_s}  p={p_s}")
-
-
-def hdr(title):
-    print()
-    print("=" * 100)
-    print(title)
-    print("=" * 100)
 
 
 def subhdr(title):

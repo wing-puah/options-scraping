@@ -65,6 +65,7 @@ from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import Trade  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f2_management/cost_sensitivity.md"
 BACKTEST_CONFIG = ROOT / "config" / "backtest.yml"
@@ -449,10 +450,6 @@ def arm_x_tier_read(positions: list[dict], boot_n: int) -> dict:
 
 
 # --- printing helpers ----------------------------------------------------------
-
-def hdr(t: str) -> None:
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def fmt(x, nd=4) -> str:
     if x is None or x != x:

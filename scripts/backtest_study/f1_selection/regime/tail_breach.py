@@ -49,7 +49,6 @@ from __future__ import annotations
 import argparse
 import csv
 import math
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -64,6 +63,7 @@ if str(ROOT) not in sys.path:
 from scripts.backtest_study.f1_selection.benchmark.ticker_class import holm  # noqa: E402
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib.ruin_walk import wilson  # noqa: E402
+from scripts.backtest_study.lib.provenance import git as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/regime/tail_breach.md"
 # The registration date. Test rows: last outcome session on or before it.
@@ -699,14 +699,6 @@ def _inventory(path: Path) -> str:
         n = max(0, sum(1 for _ in csv.reader(fh)) - 1)
     mtime = datetime.fromtimestamp(Path(path).stat().st_mtime).strftime("%Y-%m-%d %H:%M")
     return f"  {n:>6,} rows  {mtime}  {Path(path).resolve().relative_to(ROOT)}"
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
 
 
 # ════════════════════════════════════════════════════════════════════════════

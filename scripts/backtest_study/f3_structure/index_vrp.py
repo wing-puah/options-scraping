@@ -55,6 +55,7 @@ from scripts.backtest_study.lib import mtm_curve as MC  # noqa: E402
 from scripts.backtest_study.lib import path_bootstrap as PB  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib import ruin_walk as RW  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f3_structure/index_vrp.md"
 ACCEPTED = "2026-10-12"
@@ -866,12 +867,6 @@ def m3_read(label: str, book: Book, sleeve: list[Cycle], trading: list[date],
 # ════════════════════════════════════════════════════════════════════════════
 # Report helpers
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(title: str) -> None:
-    print("\n" + "=" * 78)
-    print(title)
-    print("=" * 78)
-
 
 def _f(x, fmt="+.3f") -> str:
     if x is None or (isinstance(x, float) and not math.isfinite(x)):

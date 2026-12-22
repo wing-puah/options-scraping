@@ -87,6 +87,7 @@ from scripts.backtest.config import HISTORY_CACHE  # noqa: E402
 from scripts.backtest.helpers import _weekday_grid  # noqa: E402
 from scripts.backtest.legs import parse_legs  # noqa: E402
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 DESIGNED_REFUSAL_EXIT_CODES = frozenset({2, 3, 4, 5})
 EXIT_G_REPRO = 4
@@ -425,10 +426,6 @@ def exit_on_junk_day(r, signal: date) -> bool:
 
 
 # --- report ----------------------------------------------------------------------
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def sub(t):
     print(f"\n--- {t}")

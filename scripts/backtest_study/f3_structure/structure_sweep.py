@@ -86,6 +86,7 @@ from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib.book import CREDIT_PROD, DEBIT_PROD, load_book  # noqa: E402
 from scripts.backtest_study.lib.harness import Trade, replay  # noqa: E402
 from scripts.backtest_study.lib.replay_basis import bounded  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f3_structure/structure_sweep.md"
 ACCEPTED = "2026-10-22"
@@ -761,12 +762,6 @@ def analysis_price_vectors(analysis_csv: Path) -> dict:
 # ════════════════════════════════════════════════════════════════════════════
 # Reporting
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(title: str) -> None:
-    print("\n" + "=" * 78)
-    print(title)
-    print("=" * 78)
-
 
 def sub(title: str) -> None:
     print(f"\n--- {title} ---")

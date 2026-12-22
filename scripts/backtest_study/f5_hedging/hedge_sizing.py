@@ -64,6 +64,7 @@ from scripts.backtest_study.lib.mtm_curve import max_drawdown  # noqa: E402,F401
 # verbatim in research/study-results/, so the criteria moved and the shape did
 # not.
 from scripts.backtest_study.lib import hedge_criteria as HC  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # The exit B2 recommended (bear_arm's B2, MET 2026-08-11). Bear-KEYED: it is only
 # ever applied to bear debit rows here, never to the rest of the book.
@@ -96,10 +97,6 @@ D4_RANKERS = {
     "score_total high first": lambda r: float(r["score_total"]) if r.get("score_total") is not None else None,
     "widest max_loss first": lambda r: r["max_loss_per_contract"] if r.get("max_loss_per_contract") is not None else None,
 }
-
-
-def hdr(t):
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
 
 
 def sub(t):

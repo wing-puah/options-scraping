@@ -60,6 +60,7 @@ from scripts.backtest_study.f1_selection.benchmark.ticker_class import holm  # n
 from scripts.backtest_study.f1_selection.regime.tail_breach import ratio_problems  # noqa: E402
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib.macro_calendar import MacroCalendar  # noqa: E402
+from scripts.backtest_study.lib.provenance import git as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/signal/calendar_drift.md"
 REGISTERED: str | None = "2026-11-27"
@@ -285,14 +286,6 @@ def gf_session_problems(fomc: Fomc, cal: Cal) -> list[str]:
     last = cal.dates[-1]
     return [f"{d} is not a SPY session" for d in fomc.decisions
             if d <= last and d not in cal.pos]
-
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
-                              text=True, timeout=10).stdout.strip()
-    except Exception:
-        return "?"
 
 
 def gf_git_problems() -> list[str]:

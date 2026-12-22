@@ -96,6 +96,7 @@ from scripts.backtest_study.lib.replay_basis import (  # noqa: E402
     unreachable_reasons,
 )
 from scripts.backtest_study.lib import triggers  # noqa: E402
+from scripts.backtest_study.lib.report import hdr100 as hdr  # noqa: E402
 
 # ── frozen exit-grid variants keyed per mech/model cell (from DEBIT_VARIANTS) ──
 V_TRAIL = {**DEBIT_PROD, "trig": 0.50, "trail": 0.50}          # BEAR + H/E-VOL
@@ -145,10 +146,6 @@ BR_PATH = _ERA_PATHS["results"]
 BP_PATH = _ERA_PATHS["proxy"]
 SPY_VIX_FULL = ROOT / "backtests" / "mech_regime" / "spy_vix_daily_full.csv"
 
-
-
-def hdr(t):
-    print("\n" + "=" * 100 + f"\n{t}\n" + "=" * 100)
 
 
 def sub(t):

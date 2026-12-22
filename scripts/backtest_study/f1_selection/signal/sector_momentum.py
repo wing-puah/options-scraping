@@ -39,7 +39,6 @@ import csv
 import hashlib
 import math
 import random
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -55,6 +54,7 @@ if str(ROOT) not in sys.path:
 from scripts.backtest_study.lib import era as era_mod  # noqa: E402
 from scripts.backtest_study.lib import pbo as PBO  # noqa: E402
 from scripts.backtest_study.lib.path_bootstrap import _resample_indices  # noqa: E402
+from scripts.backtest_study.lib.provenance import git_blank as _git  # noqa: E402
 
 REGISTRATION = "research/pre-registrations/f1_selection/signal/sector_momentum.md"
 NAME = "sector_momentum"
@@ -1562,14 +1562,6 @@ def report_forward(inp: Inputs, out: dict | None, boot_n: int = BOOT_N,
 # ════════════════════════════════════════════════════════════════════════════
 # Main
 # ════════════════════════════════════════════════════════════════════════════
-
-def _git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
-                              check=False).stdout.strip()
-    except OSError:
-        return ""
-
 
 def check_era() -> None:
     requested = era_mod.requested_era()

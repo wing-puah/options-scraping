@@ -121,6 +121,7 @@ from scripts.backtest_study.lib import mtm_curve as M  # noqa: E402
 from scripts.backtest_study.lib import protocol as P  # noqa: E402
 from scripts.backtest_study.lib import sectors as S  # noqa: E402
 from scripts.backtest_study.lib.book import load_book  # noqa: E402
+from scripts.backtest_study.lib.report import hdr  # noqa: E402
 
 # 2 and 3 belong to lib/era.py's thin-era and era-mismatch refusals; this study
 # numbers from 4. A LITERAL set: run.py::_refusal_codes parses it with `ast` and
@@ -245,10 +246,6 @@ CO_PRIMARIES = (METRIC_ULCER, METRIC_TUW)
 # ════════════════════════════════════════════════════════════════════════════
 # printing helpers (shape copied from hedge_sizing.py / hedge_timing.py)
 # ════════════════════════════════════════════════════════════════════════════
-
-def hdr(t: str) -> None:
-    print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
-
 
 def sub(t: str) -> None:
     print(f"\n--- {t} " + "-" * max(0, 72 - len(t)))
