@@ -2225,7 +2225,7 @@ Four trees are held out of the cleaner entirely, at no flag:
 
 | Tree | Why it cannot be rebuilt |
 |---|---|
-| `option_history_cache/` | ~337MB of scraped option history, hours to refetch |
+| `option_history_cache/` | about 3.4GB (233,000 files, 2026-12-22) of scraped option history, hours to refetch |
 | `to_evaluate/` | hand-exported Sheets CSVs every study loader reads by filename — an input |
 | `live_loop/` | point-in-time IBKR snapshots; a past date cannot be refetched |
 | `underlying_ohlc_cache/` | the stock feed serves only the newest 1000 bars, currently adjusted; a refetch drops old book dates and rewrites the basis `rescaled_tickers.txt` was checked on (protected since 2026-10-20) |

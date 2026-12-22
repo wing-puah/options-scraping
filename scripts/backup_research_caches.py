@@ -2,9 +2,11 @@
 Push/pull dated snapshots of the irreplaceable local research caches under
 `backtests/` to/from the operator's Google Drive.
 
-WHY: CLAUDE.md's "backtests/ is NOT uniformly disposable" sharp edge lists
-exactly what this backs up — `option_history_cache/` (~337MB / ~20k scraped
-option-history files, the real short-leg prices every study depends on),
+WHY: CLAUDE.md's "`backtests/` is NOT disposable" sharp edge lists what this
+backs up. The trees are the `backtests/` entries of `PROTECTED_PREFIXES` in
+`scripts/clean_generated.py` that exist locally: `option_history_cache/`
+(about 233,000 files and 3.4GB on disk as of 2026-12-22, the real short-leg
+prices every study depends on),
 `to_evaluate/` (the Sheets CSV exports; `make export-tabs` re-pulls the tabs
 that still exist, but not a deleted one nor the hand-written date lists),
 `live_loop/` (point-in-time broker snapshots that cannot be refetched for a
@@ -14,16 +16,17 @@ none of it lives anywhere but the local checkout, and Barchart's lookback
 window means a lapsed local copy may not even be re-scrapable later. This script is the backup: `push` archives
 whichever of those trees exist locally into one dated `.tar.gz` and uploads
 it to Drive; `pull` downloads the newest (or a named) snapshot and extracts
-it ADDITIVELY — it never overwrites a file that already exists locally,
-because a fresh checkout's cache may be older than the snapshot but a long-
+it ADDITIVELY — it never overwrites a file that already exists locally
+unless `--force` is passed, because a fresh checkout's cache may be older than the snapshot but a long-
 running local checkout's cache may well be NEWER. Run `pull` on a fresh
 checkout before any study run that needs real bars or priceable
 counterparts; run `push` by hand after a scrape that grew the caches.
 
-Every snapshot is a full copy (~550MB), so `push` PRUNES after a successful
+Every snapshot is a full compressed copy of those trees (`list` prints each
+one's size), so `push` PRUNES after a successful
 upload: snapshots beyond the newest `--keep` (default DEFAULT_KEEP) are
-PERMANENTLY deleted, bypassing Drive's trash — at ~550MB each, trashed copies
-filled the bin faster than its 30-day purge emptied it. The kept snapshots are
+PERMANENTLY deleted, bypassing Drive's trash — at hundreds of MB each, trashed
+copies filled the bin faster than its 30-day purge emptied it. The kept snapshots are
 the safety net, not the bin. Each prune also empties any of this folder's
 snapshots already sitting in the trash (left by older trash-based prunes). The
 one just uploaded is by construction the newest and is never a candidate.
@@ -33,9 +36,10 @@ Research tier — hand-run, never scheduled, never imported by production or
 by scripts/backtest_study/.
 
 The "refuse push while a fetch is in-flight" rail from the spec is
-deliberately NOT implemented: there is no lock/PID file convention anywhere
-in this repo's fetch scripts to check trivially, and the spec says to skip
-the guard rather than invent one.
+deliberately NOT implemented. Only `scripts/collector/history/backfill_chain.py`
+takes a lock (an `flock` on `option_history_cache_backfill_manifest.csv.lock`),
+no other fetch script does, and `push` does not check it. The spec says to
+skip the guard rather than invent one.
 
 Usage:
   python3 scripts/backup_research_caches.py push
@@ -80,7 +84,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BACKUP_FOLDER_NAME = "research-cache-backups"
 ARCHIVE_PREFIX = "research-caches-"
 _ARCHIVE_RE = re.compile(r"^research-caches-(\d{8}-\d{4})\.tar\.gz$")
-DEFAULT_KEEP = 3  # snapshots retained after a push; ~1.7GB of Drive at ~550MB each
+DEFAULT_KEEP = 3  # snapshots retained after a push (each is a full copy; `list` shows sizes)
 
 
 def _human(n: int) -> str:

@@ -1,6 +1,6 @@
-# DREAM.md — what the weekly dream may read, own and propose here
+# DREAM.md — what the dream may read, own and propose here
 
-This repo is a target of the `dream` skill (`~/claude_playground/dreaming/`). Once a week it
+This repo is a target of the `dream` skill (`~/claude_playground/dreaming/`). Each time it is run (by hand since 2026-12-08; the weekly schedule was removed) it
 reads the last seven days of session transcripts and the research prose, looks for lessons that
 were learned more than once, and writes one owned file directly. Everything else it wants to
 change lands as a proposal under `dreams/<date>/proposed/`, checked by the invariants below and
@@ -28,7 +28,7 @@ Only these, until a dream has been adopted once:
    survives, because code, tests and the archive cite them.
 4. `research/overview.md` regenerated from `current.md` "State of play", `next-steps.md` and
    `study-map.md`. It admits it is a derived summary. If Wing adopts it, move it to `owned` so it
-   is regenerated weekly and stops going stale.
+   is regenerated on each dream run and stops going stale.
 5. One line each in `research/README.md` and `research/writing-guide.md`: read `lessons.md`
    before writing a core lesson; if the line is there, cite it.
 

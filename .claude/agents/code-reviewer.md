@@ -83,13 +83,14 @@ This repo's equivalent of a security axis. Most real breakage here is a contract
 drifting out of sync, not a vulnerability.
 
 - **Sheets header sync.** Adding a column to `ROW_COLUMNS` means the
-  AnalysisClaude / AnalysisGPT / AnalysisTickerSpecific tab **headers** must gain it
+  AnalysisClaude / AnalysisTickerSpecific tab **headers** must gain it
   too, or new rows write an unlabelled trailing column. Was `align_tab_headers.py`
   run or at least noted?
 - **The per-play invariant.** Per-play `regime` and `signal` are ticker-specific and
   must NEVER fall back to the market-level values. This has regressed before. If the
-  diff touches any of the four touch points — the JSON contract, `analysis_to_rows()`,
-  `claude.md`, `codex.md` — check all four are in sync.
+  diff touches any of the three touch points — the JSON contract, `analysis_to_rows()`,
+  `config/prompts/analysis-methods/claude.md` — check all three are in sync. (The `codex`
+  engine and its `codex.md` were retired 2026-08-13.)
 - **Version bumps.** Any change to the analysis prompt or its **inputs** is a version
   bump: live tabs get renamed with a `vN_` prefix and rows from two versions are never
   pooled. Does the diff change model inputs without acknowledging that?

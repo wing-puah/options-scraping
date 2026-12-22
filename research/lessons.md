@@ -1,6 +1,6 @@
 # Lessons: the core-lesson register
 
-_Dream 2026-09-17. The deduplicated register of lessons this research programme learned, one line each, with every archive volume or `deployment-evidence.md` section that learned or re-learned it. Written whole by the weekly dream (`../DREAM.md`), never appended, capped at 120 lines. Read it before writing a core lesson in `current.md`; if the line is here, cite it. It never overrides doctrine: the rules live in `next-steps.md` §3, `docs/deployment-rules.md` and `CLAUDE.md`._
+_Dream 2026-09-17. The deduplicated register of lessons this research programme learned, one line each, with every archive volume or `deployment-evidence.md` section that learned or re-learned it. Written whole whenever the dream is run (`../DREAM.md`; by hand since 2026-12-08), never appended, capped at 120 lines. Read it before writing a core lesson in `current.md`; if the line is here, cite it. It never overrides doctrine: the rules live in `next-steps.md` §3, `docs/deployment-rules.md` and `CLAUDE.md`._
 
 ## Standing
 

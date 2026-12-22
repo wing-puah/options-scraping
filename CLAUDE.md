@@ -14,8 +14,8 @@ Put new prose where its reader will look for it.
 |---|---|---|
 | `config/` | MACHINE-READ ONLY: `*.yml`, plus `config/prompts/` (prose the code inlines into an LLM prompt) | yes |
 | `docs/` | How the system works and how to run it: `architecture.md`, `deployment-rules.md` (the operator card), the column dictionaries | yes |
-| `research/` | What we learned: `current.md` + `archive/` (tuning log), `lessons.md` (rewritten weekly by the dream; read before writing a lesson), `pre-registrations/`, `study-results/` (append-only, per study and era), `deployment-evidence.md`, `study-map.md`, `glossary.md`, `arm-index.md`. **Prose follows `research/writing-guide.md`**; `make check-doc-links` (run by pytest) and `scripts/check_prose.py` (a PostToolUse hook, or `make check-prose`) enforce it | yes |
-| `dreams/` | The weekly dream's proposals, one folder per date. Not doctrine until `dream adopt` copies it in; manifest is `DREAM.md` | yes (digests and findings are not) |
+| `research/` | What we learned: `current.md` + `archive/` (tuning log), `lessons.md` (rewritten whenever the dream is run, by hand since 2026-12-08; read before writing a lesson), `pre-registrations/`, `study-results/` (append-only, per study and era), `deployment-evidence.md`, `study-map.md`, `glossary.md`, `arm-index.md`. **Prose follows `research/writing-guide.md`**; `make check-doc-links` (run by pytest) and `scripts/check_prose.py` (a PostToolUse hook, or `make check-prose`) enforce it | yes |
+| `dreams/` | The dream's proposals, one folder per date. Not doctrine until `dream adopt` copies it in; manifest is `DREAM.md` | yes (digests and findings are not) |
 | `site/` | GENERATED HTML, rebuilt by `make study-docs`. Never point a generator at `docs/` | **no** |
 
 `CLAUDE.md` and `GEMINI.md` are pinned at the root. Never add `docs/` to `.gitignore`.

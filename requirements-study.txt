@@ -1,10 +1,10 @@
-# Extra deps for the offline tuning studies under backtests/study/. NOT needed by
+# Extra deps for the offline tuning studies under scripts/backtest_study/. NOT needed by
 # any production script or GitHub workflow — install only on a machine that runs
 # studies:  pip install -r requirements-study.txt
 #
-# scikit-learn covers the whole model class the ML plan allows (regularized
+# scikit-learn covers the whole model class the `ml_combination` registration allows (regularized
 # linear, shallow trees, histogram gradient boosting). LightGBM/XGBoost are
 # deliberately NOT pinned here: HistGradientBoosting is the same algorithm family
 # and avoids the libomp system dependency — recorded as a deviation in
-# research/ml-plan.md.
+# research/pre-registrations/f1_selection/signal/ml_combination.md.
 scikit-learn>=1.5
