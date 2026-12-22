@@ -77,8 +77,8 @@ def test_rolling_result_csvs_are_not_matched_by_the_stamped_glob(tmp_path):
 
 
 def test_run_logs_target_takes_only_old_logs_and_never_stamps_or_archives(tmp_path):
-    # scripts/dashboard.py reads the newest daily-loop log; pacemaker.sh and
-    # run_study_queue.sh skip work on the *.done stamps; the tar.gz is data.
+    # scripts/dashboard.py reads the newest daily-loop log; pacemaker.sh skips
+    # work on the *.done stamps; the tar.gz is data.
     import os
     import time
     old = time.time() - 30 * 86400
