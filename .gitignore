@@ -45,4 +45,6 @@ portfolio/output/
 # sub-agent output; both are rebuilt by the next run. REPORT.md, proposed/, checks.json and
 # ADOPTED.md under dreams/<date>/ stay tracked as the record of what was proposed and adopted.
 dreams/*/digests/
+# Session lists carry prompt excerpts and local paths: local only (this repo is public).
+dreams/*/sessions.json
 dreams/*/findings/
