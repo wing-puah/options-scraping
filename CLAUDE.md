@@ -101,8 +101,9 @@ Research tier (`backtest_study/`, `study_*`):
   the default export.
 - Study-map verdicts live in `scripts/study_map/catalog.py`; last-run excerpts are quoted
   verbatim, never paraphrased.
-- **`backtests/` is NOT disposable**: `to_evaluate/`, the option-history and OHLC caches,
-  `live_loop/` and the frozen exports have no git history. Use `scripts/clean_generated.py`,
+- **`backtests/` is NOT disposable**: git tracks only `backtests/__init__.py` and `.gitkeep`;
+  the rest is gitignored (`backtests/*`), so `to_evaluate/`, the option-history and OHLC
+  caches, `live_loop/` and the frozen exports have no git history. Use `scripts/clean_generated.py`,
   never a new `rm -rf`. Run `backup_research_caches.py push` after every scrape.
 - Study charts reconcile against the report and never add a statistic the study refuses to print.
 - `lib/mtm_curve.py` and `account_sim.equity_curve` are two INDEPENDENT implementations on

@@ -2219,8 +2219,9 @@ path quietly filtered out, because a glob matching a protected path is a bug in 
    `backtests/` has no git history and a provenance line in the tuning log is the only
    thing marking an export as evidence. `--force` turns this off; nothing turns off 1–3.
 
-**`backtests/` is not uniformly disposable**, whatever its `.gitignore` comment says. Four
-trees are held out of the cleaner entirely, at no flag:
+**`backtests/` is not uniformly disposable.** Git tracks only `backtests/__init__.py` and
+`.gitkeep`; everything else under it is ignored by `backtests/*` and has no git history.
+Four trees are held out of the cleaner entirely, at no flag:
 
 | Tree | Why it cannot be rebuilt |
 |---|---|
@@ -2545,20 +2546,27 @@ Research tier (`backtest_study/`, `study_*`):
   TRACKED hand-written prose, so never point a generator at it.
 - Study-map verdicts are hand-written in `scripts/study_map/catalog.py`; a study with no entry
   there fails the test suite. Last-run excerpts are quoted verbatim, never paraphrased.
-- **`backtests/` is NOT uniformly disposable**, despite the `.gitignore` comment saying so.
-  `to_evaluate/` (hand-exported study inputs), `option_history_cache/` (~337MB of scraped
-  option history), `live_loop/` (point-in-time broker snapshots), `underlying_ohlc_cache/` (stock bars from a
-  rolling 1000-bar feed), the `v1_*`/`v2_*` frozen
-  evidence exports and the hand-written `*.md` date lists have NO git history to recover from.
-  `scripts/clean_generated.py` encodes which paths are safe — extend its table rather than
-  writing a new `rm -rf`, and never widen a glob without re-reading its PROTECTED_PREFIXES.
-  The price-history feed request the page fires carries the page's DEFAULT RANGE
-  (`startDate=` three months back); `lib/barchart/session.py::_augment_history_url` pins
-  it to `HISTORY_START_DATE` because a verbatim re-issue returns no rows for an expired
-  contract — and `scripts/backtest/shared/history.py` UNLINKS a shallow cache file before
-  refetching, which is how 178 files were lost between the 2026-09-05 snapshot and
-  2026-09-08 (restored; unlink fix filed in `research/next-steps.md` §2.11). Run
-  `backup_research_caches.py push` after every scrape.
+- **`backtests/` is NOT disposable.** Git tracks only `backtests/__init__.py` and `.gitkeep`;
+  everything else is ignored by `backtests/*`, which the `.gitignore` comment used to call scratch.
+  These trees have no git history to recover from:
+  - `to_evaluate/` holds hand-exported study inputs.
+  - `option_history_cache/` holds about 3.4GB of scraped option history.
+  - `live_loop/` holds point-in-time broker snapshots.
+  - `underlying_ohlc_cache/` holds stock bars from a rolling 1000-bar feed.
+  - The `v1_*`/`v2_*` frozen evidence exports and the hand-written `*.md` date lists have no history either.
+
+  `scripts/clean_generated.py` encodes which paths are safe. Extend its table rather than
+  writing a new `rm -rf`, and never widen a glob without re-reading its `PROTECTED_PREFIXES`.
+  Run `backup_research_caches.py push` after every scrape.
+
+  A scrape can still lose cache files, and one did:
+  - The price-history feed request the page fires carries the page's default range
+    (`startDate=` three months back).
+  - `lib/barchart/session.py::_augment_history_url` pins it to `HISTORY_START_DATE`, because a
+    verbatim re-issue returns no rows for an expired contract.
+  - `scripts/backtest/shared/history.py` unlinks a shallow cache file before refetching. That is
+    how 178 files were lost between the 2026-09-05 snapshot and 2026-09-08. They were restored;
+    the unlink fix is filed in `research/next-steps.md` §2.11.
 - Study charts reconcile every CSV-recomputed figure against the report before writing —
   mismatch exits non-zero. Never add a statistic the study refuses to print (no annualised
   figure / Sharpe / time-to-recover), and never add a regime table to a page without adding

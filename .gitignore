@@ -9,9 +9,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-# Everything under backtests/ is disposable scratch — CSV exports, caches, and
-# study reports (backtests/study_output/) — and gets deleted periodically. The
-# study CODE that used to need a gitignore exemption here now lives in
+# Only backtests/__init__.py (and .gitkeep) is tracked; everything else under
+# backtests/ is ignored and has NO git history. Some of it is scratch (study
+# reports in backtests/study_output/), but not all of it: see CLAUDE.md and
+# docs/architecture.md on the trees that cannot be rebuilt. The study CODE
+# that used to need a gitignore exemption here now lives in
 # scripts/backtest_study/, which is tracked normally.
 backtests/*
 !backtests/__init__.py
