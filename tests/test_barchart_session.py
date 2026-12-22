@@ -412,3 +412,73 @@ def test_idle_timeout_with_no_button_still_returns_none(tmp_path, monkeypatch):
     page = FlowPage(idle_times_out=True, button=None)
     s = _flow_session(tmp_path, page, monkeypatch)
     assert asyncio.run(s.download_csv("https://www.barchart.com/options/options-flow/stocks")) is None
+
+
+# ── User agent: tracks the bundled Chromium ───────────────────────────────────
+#
+# 2026-12-21: Barchart's CloudFront began answering 403 to the hard-coded
+# Chrome/124 UA (and to Playwright's default HeadlessChrome UA). Current Chrome
+# UAs pass. The UA must follow the browser actually launched, never a constant.
+
+class _VersionedBrowser(FakeBrowser):
+    def __init__(self, page, version):
+        super().__init__(page)
+        self.version = version
+
+
+def test_user_agent_follows_the_launched_browser_version(tmp_path):
+    s, page = build(tmp_path, [])
+    s._browser = _VersionedBrowser(page, "148.0.7778.96")
+    ua = s._user_agent()
+    assert "Chrome/148.0.0.0" in ua
+    assert "Headless" not in ua
+    assert "Chrome/124" not in ua
+
+
+def test_user_agent_falls_back_when_version_is_unreadable(tmp_path):
+    s, page = build(tmp_path, [])
+    s._browser = _VersionedBrowser(page, "garbage")
+    ua = s._user_agent()
+    assert "Chrome/" in ua and "Headless" not in ua
+
+
+def test_retry_context_uses_the_derived_user_agent(tmp_path):
+    s, page = build(tmp_path, [])
+    seen = {}
+
+    class _Spy(_VersionedBrowser):
+        async def new_context(self, **kw):
+            seen.update(kw)
+            return await super().new_context(**kw)
+
+    s._browser = _Spy(page, "150.0.1.2")
+    asyncio.run(s._reset_context())
+    assert "Chrome/150.0.0.0" in seen["user_agent"]
+
+
+# ── A blocked /login is diagnosed, not a 30s fill timeout ─────────────────────
+
+class _Response:
+    def __init__(self, status):
+        self.status = status
+
+
+class _BlockedPage(FakePage):
+    async def goto(self, url, **kw):
+        self.url = url
+        return _Response(403)
+
+    async def fill(self, selector, value):
+        raise AssertionError("must not wait on a form a 403 page never renders")
+
+
+def test_blocked_login_page_is_reported_without_filling(tmp_path):
+    page = _BlockedPage([], body="403 ERROR The request could not be satisfied. Request blocked.")
+    s = BarchartSession("a@b.c", "pw", tmp_path / "cookies.json", headless=True)
+    s._browser = FakeBrowser(page)
+    s._context = FakeContext(page)
+    s._page = page
+    outcome = asyncio.run(s._login_once())
+    assert outcome is not None
+    assert "HTTP 403" in outcome
+    assert "Request blocked" in outcome

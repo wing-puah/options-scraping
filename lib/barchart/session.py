@@ -73,10 +73,16 @@ class _PageNotFound(Exception):
 
 class BarchartSession:
     _BASE = "https://www.barchart.com"
-    _USER_AGENT = (
+    # The UA follows the Chromium actually launched — see _user_agent. A hard-coded
+    # Chrome/124 UA served from 2024 until 2026-12-21, when Barchart's CloudFront began
+    # answering 403 "Request blocked" to it (and to Playwright's own HeadlessChrome UA)
+    # while current Chrome UAs passed. Every scrape since then died waiting for a
+    # login form the 403 page never renders. A pinned version goes stale; this cannot.
+    _UA_TEMPLATE = (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{major}.0.0.0 Safari/537.36"
     )
+    _UA_FALLBACK_MAJOR = "148"  # only if the browser version cannot be read
     _COOKIE_MAX_AGE = 8 * 3600  # seconds
     _LOGIN_MARKER_TIMEOUT = 10000  # ms to wait for the logged-in header marker
     # The account menu is rendered into the header on a logged-in page and absent on a
@@ -142,7 +148,7 @@ class BarchartSession:
     async def __aenter__(self) -> "BarchartSession":
         self._playwright = await async_playwright().start()
         self._browser = await self._playwright.chromium.launch(headless=self._headless)
-        self._context = await self._browser.new_context(user_agent=self._USER_AGENT)
+        self._context = await self._browser.new_context(user_agent=self._user_agent())
         self._page = await self._context.new_page()
         if not await self._authenticate():
             # Close the browser before raising: `async with` never calls
@@ -151,6 +157,18 @@ class BarchartSession:
             await self.__aexit__(None, None, None)
             raise BarchartAuthError("Barchart authentication failed.")
         return self
+
+    def _user_agent(self) -> str:
+        """A desktop-Chrome UA naming the launched browser's major version.
+
+        Chrome itself reports `major.0.0.0` (UA reduction), and the platform stays
+        macOS as before; only the version — the thing the CDN filters on — tracks the
+        browser. Never "HeadlessChrome", which is refused outright.
+        """
+        major = str(getattr(self._browser, "version", "") or "").split(".")[0]
+        if not major.isdigit():
+            major = self._UA_FALLBACK_MAJOR
+        return self._UA_TEMPLATE.format(major=major)
 
     async def __aexit__(self, *_) -> None:
         if self._browser:
@@ -231,7 +249,12 @@ class BarchartSession:
         the form rendered, and whether the page reads as a bot challenge.
         """
         log.info("Logging in to Barchart")
-        await self._goto_with_retry(f"{self._BASE}/login")
+        response = await self._goto_with_retry(f"{self._BASE}/login")
+        status = getattr(response, "status", None)
+        if isinstance(status, int) and status >= 400:
+            # A CDN block page carries no form, so filling it would only time out
+            # 30s later with nothing said about why (2026-12-21).
+            return f"HTTP {status} on /login | " + await self._diagnose_login_failure()
         if "/login" not in self._page.url:
             # Barchart bounces an already-authenticated visitor off /login, so the form
             # never renders and the fill below would time out the whole run. The marker
@@ -326,7 +349,7 @@ class BarchartSession:
         cheap assumption, and costs one browser context per retry if it is wrong.
         """
         old = self._context
-        self._context = await self._browser.new_context(user_agent=self._USER_AGENT)
+        self._context = await self._browser.new_context(user_agent=self._user_agent())
         self._page = await self._context.new_page()
         self._history_feed = None
         if old is not None:
@@ -340,14 +363,14 @@ class BarchartSession:
         self._cookies_path.write_text(json.dumps(await self._context.cookies()))
 
     async def _goto_with_retry(self, url: str, timeout_ms: int = 30000,
-                                max_retries: int = 2, base_delay: float = 5.0) -> None:
+                                max_retries: int = 2, base_delay: float = 5.0):
         """Navigate with retry, backing off on transient timeouts (auth's own page loads
         aren't covered by _get_with_retry, which only retries authenticated feed GETs).
         """
         for attempt in range(max_retries + 1):
             try:
-                await self._page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
-                return
+                return await self._page.goto(url, wait_until="domcontentloaded",
+                                             timeout=timeout_ms)
             except Exception:
                 if attempt < max_retries:
                     delay = base_delay * (2 ** attempt)
