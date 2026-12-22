@@ -8,7 +8,7 @@ choice of route to the operator.
 **Phase 0 ran on 2026-09-21.** So did steps 1, 3 and 5. The registered cap
 cell prints `FEASIBLE` and the verdict on record belongs to the cell the
 tracked config carries. What each step printed is in the
-[entry](current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not);
+[entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not);
 this file keeps the design and the queue.
 
 _Era v4 · exports 2026-09-19 · report `backtests/study_output/account_sim-latest.txt`
@@ -81,7 +81,7 @@ The report printed F2's row on every run and scored it against nothing.
 Step 0b-iii scored it on 2026-09-21, and F2 is weaker than this plan hoped. On
 the tracked cap cell it meets every criterion on PRIMARY and fails A1, A5 and
 A6 on SECONDARY. On the registered cell it fails A2 at 53% of B2. The graded
-table is in the [entry](current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not).
+table is in the [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not).
 
 | Arm | n | Dates | Total | meanR | Max drawdown |
 |---|---|---|---|---|---|
@@ -120,7 +120,7 @@ step 2, and it is the operator's.
 - The risk knob is mostly a stop. Lowering `risk_per_trade_pct` barely cuts
   contracts, because most positions are already at one contract. It cuts the
   dollar stop in full. The 18.0% in the
-  [knob table](current.md#2026-09-20-fourth--account_sim--the-capital-ladder-prints-again-no-registered-rung-passes-a3)
+  [knob table](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-fourth--account_sim--the-capital-ladder-prints-again-no-registered-rung-passes-a3)
   is therefore an exit-rule change, not "smaller positions".
 - All 37 dollar-stop exits lost more than $500. The mean is −$659 and the
   worst −$2,796, because the stop is checked on daily marks.
@@ -153,7 +153,7 @@ step 2, and it is the operator's.
 | Swap single names for cheaper ETFs | It changes what is traded. The edge would have to be re-established, and the change is a prompt version bump. |
 | A size grid for the bear sleeve | The sleeve is refused by the caps on 50 dates. Availability binds, not size. |
 | An entry-side regime gate | The losing positions were opened while the regime read bull. |
-| A drawdown-keyed sizing throttle, Turtle-ladder or [`exit_drawdown` ARM D](arm-index.md#exit_drawdown) shape | Eighteen exploratory configurations closed 2026-09-22: PRIMARY realized maxDD moves 35.0–35.7% against a 35.0% baseline, SECONDARY flips sign by basis, and the faithful contracts-only version is nearly inert at this capital ([entry](current.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)). |
+| A drawdown-keyed sizing throttle, Turtle-ladder or [`exit_drawdown` ARM D](arm-index.md#exit_drawdown) shape | Eighteen exploratory configurations closed 2026-09-22: PRIMARY realized maxDD moves 35.0–35.7% against a 35.0% baseline, SECONDARY flips sign by basis, and the faithful contracts-only version is nearly inert at this capital ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)). |
 
 ## The plan
 
@@ -161,7 +161,7 @@ Steps run in order. A step marked _registration_ does not start until its
 pre-registration is committed.
 
 **What has run.** Every row below is DONE, on 2026-09-21, and recorded in the
-[entry](current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not).
+[entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not).
 The step tables that follow keep the design; this one says what came back.
 
 | Step | Result |
@@ -226,7 +226,7 @@ The step 6 registration carries three guards:
   against the 25% bar on this one path: four knob values, seven capital rungs,
   the 16-cell cap grid, four arm cells on two populations, this
   investigation's sweeps, and the 18 Turtle-throttle reads closed 2026-09-22
-  ([entry](current.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
+  ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
   Each is listed and marked as seen. New arms on this era are capped at
   three.
 - **A deflated bar.** A candidate must put its drawdown under 25% at the median
@@ -312,10 +312,10 @@ the trial ledger still binds. More than 70 configurations have been scored
 against the 25% bar on this one path: the 2026-09-21 run added the
 registered cap cell and the four arm cells, and the 2026-09-22
 Turtle-throttle exploratory added 18 more, all closed unregistered
-([entry](current.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
+([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
 
 **Phase 4 — served.** The operator card is this file plus the
-[2026-09-21 entry](current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
+[2026-09-21 entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
 which together carry A3 on both bases, the drawdown table, the bootstrap band,
 the four arm grades, the capital-adequacy curve and the corrected reading of
 the risk knob. No separate card is owed.

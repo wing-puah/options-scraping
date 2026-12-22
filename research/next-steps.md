@@ -49,7 +49,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
   day still counts.
 - **S3 comes before any re-run on refreshed exports.** The 2026-11-21 peek
   spent three forward reads
-  ([entry](current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
+  ([entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
   This sell-off is the first on the v4 book, so the same mistake is cheap to
   repeat.
 - **The full-suite hold is lifted (S4, 2026-12-10).** On refreshed exports,
@@ -112,7 +112,7 @@ studies until P1 and P2 are read.
 **P0 — the kill rule. DONE 2026-10-13.** Registered as
 [`programme_gate`](pre-registrations/f4_deployment/programme_gate.md),
 accepted by default before any P1 result existed. It reads `WAIT` today
-([entry](current.md#2026-10-13--programme_gate-registered-before-any-p1-result)).
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-13--programme_gate-registered-before-any-p1-result)).
 
 - If the picks do not beat the mechanical spread in P1, and `dip_buy` grades
   `NULL` or `CONTRARY`, retire the flow-selection layer.
@@ -126,17 +126,17 @@ accepted by default before any P1 result existed. It reads `WAIT` today
 On the corrected P1 run, `PG-M` reads `CONTRARY` because `ARM M1` still
 meets the `CONTRARY` condition. `PG-D` is `STILL-OPEN`, so row 4 of the gate
 applies. Nothing retires until `dip_buy` grades, or until the 2027-10-13
-backstop ([entry](current.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)). The first read, on 2026-10-14, gave the same answer
-([entry](current.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
+backstop ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)). The first read, on 2026-10-14, gave the same answer
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
 
 **P1 — `mechanical_benchmark`, same-ticker arms. DONE 2026-10-14, corrected
 2026-10-15.** The same-ticker path was ruled in `mechanical_benchmark.md` on
 2026-10-13, before the run. The v4 fetch ran in about 64 batches over
 2026-10-13/14, and the first run prints `SAME-TICKER READ — ARM U NOT BUILT`
-([entry](current.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
 The run of record is now the 2026-10-15 correction, after the spot fix and
 P3. It prints the same verdict, and `ARM M1` still meets `CONTRARY`
-([entry](current.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)).
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)).
 
 - `ARM M1` meets the `CONTRARY` condition: the ATM/+5% call spread on the same
   ticker and expiry beat the picks, gross of costs. `ARM M2` clears neither
@@ -151,9 +151,9 @@ P3. It prints the same verdict, and `ARM M1` still meets `CONTRARY`
 **P2 — the ticker-choice read. DONE 2026-10-15.** The operator chose the
 SPY-only benchmark, registered post hoc as
 [`spy_benchmark`](pre-registrations/f1_selection/benchmark/spy_benchmark.md)
-([entry](current.md#2026-10-14--spy-only-benchmark-registered-post-hoc)).
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-14--spy-only-benchmark-registered-post-hoc)).
 After the v4 fetch it prints `DOES-NOT-BEAT`
-([entry](current.md#2026-10-15--spy_benchmark-the-picks-do-not-beat-a-spy-call-spread-gross)).
+([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--spy_benchmark-the-picks-do-not-beat-a-spy-call-spread-gross)).
 
 - Across the same dates the picks did not beat a SPY call spread, gross. The
   CI spans zero, so it is not `CONTRARY`.
@@ -176,7 +176,7 @@ else at $500. Run `backup_research_caches.py push` after every scrape.
 grade stays `STILL-OPEN`.
 
 **External read, 2026-10-13.** The SOTA paper adds no evidence for this
-book ([entry](current.md#2026-10-13--external-read-sota-paper-adds-no-evidence-for-this-book)).
+book ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-13--external-read-sota-paper-adds-no-evidence-for-this-book)).
 
 <a id="pick-up"></a>
 ### Pick up here — 2026-10-10
@@ -185,7 +185,7 @@ Seven parked drafts were accepted by default and run on 2026-10-09. The
 operator no longer signs drafts: Claude accepts each on its recommended
 defaults, and the operator may revisit later. A revisit after a result is a
 new registration
-([entry](current.md#2026-10-09--parked-drafts-accepted-by-default-and-run)).
+([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--parked-drafts-accepted-by-default-and-run)).
 
 The finding that matters most: on v4, neither Tier A nor Tier B has a mean R
 clearly above zero, even before costs. `cost_sensitivity` reads `VANISHES`.
@@ -221,15 +221,15 @@ No rule changes on it.
    them was already on main by patch id.
 6. **Waits on dates:** the forward grades in item 12, §2.2, §2.6, the
    seal count, `dip_buy`
-   ([entry](current.md#2026-10-12--dip_buy-accepted-by-default-forward-still-open-behind-the-seal))
+   ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--dip_buy-accepted-by-default-forward-still-open-behind-the-seal))
    `adaptive_ladder`
-   ([entry](current.md#2026-10-12--adaptive_ladder-the-walk-forward-adapter-beats-m0-once-on-a-menu-built-in-hindsight))
+   ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--adaptive_ladder-the-walk-forward-adapter-beats-m0-once-on-a-menu-built-in-hindsight))
    and the two replicated `regime_map` cells
-   ([entry](current.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on)).
+   ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on)).
    Run the suite once new dates price.
 7. **DONE 2026-10-20 — stock bars refreshed, `direction_hit` re-run.**
    The 265 rows without a bar now have one, and the verdict is still `NULL`
-   ([entry](current.md#2026-10-20--direction_hit-re-run-on-fresh-stock-bars-still-null)).
+   ([entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-20--direction_hit-re-run-on-fresh-stock-bars-still-null)).
    The bar cache is not in the Drive backup; a fresh checkout refetches it
    with `fetch_underlying_ohlc.py --backfill`.
 8. **DONE 2026-10-13 — the study book's tier port is retired.**
@@ -256,9 +256,9 @@ No rule changes on it.
      each carry their own copy. None feeds the book.
 9. **DONE 2026-10-12 — `index_vrp` prints `NO-TAIL-LINK`.** Short index
    vol is closed for this book
-   ([entry](current.md#2026-10-12--index_vrp-a-short-spy-condor-shares-the-books-bad-months-not-its-bad-days)).
+   ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--index_vrp-a-short-spy-condor-shares-the-books-bad-months-not-its-bad-days)).
 10. **DONE 2026-10-13 — `earnings_vol` prints `NULL` on both arms**
-    ([entry](current.md#2026-10-13--earnings_vol-neither-earnings-structure-pays-and-the-calendars-edge-is-the-spread)).
+    ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-13--earnings_vol-neither-earnings-structure-pays-and-the-calendars-edge-is-the-spread)).
     The leg planner and fetcher is `scripts/collector/study_legs/f3_structure/fetch_earnings_legs.py`,
     with its own manifest in `backtests/sweep_cache/`.
 11. **Done 2026-10-18: `scripts/collector/` regrouped** (commit 3bca8e7). Its
@@ -269,28 +269,28 @@ No rule changes on it.
 **Where things stand.**
 
 - The cached `narrow_to_fit` cells of 2026-10-01 read `NOT FEASIBLE`
-  ([entry](current.md#2026-10-01--entry-window-and-narrow_to_fits-cached-cells)).
+  ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-01--entry-window-and-narrow_to_fits-cached-cells)).
 
 - **Era and population.** `v4`, the 193-date backfilled book, all three exports
   re-pulled 2026-09-19. The results tab is 598 rows over 193 dates. The
   analysis tab is 2,781 rows over 237 dates, with one analysis run per date.
   Both are deduplicated, tab and export agree on each, and every result
   row joins its play except two kept on purpose. Counts and the date range:
-  [the population](current.md#the-population).
+  [the population](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#the-population).
 - **Most of the queue waits on genuinely new dates.** `AnalysisClaude` carries
   2026-08-11 → 2026-09-18 from the daily pipeline with no backtest rows, because
   those options have not expired. §2.2 and §2.6 wait on them. The 42 dates
   queues C, D and E just added do NOT qualify — they sit inside
   `[2024-01, 2026-05]`, the same correlated window
-  ([where the 2026 column bit](current.md#where-the-2026-column-bit)).
+  ([where the 2026 column bit](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#where-the-2026-column-bit)).
 - **The suite reads the re-priced book again (2026-09-28).** The three
   loader rulings are built and the suite was re-run and recorded
-  ([entry](current.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again)).
+  ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again)).
   The 2026-09-27 run it replaces was never recorded
-  ([entry](current.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads)).
+  ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads)).
 - **Tests green, and the suite ran 2026-09-19 on these exports.** Every
   non-retired study ran, and 18 of 31 verdicts moved
-  ([entry](current.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules),
+  ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules),
   [per-study rows](study-map.md#operator-reading-2026-09-20)). The previous
   full run was 2026-09-04 on the 166-date book
   ([`current.md` 2026-09-04 late](archive/19-2026-column-exit-drawdown-and-duplicate-repairs.md#2026-09-04-late--first-book-with-2026-dates-export-refreshed-suite-re-run-nothing-ships-the-year-clause-bites-campaign-b-closed)).
@@ -366,7 +366,7 @@ Decisions owed. None of these is a study.
 5. **OPEN — the `NOT FEASIBLE AT $25,000` print belongs to an unregistered cap
    cell.** The tracked config carries a net cap of 2.50 × equity, raised by the
    operator on 2026-08-13. The registration's headline cell is (0.25, 1.50)
-   ([entry](current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
+   ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
    [plan](account-sim-feasibility-plan.md)).
 
    - **What the registered cell prints.** Run on 2026-09-21 it reads
@@ -386,16 +386,16 @@ Decisions owed. None of these is a study.
    - **Re-run 2026-09-29 on the 09-28 book: the 1.50 cell is NOT FEASIBLE
      too.** A1 fails, its CI crossing zero, and A3 fails at 50.4%. The cap choice no longer decides feasibility; whether F2
      should be the primary arm is a question for a new registration
-     ([entry](current.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
+     ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
    - **Sizing throttles closed 2026-09-22.** A Turtle-ladder or ARM D-shaped
      drawdown throttle does not fix this
-     ([entry](current.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
+     ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
    - **`ruin_bound` ran 2026-10-09 (accepted by default).** At $500 it reads
      `SAFEST ELIGIBLE CELL: N250-F2 G-none`: the tracked net cap with the F2
      refusal, P(ruin) 0.0% and a p95 marked drawdown of 24.1%. Every F1 cell
      fails, with ruin on about one path in six. At $1,000 no cell meets the
      bounds. It is a reading; the tracked cap is unchanged
-     ([entry](current.md#2026-10-09--ruin_bound--refusing-the-unaffordable-pick-keeps-ruin-away-nothing-passes-at-1000),
+     ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--ruin_bound--refusing-the-unaffordable-pick-keeps-ruin-away-nothing-passes-at-1000),
      [registration](pre-registrations/f4_deployment/ruin_bound.md)).
 
 6. **DONE 2026-09-24 by the whole-book re-price;** the loader now counts 0
@@ -403,34 +403,34 @@ Decisions owed. None of these is a study.
    data should not sit on the sheet, so exclusion is no longer the plan: the
    fuller census widened the count from 14 to 17. Waits on item 8's
    Barchart refetch
-   ([decision](current.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
-   [census](current.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
+   ([decision](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
+   [census](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
 
 7. **DONE 2026-09-24 by the whole-book re-price;** IWM 2024-03-25 now reads
    200/185. **DECIDED 2026-09-22 — re-price the six wrong-strike rows.** They are `NVDA`
    2024-11-26, `IWM` 2024-03-25 and `SPY` 2025-05-09 on `BacktestResults`, and
    `FCX` 2024-08-23, `PINS` 2024-02-27 and `IWM` 2024-02-06 on `BacktestProxy`.
    Same operator ruling as item 6: re-price, do not leave them
-   ([decision](current.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
-   [entry](current.md#2026-09-20-third--backtest-classifier--six-priced-rows-used-strikes-from-the-narrative-fixed)).
+   ([decision](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
+   [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-third--backtest-classifier--six-priced-rows-used-strikes-from-the-narrative-fixed)).
 
 8. **DONE 2026-09-24 — the whole book is re-priced, commission-only**
-   ([entry](current.md#2026-09-24-latest--backtest-costs--commission-only-the-operator-fills-spreads-at-the-mid)).
+   ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-24-latest--backtest-costs--commission-only-the-operator-fills-spreads-at-the-mid)).
    The text below is the plan as it stood. **OPEN, cost model now ON — the whole-book re-price.** The backtest prices
    net of $0.65 a contract plus 25% of the quoted spread from 2026-09-22
    onward (`8831f96`); every stored row stays gross until this re-price runs.
    Still blocked on a Barchart refetch: 80 `BacktestResults` rows cannot be
    priced offline, 57 with no cache file and 20 a shallow one. The `--redo`
    plan itself is written, not run
-   ([decision + plan](current.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
-   [census](current.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
+   ([decision + plan](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
+   [census](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
 
 9. **DONE 2026-09-24 by the whole-book re-price.** **DECIDED 2026-09-22 — re-price the 49 `Open`-fill rows.** The entry rule
    is now side-aware ahead of the `Open` print (`0a68bdf`); the operator's
    ruling is to re-price rather than leave them, same as items 6 and 7. Waits
    on item 8
-   ([decision](current.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
-   [census](current.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
+   ([decision](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22-evening--journal-repair-lands-cost-model-on-five-queue-items-decided),
+   [census](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows)).
    Resolved at build (2026-09-28), operator ruling: the `open_fill` set in
    `lib/reprice_targets.py` now means an `Open` fill that production's current
    entry rule would not make. It imports `simulate.open_print_allowed` and
@@ -440,7 +440,7 @@ Decisions owed. None of these is a study.
 10. **DECIDED 2026-09-29 — no config change.** The census concerns `be_after`,
     which is already off; `sl .50` meets B2 (Δ=+0.033) but 2026 straddles zero,
     and it is not adopted
-    ([entry](current.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
+    ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
     The text below is the item as it stood.
     **OPEN — `bear_arm` prints `REVERT CONDITION FIRED`.** The report asks for
     a production config change on the bear-debit `be_after 0.50` stop, which
@@ -476,7 +476,7 @@ Decisions owed. None of these is a study.
     SPY/QQQ/IWM bear spreads as crash insurance. OD4 was set to forward only, so the five
     in-sample sell-offs print as a description. Both forward lines read `STILL-OPEN` and stay
     there until the holdout seal lifts and a sell-off after 2026-10-09 closes. The
-    description is in [`current.md`](current.md#2026-10-09--index_bear_hedge-forward-still-open-in-sample-the-insurance-cost-more-than-it-paid).
+    description is in [`archive/23`](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--index_bear_hedge-forward-still-open-in-sample-the-insurance-cost-more-than-it-paid).
     Nothing ships.
 
 14. **CLOSED 2026-10-09 — a 20% net floor prints as a declared secondary.**
@@ -485,17 +485,17 @@ Decisions owed. None of these is a study.
     20% of its width is refused on the floored line only. On the seen book
     the floor changes no verdict; its test is the forward line. It was fixed
     before any forward date had a row
-    ([entry](current.md#2026-10-09--narrow_to_fit-a-20-net-floor-changes-no-verdict)).
+    ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--narrow_to_fit-a-20-net-floor-changes-no-verdict)).
 
 15. **RESOLVED 2026-10-14 for `ARM M1` and `ARM M2` on v4; the rest stays
     OPEN.** The v4 same-ticker legs were fetched, and the run of record prints
     `SAME-TICKER READ — ARM U NOT BUILT`, with `ARM M1` meeting `CONTRARY`
-    ([entry](current.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
+    ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-14--mechanical_benchmark-the-mechanical-spread-beats-the-picks-on-their-own-tickers)).
     The registration requires that `CONTRARY` to reach the operator before any
     further study runs. Built 2026-10-09
-    ([entry](current.md#2026-10-09--mechanical_benchmark--not-built-yet-awaiting-a-scrape-nothing-ships)).
+    ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--mechanical_benchmark--not-built-yet-awaiting-a-scrape-nothing-ships)).
     Corrected 2026-10-15; P1 now cites that run
-    ([entry](current.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)). Still unfetched, with sizes from its fetch plan:
+    ([entry](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)). Still unfetched, with sizes from its fetch plan:
 
     | Step | Volume | Command |
     |---|---|---|
@@ -530,11 +530,11 @@ Decisions owed. None of these is a study.
     `CONTRARY` as registered (`meanR -0.043 CI95 [-0.072, -0.015]`; `NULL` when two
     off-clock exit marks are kept inside the closing quote, post-run review), PBO 0.572. Forward is
     `STILL-OPEN` with no onset yet. Nothing ships
-    ([entry](current.md#2026-11-27--four-mechanical-rules-off-the-picks-none-ships)).**
+    ([entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-27--four-mechanical-rules-off-the-picks-none-ships)).**
     The text below is the 2026-11-06 proposal, kept as written. The question is
     whether long straddles and ratio backspreads earn a net return after an
     expanding-vol label that calm weeks do not. Evidence and literature:
-    [`current.md`](current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed).
+    [`archive/26`](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed).
     Default if accepted: draft the registration, then queue the build.
 
     Design in compact form:
@@ -601,12 +601,12 @@ Decisions owed. None of these is a study.
     added at the operator's go-ahead.** The registered table still reads `followed 0.000`,
     and it is left as printed. Below it the report now prints a labelled post-hoc table over
     all sessions, split by before the peak and peak-to-trigger. Evidence:
-    [`current.md`](current.md#2026-11-21--state_map-no-market-state-warned-before-a-top)
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--state_map-no-market-state-warned-before-a-top)
     (addendum). Nothing is left to decide.
 
 20. **OPEN 2026-11-28 — three operator calls owed after the shares-only rules; the rerun is done.**
     Evidence:
-    [`current.md`](current.md#2026-11-28--two-more-shares-only-rules-volatility-scaling-is-null-dips-pay-a-risk-premium).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-28--two-more-shares-only-rules-volatility-scaling-is-null-dips-pay-a-risk-premium).
     Defaults are the status quo in each case.
 
     | Call | Default | If changed |
@@ -625,7 +625,7 @@ Decisions owed. None of these is a study.
     `multi_asset_trend`.** There is no p floor, but the test is weak, and a static mix that holds
     less passes it in all four windows. Passing it therefore does not show timing skill. Both
     printed verdicts stand. Evidence:
-    [`current.md`](current.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them).
 
 <a id="exit-mark-clock"></a>
 22. **OPEN 2026-11-28 — the exit mark can rest on a `Latest` outside the closing quote.** The shared
@@ -644,7 +644,7 @@ Decisions owed. None of these is a study.
     The operator rules among four options. Any change needs a re-price (`--redo`) of the v4 book and
     a suite re-run. Figures are tier-mean R change (Results / Proxy), from a post-hoc, unregistered
     what-if; see
-    [the side-by-side](current.md#the-exit-mark-options-side-by-side-no-option-is-free-and-none-clearly-gives-a-better-mark).
+    [the side-by-side](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#the-exit-mark-options-side-by-side-no-option-is-free-and-none-clearly-gives-a-better-mark).
 
     - **K, keep the rule.** Fixes nothing and costs nothing. 45 and 73 dollar stops stay print-triggered.
     - **C, cap exit and path marks to the closing quote.** Fixes the print-triggered stops (33 and 65 left) and
@@ -657,7 +657,7 @@ Decisions owed. None of these is a study.
     - **R10+C, both.** Changes the exit of 79 and 94 rows and lets the NVDA row run. The tier mean moves +0.0054 / +0.0110. It carries both costs.
 
     Evidence:
-    [`current.md`](current.md#exit-marks-on-a-print-outside-the-closing-quote-common-mean-unmoved).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#exit-marks-on-a-print-outside-the-closing-quote-common-mean-unmoved).
     The test
     `test_known_limitation_exit_marks_a_junk_wide_quote_at_latest_outside_bid_ask` pins today's behaviour.
     Also: the study await gates should check that a cached file reaches the fill and exit dates.
@@ -668,7 +668,7 @@ Decisions owed. None of these is a study.
     position cuts the drawdown. `vol_managed_spy` did this with `MIX`. It applies to every future
     overlay study. Also, the `multi_asset_trend` options arm needs a DTE band before it is cited.
     Evidence:
-    [`current.md`](current.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them).
 
 <a id="spy-put-write-cache"></a>
 24. **OPEN 2026-11-28 — complete the `spy_put_write` sample, and record the cache state a study ran
@@ -678,7 +678,7 @@ Decisions owed. None of these is a study.
     verdict. (b) A cache top-up changes which strike a nearest-listed-strike rule picks. Any
     study on the SPY option cache should record the cache state it ran on, as a file count or
     manifest hash in the report header. This is a tooling item. Evidence:
-    [`current.md`](current.md#spy_put_write-a-beta-trade-with-nothing-left-over).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#spy_put_write-a-beta-trade-with-nothing-left-over).
 
     (c) Added 2026-12-10: the runner counts its inputs before a study's own `--refresh`. The
     `calendar_drift` record shows the SPY file's row count from before the fetch. The report
@@ -693,7 +693,7 @@ Decisions owed. None of these is a study.
     covers it. The new read is forward-only, on rows dated from 2026-11-28. It fires once, when
     each arm holds 377 closed positions on 120 signal dates. That is expected near September
     2027. Evidence:
-    [`current.md`](current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime).
+    [`archive/27`](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime).
 
     - **The capped line (2026-12-10).** On the firing run each graded row is replayed from the
       cache with junk-day last trades moved inside the closing quote. It prints beside the
@@ -813,7 +813,7 @@ One thing did change. X4, the era-stability criterion, prints `PENDING` by
 construction on a single-era run, so the 2026-09-04 hand settlement of it is
 withdrawn. Nothing rested on it: every arm was already capped below adoption
 ([record](study-results/f4_deployment/concurrency_correlation.md),
-[entry](current.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules),
+[entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules),
 [arm labels](arm-index.md#concurrency_correlation)).
 
 <a id="s2-1"></a>
@@ -846,7 +846,7 @@ under the v3-derived rules and do not re-derive the ladder on v4 rows yet.
   dates do not count (§0), with one exception the operator ruled on 2026-09-22:
   a backfilled date outside `[2024-01, 2026-05]` counts as v4 evidence, because
   no shipped rule was fitted on it. June and July 2026 are the first such dates
-  ([entry](current.md#2026-09-23--junejuly-2026-backfill--24-dates-analysed-on-v4-11-priced-the-rest-pending)).
+  ([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-23--junejuly-2026-backfill--24-dates-analysed-on-v4-11-priced-the-rest-pending)).
   The model-recall caveat is resolved for them: the engine's default model is
   `claude-opus-5`, whose knowledge cutoff is May 2026, so a June or July 2026
   session sits after it and the analysis cannot be recall of that day's tape.
@@ -904,7 +904,7 @@ breakeven stop was reverted 2026-08-24 when its rollback trigger fired
   prints `BLEED-CUT (C7 PENDING)` on `TS 1`, the entry-day close. No arm's
   net level clears zero on either era, so nothing ships. C7 reads once, when
   the holdout seal lifts
-  ([entry](current.md#2026-10-09--bear_fast_exit--a-session-1-exit-cuts-the-bear-debit-loss-and-still-loses)).
+  ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--bear_fast_exit--a-session-1-exit-cuts-the-bear-debit-loss-and-still-loses)).
 
 <a id="s2-5"></a>
 ### 2.5 Live walk-forward — the journal is collecting it; Stage 2 is not written
@@ -1080,7 +1080,7 @@ cautions: [archive/00](archive/00-backtest-engine-backlog-2026-06.md)).
 The study did print its first `CANDIDATE` on 2026-09-19, but on E2 rather than
 E1. E2 is an intake filter and can never ship as an exit rule, so this section
 stays closed
-([entry](current.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules)).
+([entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20--suite-re-run-read-in-full--18-of-31-verdicts-moved-two-touch-shipped-rules)).
 
 <a id="s2-9"></a>
 ### 2.9 `prompt_eval` — a STABILITY item, not an edge item
@@ -1157,7 +1157,7 @@ committed ([log](archive/19-2026-column-exit-drawdown-and-duplicate-repairs.md#2
 |---|---|---|
 | Main, committed | P1, P2, P3, P6, P8, A5 | done |
 | Main, merged `3e5c2dc` | B1, B2, B3, B5, A1, A4 | done |
-| Accepted by default and run | N1 | `VANISHES` on both tiers, 2026-10-09 ([entry](current.md#2026-10-09--cost-sensitivity-n1-both-tiers-vanish-and-there-was-no-gross-edge-to-lose)) |
+| Accepted by default and run | N1 | `VANISHES` on both tiers, 2026-10-09 ([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--cost-sensitivity-n1-both-tiers-vanish-and-there-was-no-gross-edge-to-lose)) |
 | Accepted by default, built | N2 | `NOT BUILT — AWAITING SCRAPE`; the fetch is §0 item 15 |
 | Accepted by default 2026-10-09 | N5 | seal from 2026-09-23; unseal read at 40 priced dates (`make seal-census`) |
 | Not started | A2, A3, B4, B6, B7, P4, P5, P7, N3, N4, N6, N7 | A2/A3 need the tab header; P5 is the Stage 2 build |
@@ -1175,36 +1175,36 @@ has grown since. One line each, with the entry that holds the story.
 | Item | Status | Date | Story |
 |---|---|---|---|
 | The split is not readable on `cost_basis` | prose only, done | 2026-09-08 | below |
-| `history.py` unlinks a cache file before a refetch that can fail | RESOLVED | 2026-09-19 | [entry](current.md#2026-09-19-later--the-option-history-cache-is-no-longer-deleted-before-a-refetch-and-proxy-rows-carry-the-cost-columns) |
-| Proxy rows carry none of the three cost columns | RESOLVED; backfilled by the 09-24 re-price | 2026-09-19 | [entry](current.md#2026-09-19-later--the-option-history-cache-is-no-longer-deleted-before-a-refetch-and-proxy-rows-carry-the-cost-columns) |
+| `history.py` unlinks a cache file before a refetch that can fail | RESOLVED | 2026-09-19 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-later--the-option-history-cache-is-no-longer-deleted-before-a-refetch-and-proxy-rows-carry-the-cost-columns) |
+| Proxy rows carry none of the three cost columns | RESOLVED; backfilled by the 09-24 re-price | 2026-09-19 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-later--the-option-history-cache-is-no-longer-deleted-before-a-refetch-and-proxy-rows-carry-the-cost-columns) |
 | B5's zero-bid re-mark is not mirrored by `bear_rewrap` | RESOLVED | 2026-09-17 | [archive/21](archive/21-ladder-overlay-closed-the-journal-walk-forward-and-the-pricer-mirror.md#2026-09-17--bear_rewrap-pricer--b5-zero-bid-re-mark-mirrored-r2-at-1320--1321) |
-| B5 on a stale one-sided quote fabricates a credit | RESOLVED; the stored row re-priced | 2026-09-19 | [entry](current.md#2026-09-19--backtest-entry-pricing--a-sold-leg-with-no-bid-fills-at-0-and-a-debit-that-prices-to-a-credit-is-refused), [re-price](current.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked) |
-| `bear_rewrap`'s mirror derived the entry day instead of reading it | RESOLVED, verdict-neutral | 2026-09-19 | [entry](current.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked) |
-| The exit fill keeps the sign-independent liquidation mark | RESOLVED, not backfilled | 2026-09-19 | [entry](current.md#2026-09-19-fourth--the-exit-fills-on-the-next-two-sided-day-not-on-the-trigger-days-bid-less-mark), [column](../docs/backtest-reference.md#how-the-exit-was-filled--exit_fill) |
-| The 17 legacy rows whose exit was booked before their fill | DETECTED, 14 reach the book | 2026-09-19 | [diagnosis](current.md#2026-09-19-fifth--tlt-2025-04-01-is-not-a-new-defect-it-is-a-phantom-pre-entry-exit-and-16-others-like-it), [detector](current.md#2026-09-19-sixth--the-14-pre-fill-exits-are-now-detected-not-just-counted) |
-| The stored book no longer reproduces under current code | RESOLVED by the 09-24 re-price | 2026-09-20 | [census](current.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows), §0 items 6 to 9 |
+| B5 on a stale one-sided quote fabricates a credit | RESOLVED; the stored row re-priced | 2026-09-19 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19--backtest-entry-pricing--a-sold-leg-with-no-bid-fills-at-0-and-a-debit-that-prices-to-a-credit-is-refused), [re-price](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked) |
+| `bear_rewrap`'s mirror derived the entry day instead of reading it | RESOLVED, verdict-neutral | 2026-09-19 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked) |
+| The exit fill keeps the sign-independent liquidation mark | RESOLVED, not backfilled | 2026-09-19 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-fourth--the-exit-fills-on-the-next-two-sided-day-not-on-the-trigger-days-bid-less-mark), [column](../docs/backtest-reference.md#how-the-exit-was-filled--exit_fill) |
+| The 17 legacy rows whose exit was booked before their fill | DETECTED, 14 reach the book | 2026-09-19 | [diagnosis](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-fifth--tlt-2025-04-01-is-not-a-new-defect-it-is-a-phantom-pre-entry-exit-and-16-others-like-it), [detector](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-sixth--the-14-pre-fill-exits-are-now-detected-not-just-counted) |
+| The stored book no longer reproduces under current code | RESOLVED by the 09-24 re-price | 2026-09-20 | [census](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-later--stored-book--a-cache-only-re-price-moves-370-of-2234-rows), §0 items 6 to 9 |
 | A third of the suite was truncated in its own record | FIXED | 2026-09-20 | below |
 | Two per-era records carried a junk excerpt | FIXED | 2026-09-20 | below |
-| A `bear_put_spread` can be built strike-inverted | RESOLVED | 2026-09-20 | [entry](current.md#2026-09-20-third--backtest-classifier--six-priced-rows-used-strikes-from-the-narrative-fixed), below |
+| A `bear_put_spread` can be built strike-inverted | RESOLVED | 2026-09-20 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-20-third--backtest-classifier--six-priced-rows-used-strikes-from-the-narrative-fixed), below |
 | Six `bear put spread` plays classify as `bear_call_spread` | OPEN | 2026-09-20 | below |
 | A leg quoted `bid == 0` can still fill at that day's `Open` print | OPEN, operator decision | 2026-09-08 | below, §0 item 9 |
 | The debit-to-credit gate also fires on BS-modelled legs | MOOT: BS abolished | 2026-09-23 | below |
-| A credit priced to a debit was sized on its fake premium (TLT 2025-04-04) | RESOLVED in code, not re-priced | 2026-09-23 | [entry](current.md#2026-09-23--backtest-pricing--black-scholes-is-abolished-four-entry-refusals-real-per-leg-greeks) |
-| One corrupt cache file (META 630P) set a position's underlying and greeks | RESOLVED, file quarantined | 2026-09-23 | [entry](current.md#2026-09-23--backtest-pricing--black-scholes-is-abolished-four-entry-refusals-real-per-leg-greeks) |
-| Junk quotes set the cost, the daily mark and the entry fill | RESOLVED, `ad701d7`; both tabs re-priced | 2026-09-24 | [entry](current.md#2026-09-24-earlier--backtest-pricing--a-junk-quote-is-no-longer-a-price-a-mark-or-a-spread) |
+| A credit priced to a debit was sized on its fake premium (TLT 2025-04-04) | RESOLVED in code, not re-priced | 2026-09-23 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-23--backtest-pricing--black-scholes-is-abolished-four-entry-refusals-real-per-leg-greeks) |
+| One corrupt cache file (META 630P) set a position's underlying and greeks | RESOLVED, file quarantined | 2026-09-23 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-23--backtest-pricing--black-scholes-is-abolished-four-entry-refusals-real-per-leg-greeks) |
+| Junk quotes set the cost, the daily mark and the entry fill | RESOLVED, `ad701d7`; both tabs re-priced | 2026-09-24 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-24-earlier--backtest-pricing--a-junk-quote-is-no-longer-a-price-a-mark-or-a-spread) |
 | Research mirrors do not follow the junk-quote rule | RESOLVED, all four import production's functions | 2026-09-28 | below |
-| The book loader misreads the re-priced rows | RESOLVED by the three loader rulings | 2026-09-28 | [entry](current.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again) |
-| Open rows still inside their path window were graded on an interim mark | RESOLVED: the loader excludes them as pending | 2026-10-21 | [entry](current.md#2026-10-21--pending-open-rows-leave-the-outcome-book) |
-| Proxy `skip_reason` said `no_history` for snap-priced rows | RESOLVED for new rows; older rows keep the label | 2026-09-24 | [entry](current.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads) |
-| The mirror's substitutions ignored the entry window | RESOLVED; one study's count moves, no verdict | 2026-10-20 | [entry](current.md#2026-10-20--bear_rewrap-substitutions-obey-the-entry-window-only-long_diags-count-moves) |
-| Wide quotes just inside the junk line still dominate cost | RESOLVED by the width line | 2026-09-24 | [entry](current.md#2026-09-24-earlier--backtest-pricing--a-junk-quote-is-no-longer-a-price-a-mark-or-a-spread) |
+| The book loader misreads the re-priced rows | RESOLVED by the three loader rulings | 2026-09-28 | [entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again) |
+| Open rows still inside their path window were graded on an interim mark | RESOLVED: the loader excludes them as pending | 2026-10-21 | [entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-21--pending-open-rows-leave-the-outcome-book) |
+| Proxy `skip_reason` said `no_history` for snap-priced rows | RESOLVED for new rows; older rows keep the label | 2026-09-24 | [entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads) |
+| The mirror's substitutions ignored the entry window | RESOLVED; one study's count moves, no verdict | 2026-10-20 | [entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-20--bear_rewrap-substitutions-obey-the-entry-window-only-long_diags-count-moves) |
+| Wide quotes just inside the junk line still dominate cost | RESOLVED by the width line | 2026-09-24 | [entry](archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-24-earlier--backtest-pricing--a-junk-quote-is-no-longer-a-price-a-mark-or-a-spread) |
 
 The rest of this section is the detail that lives nowhere else.
 
 **RESOLVED 2026-09-28 — the three rulings below are built.** Calibration
 adds the cost back, the replay stops at `path_data_end`, and a deferred fill
 is its own class. Real debit rows reproducing went from 3 to 722 of 762
-([entry](current.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again)).
+([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-28--loader-rulings-and-suite-re-run--the-book-reads-again)).
 
 **The book loader misreads the re-priced rows (2026-09-27).** Every stored
 row is now net of commission and stops at its last real quote. The loader's
@@ -1215,12 +1215,12 @@ rulings are owed before the suite can run.
 | Ruling | Rows it touches | Default |
 |---|---|---|
 | Add the row's cost back before comparing, as `lib/mtm_curve.py` does | 559 real, 469 proxy | not changed |
-| Exclude `open_at_data_end` rows from outcome studies, or treat them as outcomes | 148 real, 44 proxy | admitted as outcomes; from 2026-10-21 a row still inside its window is excluded as pending ([entry](current.md#2026-10-21--pending-open-rows-leave-the-outcome-book)) |
+| Exclude `open_at_data_end` rows from outcome studies, or treat them as outcomes | 148 real, 44 proxy | admitted as outcomes; from 2026-10-21 a row still inside its window is excluded as pending ([entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-21--pending-open-rows-leave-the-outcome-book)) |
 | Count a deferred exit fill as a superseded basis | 16 real, 12 proxy | HARD |
 
 `carried` rows (51 real, 44 proxy) fail with the open rows, on the same
 carried marks. The counts and the study-by-study outcome are in the
-[entry](current.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads).
+[entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-27--suite-re-run--ten-studies-stop-and-the-other-22-read-a-book-the-loader-misreads).
 
 **Research mirrors do not follow the junk-quote rule (2026-09-24).** Production
 now judges every quote with `simulate._is_junk_quote`. On 2026-09-27
@@ -1350,14 +1350,14 @@ is built and prints `NOT BUILT — AWAITING SCRAPE` (§0 item 15).
 [`holdout_seal.md`](pre-registrations/f4_deployment/holdout_seal.md) seals
 dates from 2026-09-23, takes Option 2 for `v4_bridge`, and keeps the rollback
 triggers sealed
-([entry](current.md#2026-10-09--holdout_seal-accepted-by-default-sealed-from-2026-09-23)).
+([entry](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--holdout_seal-accepted-by-default-sealed-from-2026-09-23)).
 
 **RESOLVED 2026-10-20 — `bear_rewrap` applies the entry window.**
 `entry_date_for` imports `simulate.fresh_entry_date` and `entry_window_end`;
 every caller passes the record's signal date. `financed_spread`,
 `ladder_overlay` and `hedge_structure` print the same cells; `bear_rewrap`'s
 `long_diag` keeps 91 of 275 substitutions and no verdict moves
-([entry](current.md#2026-10-20--bear_rewrap-substitutions-obey-the-entry-window-only-long_diags-count-moves)).
+([entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-20--bear_rewrap-substitutions-obey-the-entry-window-only-long_diags-count-moves)).
 The gap was: production refuses a play as `stale_leg_at_entry` when a leg has
 no quote by the 5th trading day after the signal (operator ruling
 2026-10-01), and the mirror's substitutions took the first common day with no
@@ -1462,7 +1462,7 @@ row is re-priced yet.
   and 3 are superseded: the fill is the close, so the gap is zero.
 
 Detail: [`docs/backtest-reference.md`](../docs/backtest-reference.md#one-clock-at-entry-2026-10-23)
-and the [entry](current.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
+and the [entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
 
 **The junk choice: option C.** A traded `Open` print used to fill a bought
 leg on a junk quote. With the print gone, the build first refused it, which
@@ -1481,7 +1481,7 @@ The original finding, kept for its census:
 
 `structure_sweep` found it on 2026-10-22: iron butterflies netted credits
 of 0.8 to 0.998 of the wing width. The audit is in the
-[entry](current.md#2026-10-22--spread-entries-mix-times-of-day-a-few-rows-carry-large-pl).
+[entry](archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-22--spread-entries-mix-times-of-day-a-few-rows-carry-large-pl).
 
 #### How a leg is priced today
 
@@ -1666,7 +1666,7 @@ What to do: let a study declare its own inputs for the fingerprint, and let the 
 
 ### 2.18 `mechanical_baseline` — RUN 2026-11-11, `NO-REPLACEMENT`; forward read `STILL-OPEN`
 
-**Run 2026-11-11** ([entry](current.md#2026-11-11--mechanical_baseline-the-weekly-spy-call-spread-does-not-replace-the-picks)). Steps 1–5 are done. Graded by `study_review` on 2026-11-16, and the verdict agrees. The forward read remains. `ARM RND` and C5 stay `NOT BUILT`.
+**Run 2026-11-11** ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-11--mechanical_baseline-the-weekly-spy-call-spread-does-not-replace-the-picks)). Steps 1–5 are done. Graded by `study_review` on 2026-11-16, and the verdict agrees. The forward read remains. `ARM RND` and C5 stay `NOT BUILT`.
 
 The [registration](pre-registrations/f1_selection/benchmark/mechanical_baseline.md) is accepted
 and the module is built (`dc9defa`). Its first run prints `NOT BUILT — AWAITING SCRAPE`: 31
@@ -1714,7 +1714,7 @@ What to do: register `(R, F2)` as the headline cell of `account_sim` and of the 
 so the rule the operator trades is the one graded. This is a measurement alignment, not a new
 rule. [`refuse_floor_forward`](arm-index.md#refuse_floor_forward) already grades `(R, F2)`
 forward and is `STILL-OPEN`. Evidence:
-[current.md](current.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships).
+[`archive/26`](archive/26-profit-factor-review-and-the-tail-studies.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships).
 
 <a id="s2-20"></a>
 ### 2.20 The $1,000 stop-fit filter — OPEN, filed 2026-10-29, forward only
@@ -1759,7 +1759,7 @@ test and a re-run recorded in `current.md`.
 
 ### 2.23 `selloff_put_diagonal` — RUN 2026-11-13, `NO-EDGE (PROVISIONAL)`; forward read `STILL-OPEN`
 
-**Run 2026-11-13** ([entry](current.md#2026-11-13--selloff_put_diagonal-a-sell-off-entry-pays-but-no-more-than-calm-weeks)). The primary fetch is done. Graded by `study_review` on 2026-11-16, and the verdict agrees. **2026-11-16: every cell built** after seven every-cell fetch rounds; the verdict holds and PBO over all ten cells is 0.053 ([entry](current.md#2026-11-16--selloff_put_diagonal-every-cell-built-the-verdict-holds)). Graded by `study_review` the same day, and the verdict agrees.
+**Run 2026-11-13** ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-13--selloff_put_diagonal-a-sell-off-entry-pays-but-no-more-than-calm-weeks)). The primary fetch is done. Graded by `study_review` on 2026-11-16, and the verdict agrees. **2026-11-16: every cell built** after seven every-cell fetch rounds; the verdict holds and PBO over all ten cells is 0.053 ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-16--selloff_put_diagonal-every-cell-built-the-verdict-holds)). Graded by `study_review` the same day, and the verdict agrees.
 
 The study is built and its first run stops at `NOT BUILT — AWAITING SCRAPE`, as designed.
 It tests a near put plus a long-dated call diagonal opened on a SPY sell-off trigger
@@ -1800,7 +1800,7 @@ No choice is left open.
 **Done 2026-11-18.** The fetch took ten rounds over 2026-11-16 to 11-18, and every trade built or
 dropped. All 144 cells are `NULL`, and 19 of 20 unconditional sides are `NULL`. The QQQ 30-day put
 ratio's long leg is `CONTRARY`. Nine trades reconciled by hand, and `study_review` agrees
-([entry](current.md#2026-11-18--daily_vol_structure-no-daily-straddle-or-ratio-pays-on-qqq-or-smh)).
+([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-18--daily_vol_structure-no-daily-straddle-or-ratio-pays-on-qqq-or-smh)).
 Nothing ships. The text below is the plan as filed.
 
 The study is built and its first run stops at `NOT BUILT — AWAITING SCRAPE`, as designed. It enters
@@ -1856,7 +1856,7 @@ Pre-registrations had their path strings updated too, with no change of substanc
 ### 2.26 `tail_breach` — RUN 2026-11-14, `UNDERPOWERED`; forward read `STILL-OPEN`
 
 The first run on 2026-11-14 printed `UNDERPOWERED` on every graded object: the test window holds 9
-independent breach episodes against a floor of 10 ([entry](current.md#2026-11-14--tail_breach-tail-breaches-run-at-a-steady-rate-and-vol-state-does-not-forecast-them)).
+independent breach episodes against a floor of 10 ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-14--tail_breach-tail-breaches-run-at-a-steady-rate-and-vol-state-does-not-forecast-them)).
 
 `study_review` graded the 2026-11-27 re-run on the same day. Both analysts agree on every verdict, and
 `UNDERPOWERED` stands. One check is filed from it: the report's dropped-row counts fall short of the
@@ -1887,7 +1887,7 @@ How to resume:
 
 The first run on 2026-11-14 printed `NO-FORECAST` for intraday 2σ breaches, with the power gate met.
 It printed `UNDERPOWERED` for 5% falls within five sessions: 3 test episodes against a floor of 10.
-The forward reads print `STILL-OPEN` ([entry](current.md#2026-11-14--tail_breach_intraday-intraday-breaches-not-forecastable-5-falls-too-rare)). `study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](current.md#gradings-closed-2026-11-27)). The operator asked for it after
+The forward reads print `STILL-OPEN` ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-14--tail_breach_intraday-intraday-breaches-not-forecastable-5-falls-too-rare)). `study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#gradings-closed-2026-11-27)). The operator asked for it after
 `tail_breach`: the same four VIX readings, on SPY's intraday low and on a 5% move
 ([pre-registration](pre-registrations/f1_selection/regime/tail_breach_intraday.md)). The operator
 chose B down only, over five sessions. A fresh second reader found no leakage; its fixes are in.
@@ -1911,8 +1911,8 @@ How to resume:
 The first run on 2026-11-15 printed `NO-EDGE` on `A21`, `B21` and the four secondaries. After an
 intraday 2σ breach or a completed 5% fall, SPY's next one, four or twelve weeks did not detectably
 beat a usual span, from 1993 on. The forward reads print `STILL-OPEN`
-([entry](current.md#2026-11-15--tail_rebound-no-rebound-edge-after-spy-tail-falls-1993-on)).
-`study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](current.md#gradings-closed-2026-11-27)). The operator asked for it after `tail_breach_intraday`
+([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-15--tail_rebound-no-rebound-edge-after-spy-tail-falls-1993-on)).
+`study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#gradings-closed-2026-11-27)). The operator asked for it after `tail_breach_intraday`
 ([pre-registration](pre-registrations/f1_selection/regime/tail_rebound.md)). A fresh second reader
 found four blockers; all are folded in.
 
@@ -1937,8 +1937,8 @@ The first run on 2026-11-15 printed `NO-EDGE` on `QQQ-A21`, `QQQ-B21`, `SMH-A21`
 After an intraday 2σ VXN breach or a completed 5% fall, neither ETF's next month detectably beat a
 usual month, nor SPY's return on the same dates. Seven secondaries print `NO-EDGE` and `SMH-A63`
 prints `UNDERPOWERED`. The forward reads print `STILL-OPEN`
-([entry](current.md#2026-11-15--tail_rebound_etf-no-rebound-edge-on-qqq-or-smh-either)).
-`study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](current.md#gradings-closed-2026-11-27)). A fresh second reader found two blockers and ten fixes; all
+([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-15--tail_rebound_etf-no-rebound-edge-on-qqq-or-smh-either)).
+`study_review` graded the 2026-11-27 re-run that day; the verdicts stand ([log](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#gradings-closed-2026-11-27)). A fresh second reader found two blockers and ten fixes; all
 are folded in ([pre-registration](pre-registrations/f1_selection/regime/tail_rebound_etf.md)).
 
 | Design choice | Default |
@@ -1962,7 +1962,7 @@ The operator wants to trade only a fixed watchlist: semis, AI, GLD, QQQ and two 
 names. [`focus_list`](pre-registrations/f1_selection/benchmark/focus_list.md) tests that list
 against the card's own top three on the same dates and against random picks. The first run
 printed `FOCUS-BEATS-CARD` on v4 and `NULL` on the v3 replication. Nothing ships
-([entry](current.md#2026-11-15--focus_list-first-run-beats-the-card-on-v4-not-on-v3)).
+([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-15--focus_list-first-run-beats-the-card-on-v4-not-on-v3)).
 
 | Fact, from a counts-only census | Value |
 |---|---|
@@ -1990,7 +1990,7 @@ above its 30 to 50 gate.
 
 No market state warned before an 8% SPY fall in 2016–2026, and SPY did not keep falling once
 the bear or extreme-vol state printed. Nothing ships
-([entry](current.md#2026-11-21--state_map-no-market-state-warned-before-a-top),
+([entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--state_map-no-market-state-warned-before-a-top),
 [pre-registration](pre-registrations/f1_selection/regime/state_map.md),
 [record](study-results/f1_selection/regime/state_map.md)). `study_review` graded it on
 2026-11-21 with no disagreement on a printed verdict, and re-graded the report with Q4 and
@@ -2019,7 +2019,7 @@ The study was registered, built and run on 2026-11-21. K-BEAR and K-EVOL both pr
 (selection fragile, PBO 0.334), and neither beat the same calendar opened on a calm day. With the
 put spread in `state_map` Q4, this signal set has had two structures and neither pays; no third
 without a new pre-registered reason. See the
-[entry in current.md](current.md#2026-11-21--signal_call_calendar-no-edge-after-a-bear-or-extreme-vol-signal)
+[entry in current.md](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--signal_call_calendar-no-edge-after-a-bear-or-extreme-vol-signal)
 and the [record](study-results/f1_selection/regime/signal_call_calendar.md). The plan text below
 is kept as written.
 
@@ -2123,7 +2123,7 @@ Three traps from 2026-11-21:
 The study was registered, built and run on 2026-11-27. The per-ticker regime label almost
 always restates the ticker's own trend flag, so the direction test cannot be graded. The vol
 tag misses the family bar. See the
-[entry in current.md](current.md#2026-11-27--ticker_regime_move-the-per-ticker-regime-label-restates-the-trend-flag)
+[entry in current.md](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-27--ticker_regime_move-the-per-ticker-regime-label-restates-the-trend-flag)
 and the [record](study-results/f1_selection/regime/ticker_regime_move.md).
 
 Open:
@@ -2140,7 +2140,7 @@ The backtest no longer prices a partial session bar (commit 49ea5c9). The journa
 fetch still runs intraday and writes into the same cache folder. The studies read that cache
 directly, without the 16:15 ET cutoff. So a study and the backtest can disagree on a contract
 the journal touched mid-session. On 2026-11-27, 3,744 files were stripped by hand; see the
-[entry](current.md#2026-11-27--re-price-partial-bar-strip-and-the-full-suite-on-the-unsealed-dates).
+[entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-27--re-price-partial-bar-strip-and-the-full-suite-on-the-unsealed-dates).
 
 Two fixes, either one closes it:
 

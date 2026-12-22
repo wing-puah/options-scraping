@@ -254,7 +254,7 @@ Mech BEAR falls below P2's stratum floor on its model BULL arm.
 ### A prior, not evidence
 
 An unregistered pass on 2026-10-22 read play P&L against these labels. It is the "Market cuts"
-section of the entry "the 2026 book, described" in [`current.md`](../../../current.md).
+section of the entry "the 2026 book, described" in [`archive/25`](../../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-22--the-2026-book-described-break-even-before-one-strangle-no-cut-proven-better).
 
 - Plays agreeing with their ticker regime lost (−$226 per trade, CI clear of zero).
 - Bull plays on market BULL dates lost. Bear plays on market BULL dates won.

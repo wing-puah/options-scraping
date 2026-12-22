@@ -56,7 +56,7 @@ $1,000 a position and called the $500 budget too conservative
   design and prints its own verdict line, which never feeds the headline.
 - **Not a size throttle.** The Turtle ladder and `exit_drawdown`'s ARM D shrink
   size in a drawdown; both are closed
-  ([entry](../../current.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
+  ([entry](../../archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-22--account_sim--a-turtle-drawdown-throttle-is-inert-at-25000-closed-unregistered)).
   The guardrails here stop or cap entries. They do not resize them.
 - **Not a change to production.** The result is a reading for the operator. It
   changes no tracked cap, no config file and no production rule.
@@ -282,7 +282,7 @@ These figures were known while designing this study, measured on pre-cost
 exports. Every cap cell below has already been seen on the realized path.
 
 _Era v4 · exports 2026-09-19 · reports at git `4c7db30`
-([entry](../../current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not))._
+([entry](../../archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not))._
 
 | Fact | Value |
 |---|---|

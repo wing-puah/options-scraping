@@ -28,10 +28,10 @@ are graded separately, because they can disagree.
 order is: re-price (done), `structure_sweep` (done, `WIDE-NET-NULL`), a mechanical baseline
 against random and SPY (this file), then retire the analysis. Two results point here:
 
-- [`mechanical_benchmark` ARM M1](../../../current.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)
+- [`mechanical_benchmark` ARM M1](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--mechanical_benchmark-p1-corrected-the-contrary-survives-the-spot-fix-and-the-tier-port)
   printed `CONTRARY`: on the picks' own tickers and expiries, a mechanical ATM/+5% call spread
   beat the picks.
-- [`spy_benchmark`](../../../current.md#2026-10-15--spy_benchmark-the-picks-do-not-beat-a-spy-call-spread-gross)
+- [`spy_benchmark`](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-15--spy_benchmark-the-picks-do-not-beat-a-spy-call-spread-gross)
   printed `DOES-NOT-BEAT`: the same spread on SPY did at least as well as the picks.
 
 Both of those are relative and gross, and both start from the picks' dates. Neither shows that the
@@ -46,7 +46,7 @@ mechanical spread makes money on its own schedule, net of cost. This study does.
 - **Not a geometry search.** ATM/+5% is `mechanical_benchmark`'s frozen geometry, reused so the
   two studies measure the same object. No other width or moneyness is tried.
 - **Not an exit study.** Exit tuning stopped when
-  [`cost_sensitivity`](../../../current.md#2026-10-09--cost-sensitivity-n1-both-tiers-vanish-and-there-was-no-gross-edge-to-lose)
+  [`cost_sensitivity`](../../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--cost-sensitivity-n1-both-tiers-vanish-and-there-was-no-gross-edge-to-lose)
   printed `VANISHES`. The shipped [§5](../../../../docs/deployment-rules.md#s5) debit exits apply.
 - **Not a hedge study.** The rule is long only. The [§4](../../../../docs/deployment-rules.md#s4)
   bear sleeve and [`index_bear_hedge`](../../f5_hedging/index_bear_hedge.md) are untouched.
@@ -76,10 +76,10 @@ SPY is the primary because it is the one underlying with direct evidence and a d
 
 - [`spy_benchmark`](../../../study-results/f1_selection/benchmark/spy_benchmark.md): on the
   picks' dates the SPY ATM/+5% spread made more per trade than the picks, gross.
-- [`ticker_class`](../../../current.md#2026-10-07--ticker_class-index-etfs-are-not-more-reliable)
+- [`ticker_class`](../../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-07--ticker_class-index-etfs-are-not-more-reliable)
   is `NULL`: no evidence that any class of underlying is more reliable. Nothing argues for
   widening the list on evidence.
-- [`ticker_pattern`](../../../current.md#2026-10-23--the-market-regime-label-does-not-forecast-spy-the-ten-names-show-one-fragile-flag):
+- [`ticker_pattern`](../../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-23--the-market-regime-label-does-not-forecast-spy-the-ten-names-show-one-fragile-flag):
   the one flagged name (GLD) is fragile and gone on real rows. A list of the book's favourite names
   would import the picks' selection into the baseline.
 - The option cache holds SPY monthly expiries from 2022-03 on, with strikes 85–125% of spot. QQQ
@@ -108,7 +108,7 @@ Contested, and printed both ways:
   (SPY closed strictly below its 50-day SMA on D). This mirrors the
   [sizing policy of 2026-10-12](../../../../docs/deployment-rules.md#s2-sizing). Its in-sample
   support is Tier A picks on falling-market dates (+0.332, CI [+0.133, +0.522], v4,
-  [regime_map](../../../current.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on)),
+  [regime_map](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on)),
   which is a pick result, not a SPY result. `dip_buy`'s forward grade is still open.
 
 _Resolved at build (2026-10-26):_ the session calendar is the SPY close table
@@ -125,12 +125,12 @@ label is not traded, and it is counted.
 Long only. No regime label decides direction.
 
 - v4's ladder edge is the underlying's move: bull plays hit 58.7% and bear plays 42.5%
-  ([2026-10-12 read](../../../current.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge)).
+  ([2026-10-12 read](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge)).
 - Bear debits have no standalone selection edge ([§1](../../../../docs/deployment-rules.md#s1),
   [lessons](../../../lessons.md)).
 - No mechanical label forecasts SPY: `market_read` and `baseline_read` print `NO-FORECAST`,
   `regime_confirm` prints `RETRO-NULL`, and `direction_hit` finds nothing at entry that predicts
-  direction ([2026-10-12](../../../current.md#2026-10-12--direction_hit-nothing-known-at-entry-predicts-the-underlyings-direction)).
+  direction ([2026-10-12](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--direction_hit-nothing-known-at-entry-predicts-the-underlyings-direction)).
 
 The cost of this choice is stated plainly: a long-only rule is a bet on drift. The 2022 window
 (`window B`, below) is where it is expected to lose.
@@ -175,8 +175,8 @@ side by side.
 |---|---|---|
 | `S-1` (reference) | 1 | `mechanical_benchmark` convention |
 | `S-STOP` | as many as keep the $1,000 dollar stop's loss within $1,000 | the operator's practice |
-| `S-500-F2` | as many as fit $500 max loss; skip if one does not fit | [§ Sizing](../../../../docs/deployment-rules.md#s2-sizing), [`ruin_bound`](../../../current.md#2026-10-09--ruin_bound--refusing-the-unaffordable-pick-keeps-ruin-away-nothing-passes-at-1000) |
-| `S-500-F3` | narrow the short strike until one contract fits $500 | [`narrow_to_fit`](../../../current.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible), `NARROW-FEASIBLE` secondary |
+| `S-500-F2` | as many as fit $500 max loss; skip if one does not fit | [§ Sizing](../../../../docs/deployment-rules.md#s2-sizing), [`ruin_bound`](../../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--ruin_bound--refusing-the-unaffordable-pick-keeps-ruin-away-nothing-passes-at-1000) |
+| `S-500-F3` | narrow the short strike until one contract fits $500 | [`narrow_to_fit`](../../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible), `NARROW-FEASIBLE` secondary |
 
 The account layer runs `account_sim`'s config (reference capital, the registered 1.50 net cap
 cell and 0.25 per-position cap) and prints, per variant: trades refused by the caps or the budget,
@@ -214,13 +214,13 @@ Evidence: on 2026-09-19 every exit grid cell lost to `DEBIT_PROD`
 - **Decision on D, fill on D+1.** The spot, the listed strikes, the dip flag and the mech cell
   are all read on or before signal date D. Spot is `mechanical_benchmark.UniverseSpot` (the median
   `Price~` of cached SPY calls on D). The fill is D+1's closing mid on every leg, the
-  [one-clock rule](../../../current.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
+  [one-clock rule](../../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
   If D+1 has no quote, the entry waits within production's five-session window.
 - **Production's shared pricing functions, imported, never copied:** the entry fill, the
   junk-quote rule, the zero-bid mark and the defined-risk clamp, as `structure_sweep` imports
   them. No model price anywhere.
 - **Costs.** Commission $0.65 per contract per leg per side, slippage 0, because the operator
-  fills at mid ([2026-09-24](../../../current.md#2026-09-24-latest--backtest-costs--commission-only-the-operator-fills-spreads-at-the-mid)).
+  fills at mid ([2026-09-24](../../../archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-24-latest--backtest-costs--commission-only-the-operator-fills-spreads-at-the-mid)).
   R is net of commission for the primary; gross prints beside it.
 
 Disclosed now: [§0](../../../../docs/deployment-rules.md#s0) still says entries fill at the next

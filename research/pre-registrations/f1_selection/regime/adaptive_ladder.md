@@ -29,7 +29,7 @@ This study is NOT any of these.
 
 - **Not a clean out-of-sample test on the in-sample dates.** Four menu rules
   (`M1`, `M3`, `M4`, `M5`) were built from the 2026-10-12 exploratory read of
-  these same v4 dates ([`current.md`](../../../current.md)). The walk-forward
+  these same v4 dates ([`archive/24`](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge)). The walk-forward
   stops the adapter from seeing the future, but the menu was chosen with
   hindsight. The forward read is the clean one.
 - **Not a new tier rule.** Every rule tiers with

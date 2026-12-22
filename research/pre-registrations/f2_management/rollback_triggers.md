@@ -1,7 +1,7 @@
 ## rollback_triggers — power census and first evaluation
 
 <!-- outcome:start -->
-> Latest outcome, read on the 2026-09-19 book except where dated: `LVOL tef-null` `STAYS GATED`; `BEAR_HE trail` `UNDERPOWERED`; bear-debit `be_after` all three revert clauses fire (`REVERT CONDITION FIRED`; the stop was already reverted 2026-08-24); credit `sl-none` `NOT FIRED`, not settled (read 2026-10-06) · [log](../../current.md#rollback-triggers) · [evidence](../../deployment-evidence.md#open-pre-registered-rollback-triggers).
+> Latest outcome, read on the 2026-09-19 book except where dated: `LVOL tef-null` `STAYS GATED`; `BEAR_HE trail` `UNDERPOWERED`; bear-debit `be_after` all three revert clauses fire (`REVERT CONDITION FIRED`; the stop was already reverted 2026-08-24); credit `sl-none` `NOT FIRED`, not settled (read 2026-10-06) · [log](../../archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#rollback-triggers) · [evidence](../../deployment-evidence.md#open-pre-registered-rollback-triggers).
 <!-- outcome:end -->
 
 _Registered 2026-08-24._

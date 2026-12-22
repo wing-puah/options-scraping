@@ -109,7 +109,7 @@ printed secondary. The arms do not swap.
   leg sits at spot × 1.05, the width `mechanical_benchmark` already prices.
 - **Three cycles** is about 63 sessions, the median trigger-to-recovery span in the episodes
   below. It is fixed now; 1 and 6 cycles print as parameters.
-- **D+1 closing mid on every leg** is the [one-clock rule](../../../current.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
+- **D+1 closing mid on every leg** is the [one-clock rule](../../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-23--every-leg-of-an-entry-now-fills-at-the-same-close).
 
 ### Pricing and costs
 

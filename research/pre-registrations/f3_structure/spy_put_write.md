@@ -54,7 +54,7 @@ This study sells a put spread only, so it is directional. It enters weekly,
 picks strikes by moneyness, and grades net R against zero and against SPY's
 beta. It reads no book. The log recorded "Short index vol is closed for this
 book: it neither pays on these quotes nor hedges the book's worst days"
-([current.md](../../current.md#2026-10-12--index_vrp-a-short-spy-condor-shares-the-books-bad-months-not-its-bad-days)).
+([`archive/24`](../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--index_vrp-a-short-spy-condor-shares-the-books-bad-months-not-its-bad-days)).
 This registration re-opens only the "pays" half, under a new question: the beta
 split. That half rested on agent-trading's model-priced rejections and on the
 condor's flat P&L, which `index_vrp` printed as a caveat, not as a graded

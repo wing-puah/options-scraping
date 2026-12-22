@@ -440,7 +440,7 @@ the gap or the forward window.
 
 ### The 2026-11-21 bear peek
 
-The [entry](../../../current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
+The [entry](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
 read sealed play rows at the operator's request. It is logged in the seal's
 [disclosed reads](../../f4_deployment/holdout_seal.md#disclosed-reads-of-sealed-dates).
 
@@ -475,7 +475,7 @@ So on that date `C1`, `C4`, `C6` and `C9` were on. The date is in the gap.
   3 sessions or fewer. Those flips are close to Q3's `S-BEAR` onsets, with no re-arm. Its horizon
   of 60 sessions is longer than any of Q3's.
 - **The vol-expansion count (2026-11-06,
-  [entry](../../../current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed),
+  [entry](../../../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed),
   [next-steps item 18](../../../next-steps.md#waiting-on-the-operator)).** It read 140 E-VOL
   onsets from 1993 to 2022, with a 5-session re-arm. SPY's absolute move after them was no larger,
   relative to implied, than on other days, and VIX usually fell. It also printed SPY and VIX moves

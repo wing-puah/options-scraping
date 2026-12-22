@@ -19,14 +19,14 @@ The deploy card sizes Tier A heavier on a [dip date](../../../glossary.md#dip-da
 several dip sessions ([§ Sizing](../../../../docs/deployment-rules.md#s2-sizing), operator ruling
 2026-11-26). Its only evidence is the v4 option book, one bull tape. After the 2026-11-27 re-price
 that cell read adjusted p 0.054, `NULL`
-([`current.md`](../../../current.md#the-dip-date-cell)).
+([`archive/27`](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#the-dip-date-cell)).
 
 This study asks the share-level question behind the rule, on SPY since 1993:
 
 - **Graded question.** Is SPY's mean forward excess return after an entry on a dip date higher than
   after an entry on a non-dip date, over the same horizon?
 - **Primary horizon.** 21 sessions. The 2026 book's median hold was 21 days
-  ([`current.md`](../../../current.md#2026-10-22--the-2026-book-described-break-even-before-one-strangle-no-cut-proven-better)).
+  ([`archive/25`](../../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-22--the-2026-book-described-break-even-before-one-strangle-no-cut-proven-better)).
 - **Risk.** Do dip entries suffer deeper worst-decile drawdowns inside the hold? A dip rule can buy
   falling knives.
 - **Regime.** Among dip entries, do dips with SPY above its 200-day SMA do better than dips below

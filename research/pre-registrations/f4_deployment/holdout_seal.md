@@ -71,7 +71,7 @@ has been disclosed. None is the seal's own read, and none lifts the seal.
 | Date | Read | Rows read | What it spends |
 |---|---|---|---|
 | 2026-10-22 | descriptive pass on the bare export ([entry](../../current.md)) | 83 rows on 17 dates | the drafter has seen these rows; `structure_sweep` discloses it |
-| 2026-11-21 | bear strategies in 2026, a peek the operator asked for ([entry](../../current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)) | 285 rows on 39 dates | forward reads of `index_bear_hedge`, `bear_arm` B2 and `hedge_timing`; this seal's read on pooled dollars |
+| 2026-11-21 | bear strategies in 2026, a peek the operator asked for ([entry](../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)) | 285 rows on 39 dates | forward reads of `index_bear_hedge`, `bear_arm` B2 and `hedge_timing`; this seal's read on pooled dollars |
 
 ### What "sealed" forbids
 
@@ -180,7 +180,7 @@ Nothing else prints. Specifically NOT: any other tier, any sub-window, any regim
 
 **No re-cut.** The window is read once. If the read is inconvenient, that is the result. A second look at the same window is not a robustness check. It is the thing this file exists to prevent.
 
-The run's output is recorded verbatim in [`study-results/`](../../study-results/) and quoted, not paraphrased, in [`current.md`](../../current.md).
+The run's output is recorded verbatim in [`study-results/`](../../study-results/) and quoted, not paraphrased, in [`archive/23`](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--holdout_seal-accepted-by-default-sealed-from-2026-09-23).
 
 ## Verdicts, worded now
 

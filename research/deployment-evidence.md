@@ -540,7 +540,7 @@ on dates, not on design. Do not register a fourth trigger study.
 - **A peek at 2026 (to be tested, not evidence).** A mechanical stand-in for the
   sleeve ended 2026 flat (−$157). It made +$8.4k in the 2026-10-06 sell-off while the
   book lost $98.4k. This was an ungraded peek at sealed dates
-  ([entry](current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
+  ([entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)).
 
 ---
 
@@ -700,7 +700,7 @@ Nothing here ships. Each item is marked **concrete** (measured, with its
 population stated) or **to be tested** (a hypothesis with no result yet). The
 operator's rule of 2026-10-06 applies to all of them: a candidate picked from
 many configurations needs a PBO read and forward grading before it counts.
-Entry in [`current.md`](current.md#2026-10-06--sizing-levers-ticker-cap-credit-census-overfitting).
+Entry in [`archive/23`](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-06--sizing-levers-ticker-cap-credit-census-overfitting).
 
 Population: v4 exports of 2026-09-27, the 2026-09-28 book, ARM R, $25k account.
 
@@ -738,7 +738,7 @@ Graded 2026-10-07 on the 2026-10-06 exports, after the substitute-leg scrape.
 The headline (R, F3, $1,000) is `NULL`. The secondary (R, F3, $500) is
 `NARROW-FEASIBLE`, in-sample. It is a candidate to be tested forward, beside
 F2, and it is not concrete. Entry in
-[`current.md`](current.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible).
+[`archive/23`](archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible).
 
 | Measure, (R, F3, $500), PRIMARY, net 1.50 | Value |
 |---|---|
@@ -855,7 +855,7 @@ the trial ledger, so this waits for forward data.
 Added 2026-10-29. The filter refuses a pick whose risk unit does not fit the
 operator's $1,000 stop. Population: v4 exports of 2026-10-26, seal withheld,
 and frozen v3. Entry in
-[`current.md`](current.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships);
+[`archive/26`](archive/26-profit-factor-review-and-the-tail-studies.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships);
 queue item [§2.20](next-steps.md#s2-20).
 
 | Cell, after tier A/B | Result |
@@ -922,7 +922,7 @@ holdout seal. In-sample context, post hoc, net of cost:
 | v4 | +0.096 [−0.164, +0.322] |
 | v3 | +0.199 [−0.050, +0.428] |
 
-Entry in [`current.md`](current.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge).
+Entry in [`archive/24`](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge).
 
 The [`regime_map`](pre-registrations/f1_selection/regime/regime_map.md) found
 the Tier A half of this lead in both eras, against zero and after BH. It is
@@ -933,7 +933,7 @@ still to be tested forward. Tier B on dip dates did not replicate.
 | Tier A, dip dates | +0.332 [+0.133, +0.522] | +0.383 [+0.194, +0.582] |
 | Tier B, dip dates | −0.001 [−0.559, +0.370] | +0.642 [+0.379, +0.812] |
 
-Entry in [`current.md`](current.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on).
+Entry in [`archive/24`](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--regime_map-tier-a-on-falling-market-dates-is-the-one-cell-both-eras-agree-on).
 
 ### A rule-switching adapter (to be tested, forward)
 
@@ -948,7 +948,7 @@ waits behind the holdout seal.
 | v4, net of cost | +0.029 [+0.001, +0.064] |
 | v3, gross | 0.000, no switch |
 
-Entry in [`current.md`](current.md#2026-10-12--adaptive_ladder-the-walk-forward-adapter-beats-m0-once-on-a-menu-built-in-hindsight).
+Entry in [`archive/24`](archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--adaptive_ladder-the-walk-forward-adapter-beats-m0-once-on-a-menu-built-in-hindsight).
 
 ### A fixed watchlist (to be tested, forward)
 
@@ -964,7 +964,7 @@ waits behind the holdout seal.
 | v4, net of cost | +0.140 [+0.061, +0.220] |
 | v3 | −0.064 [−0.241, +0.096] |
 
-Entry in [`current.md`](current.md#2026-11-15--focus_list-first-run-beats-the-card-on-v4-not-on-v3).
+Entry in [`archive/26`](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-15--focus_list-first-run-beats-the-card-on-v4-not-on-v3).
 
 ### New market-regime labels (tested, dropped 2026-10-29)
 
@@ -972,7 +972,7 @@ Nine lookahead-free SPY/VIX labels, a 2-state HMM among them, were graded
 against `mech_cell` on the 914-row v4 results book (net) and on 406 v3 real
 rows. The null rotates each label's dates, keeping its persistence. All are
 dropped. Entry in
-[`current.md`](current.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships).
+[`archive/26`](archive/26-profit-factor-review-and-the-tail-studies.md#2026-10-29-later--profit-factor-review-shipped-rules-carry-the-edge-nothing-new-ships).
 
 | Label or gate | The number that killed it |
 |---|---|

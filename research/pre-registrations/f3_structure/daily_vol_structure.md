@@ -7,7 +7,7 @@
 _Registered 2026-11-06._
 
 **STATUS: ACCEPTED BY DEFAULT 2026-11-06 on the drafter's recommended defaults, under the standing
-[2026-10-09 ruling](../../current.md#2026-10-09--parked-drafts-accepted-by-default-and-run). A
+[2026-10-09 ruling](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-09--parked-drafts-accepted-by-default-and-run). A
 revisit after a result is a NEW registration, never an edit.**
 
 A second reader reviewed the draft three times on 2026-11-06, before any outcome was read. Its findings are
@@ -351,7 +351,7 @@ The hedge-pressure forms return a score on 203 of the 258 market-wide rows. 222 
 
 - **Discovery rows are all RETRO:** market-wide 133 of 133, QQQ 42 of 42, SMH 36 of 36. Those labels
   came from a model whose training data may cover those months
-  ([record](../../current.md#the-regime-labels-were-mostly-written-after-the-fact)).
+  ([record](../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#the-regime-labels-were-mostly-written-after-the-fact)).
 - **LIVE rows are few, and all late.** Every LIVE date is from 2026-08-11 on. LIVE holds 28 market-wide
   dates in the window against a floor of 60, and no market-wide BEAR label is LIVE.
 - **Hindsight would contaminate the test.** BH loosens as rejections rise, so a hindsight hit would
@@ -375,7 +375,7 @@ The hedge-pressure forms return a score on 203 of the 258 market-wide rows. 222 
 
 - **The 23-onset print, 2026-11-06.** While counting `E-VOL` onsets, SPY and VIX moves after 23 onsets
   from 2023-06 to 2026-09-22 were printed. VIX fell in 15 of the 23
-  ([entry](../../current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
+  ([entry](../../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
   No option price was read, and it shaped no choice here.
 - **Earlier straddle and short-vol verdicts.** `earnings_vol`, `index_vrp` and `hedge_structure` are
   known. They used other names and dates, and none reads QQQ or SMH daily.
@@ -493,7 +493,7 @@ The route for the analysis-page question. Frozen now, before any outcome.
 - **It is its own forward test.** A LIVE `CANDIDATE` gets a banner line, a headline and a forward line
   saying so, and no further grade.
 - **Limit.** LIVE rows stop accumulating if the analysis pipeline is retired, which is the direction the
-  operator set on 2026-10-23 (see [`current.md`](../../current.md#2026-10-26--mechanical_baseline-registered-a-weekly-spy-call-spread-as-the-replacement-candidate)). The
+  operator set on 2026-10-23 (see [`archive/25`](../../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-26--mechanical_baseline-registered-a-weekly-spy-call-spread-as-the-replacement-candidate)). The
   read then stays `UNDERPOWERED`.
 
 ## Gates

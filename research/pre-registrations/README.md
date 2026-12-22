@@ -154,46 +154,46 @@ check, the study that showed why, and the evidence in
 1. **Benchmark at the rule's own exposure.** Grade a rule that holds less than its
    benchmark against a static mix at the same average exposure, or invest both arms fully.
    A static mix that simply held less passed the drawdown tests of `trend_overlay` and
-   `multi_asset_trend` ([evidence](../current.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them)).
+   `multi_asset_trend` ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them)).
    `vol_managed_spy` and `sector_momentum` show the two sound designs.
 2. **No drawdown-difference test without a power check.** Print whether the bootstrap
    p-value can reach the pass threshold at the episode count. `vol_managed_spy` has about
    0.039 on 3 drawdown episodes in 200 months, above both Holm thresholds
-   ([evidence](../current.md#vol_managed_spy-scaling-down-in-volatile-months-did-not-beat-a-constant-smaller-position)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#vol_managed_spy-scaling-down-in-volatile-months-did-not-beat-a-constant-smaller-position)).
    The `trend_overlay` test has no floor and is still weak.
 3. **Calibrate the test before grading.** Run the study's own bootstrap on simulated data
    with no effect, print the false-positive rate, and gate on it. The `spy_dip_forward`
    bootstrap rejected about 7.5% at a nominal 5%
-   ([evidence](../current.md#spy_dip_forward-the-dip-entry-pays-more-and-hurts-more)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#spy_dip_forward-the-dip-entry-pays-more-and-hurts-more)).
    `calendar_drift` and `sector_momentum` were checked before their outcomes
-   ([evidence](../current.md#sector_momentum-could-not-see-one)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#sector_momentum-could-not-see-one)).
 4. **State the power before the run, and give an underpowered null its own word.** Print
    the effect the test detects with 80% power, and fix the reference effect in advance.
    `NULL` must never stand for "could not see one". `vol_managed_spy` needs a Sharpe
    difference near 0.25, and `spy_put_write` needs a cycle-mean R near +0.12.
    `sector_momentum` prints `UNDERPOWERED-BY-DESIGN`
-   ([evidence](../current.md#spy_put_write-a-beta-trade-with-nothing-left-over)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#spy_put_write-a-beta-trade-with-nothing-left-over)).
 5. **A fallback bootstrap block must be shorter, not longer.** For a mean of serially
    uncorrelated differences, a 12-month block made the `sector_momentum` test more liberal
-   ([evidence](../current.md#sector_momentum-could-not-see-one)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#sector_momentum-could-not-see-one)).
 6. **PBO must rank cells by the statistic that is graded.** `multi_asset_trend` ranked by
    Sharpe while drawdown counted, so its veto said nothing about the drawdown claim
-   ([evidence](../current.md#multi_asset_trend-a-shallower-drawdown-mostly-from-holding-less-timing-not-shown)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#multi_asset_trend-a-shallower-drawdown-mostly-from-holding-less-timing-not-shown)).
 7. **Print base rates beside any count table.** Under no effect, "years positive" is not
    a coin flip. It was about 0.69 for the `spy_dip_forward` per-year table, and about 0.45
    to 0.48 where one arm pays costs (`calendar_drift`, `sector_momentum`).
 8. **Fix every date the result depends on.** A gate must make the graded sample final on
    the first run, as the `calendar_drift` gate on its final session does
-   ([evidence](../current.md#calendar_drift-built-no-verdict)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#calendar_drift-built-no-verdict)).
    A forward window's months must not depend on the run date, as the `vol_managed_spy`
    second read ruled (its registration, "Resolved at second read (2026-11-27)").
 9. **Windows must be clean of the idea's own source.** If the idea came from a book or
    period, exclude it or add a sign clause on the untouched part. The `spy_dip_forward`
    `PRE-BOOK` clause does this for the option book's dates
-   ([evidence](../current.md#spy_dip_forward-the-dip-entry-pays-more-and-hurts-more)).
+   ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#spy_dip_forward-the-dip-entry-pays-more-and-hurts-more)).
 10. **Data gates must not be circular or refuse true data.** The `multi_asset_trend`
     dividend check used the same feed that built the adjusted close, so it could not fail
-    ([evidence](../current.md#multi_asset_trend-a-shallower-drawdown-mostly-from-holding-less-timing-not-shown)).
+    ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#multi_asset_trend-a-shallower-drawdown-mostly-from-holding-less-timing-not-shown)).
     A peer-move check can refuse a real sector move, so the `sector_momentum` second read
     made it flag instead.
 11. **Mutation tests are part of the build.** Name the mechanics tests in the registration
@@ -202,13 +202,13 @@ check, the study that showed why, and the evidence in
     and the benchmark's rebalancing. Reviews found the `spy_put_write` mark-to-market
     series, bootstrap unit and next-day wiring untested, and the `sector_momentum` null
     generators and power path untested. `sector_momentum` is the model, with 16 named
-    mutations ([evidence](../current.md#sector_momentum-could-not-see-one)).
+    mutations ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#sector_momentum-could-not-see-one)).
 12. **Option studies: record the cache state and check exit marks.** A cache top-up
     changed nearest-listed-strike picks in `spy_put_write` and the `multi_asset_trend`
     options arm. An exit marked at a last-trade print outside the closing quote flipped
     `vol_expansion_long_vol` `ARM BP` to `NULL` and removed the `selection_order` O3
     candidate. Print a sensitivity with marks kept inside the closing quote
-    ([evidence](../current.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)).
+    ([evidence](../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)).
 13. **Every graded positive gets an independent post-run review before it is cited.** The
     reviewer rebuilds the headline without the module's functions and runs the module on
     simulated data with no effect. That is how the `spy_dip_forward` bias and the 7.5%
@@ -236,7 +236,7 @@ registration wins wherever this table disagrees with it.
 
 | Study | Window start | Fire condition | Sunset | Looks spent | Oct–Dec 2026 sell-off |
 |---|---|---|---|---|---|
-| [`baseline_read`](f1_selection/regime/baseline_read.md) | Signal dates on or after `era.SEAL_START` (2026-09-23), with closed windows | P1 and P2: 20 dates and 6 blocks per arm, closed 21-session windows. The first non-`STILL-OPEN` run is of record | none registered | The operator has viewed flow inside the window since 2026-11-06 ([entry](../current.md#2026-11-06--the-operator-views-flow-inside-baseline_reads-forward-window)) | counts |
+| [`baseline_read`](f1_selection/regime/baseline_read.md) | Signal dates on or after `era.SEAL_START` (2026-09-23), with closed windows | P1 and P2: 20 dates and 6 blocks per arm, closed 21-session windows. The first non-`STILL-OPEN` run is of record | none registered | The operator has viewed flow inside the window since 2026-11-06 ([entry](../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--the-operator-views-flow-inside-baseline_reads-forward-window)) | counts |
 | [`calendar_drift`](f1_selection/signal/calendar_drift.md) | Events with first session after `REGISTERED` (2026-11-27). First `TOM`: buy at the 2026-11-27 close. First `PF`: 2026-12-09 | GN: 40 events over at least 3 calendar years per arm. The text expects `TOM` "around early 2030" and `PF` "around late 2031" | none registered | 1 forward census, 2026-12-10: one event per arm, `STILL-OPEN` | counts (events from 2026-11-27) |
 | [`dip_buy`](f1_selection/regime/dip_buy.md) | Every v4 signal date on or after `era.SEAL_START`. Readable only after `era.SEAL_LIFTED` | 30 signal dates and 60 positions per `DB1` arm. The text expects "about 142 forward signal dates, roughly seven months" | none registered (see `programme_gate`) | none recorded | counts |
 | [`direction_hit`](f1_selection/signal/direction_hit.md) | v4 signal dates on or after `era.SEAL_START`, once the seal lifts | 30 signal dates and 100 positions. Then `CONFIRMED` or `NOT-CONFIRMED` | none registered | none recorded | counts |
@@ -460,7 +460,7 @@ controls, cells and descriptive cuts under the same letters.
 | [`holdout_seal.md`](f4_deployment/holdout_seal.md) | Commitment: seal signal dates from 2026-09-23 until 40 have priced, then one Tier A/B read. | registered · accepted by default | sealed; 0 of 40 priced on the exports (dated 2026-10-06) — census 2026-10-17 · [log](../current.md) |
 | [`tier_contrast_forward.md`](f4_deployment/tier_contrast_forward.md) | On signal dates from 2026-11-28, do Tier A and B plays earn more R per position than Tier C plays? One read, 377 positions on 120 dates per arm. | run · accepted by default | `STILL-OPEN` — built 2026-11-28, forward only · [record](../study-results/f4_deployment/tier_contrast_forward.md) |
 | [`operator_read.md`](f4_deployment/operator_read.md) | On signal dates from 2026-12-10, do the emitted plays the operator takes earn more backtest R than the plays passed over that day? A confidence sequence on per-date differences. | run · accepted by default | `STILL-OPEN`, 0 of 30 observations — v4, built and run 2026-12-10 · [record](../study-results/f4_deployment/operator_read.md) |
-| [`programme_gate.md`](f4_deployment/programme_gate.md) | Commitment: keep or retire the flow-selection layer on `mechanical_benchmark` and `dip_buy`. Backstop 2027-10-13. | registered · accepted by default | `WAIT` (`PG-M` `NOT READ`, `PG-D` `STILL-OPEN`) — 2026-10-21 · [log](../current.md#2026-10-21--pending-open-rows-leave-the-outcome-book) |
+| [`programme_gate.md`](f4_deployment/programme_gate.md) | Commitment: keep or retire the flow-selection layer on `mechanical_benchmark` and `dip_buy`. Backstop 2027-10-13. | registered · accepted by default | `WAIT` (`PG-M` `NOT READ`, `PG-D` `STILL-OPEN`) — 2026-10-21 · [log](../archive/25-one-clock-book-regime-and-hedge-forecasts.md#2026-10-21--pending-open-rows-leave-the-outcome-book) |
 
 ## ⑤ Hedging — `f5_hedging/`
 

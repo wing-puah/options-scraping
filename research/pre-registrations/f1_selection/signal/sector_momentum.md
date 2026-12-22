@@ -28,7 +28,7 @@ selection.
 
 **Why holding less cannot win it.** Both arms hold 100% in sector ETFs at all times, with no cash.
 So a gain cannot come from lower exposure, which is how both trend studies cut their drawdowns
-([current.md](../../../current.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them)).
+([`archive/27`](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them)).
 
 The published claim, and why the prior is weak:
 
@@ -86,7 +86,7 @@ Each choice below answers a defect found on 2026-11-27 or 2026-11-28.
 
 | Defect found | Where | Choice here |
 |---|---|---|
-| Holding less passes a drawdown-difference test | [current.md](../../../current.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them), next-steps item 21 | Both arms fully invested; no drawdown graded |
+| Holding less passes a drawdown-difference test | [`archive/27`](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#drawdown-tests-on-the-two-trend-studies-holding-less-passes-them), next-steps item 21 | Both arms fully invested; no drawdown graded |
 | A drawdown test with few episodes cannot pass even a perfect effect | `vol_managed_spy` post-run review | Drawdowns print only; the graded statistic is a monthly mean |
 | PBO ranked Sharpe while drawdown was the counted statistic | `multi_asset_trend` post-run review | PBO ranks cells by the graded statistic, mean monthly excess |
 | The bootstrap rejected 7.5% of no-effect draws at a nominal 5% | `spy_dip_forward` post-run review | Gate GK measures the test's size on null panels and refuses above 7.5% |

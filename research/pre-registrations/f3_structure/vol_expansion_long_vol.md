@@ -34,7 +34,7 @@ The three structures are graded separately:
 **Why ask.** The operator trades straddles and backspreads on expanding-vol days. The analysis
 prompt recommends them for its gamma-expansion playbook (`config/prompts/analysis-framework.md:186,227`).
 No repo result tests either after a vol state
-([evidence](../../current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
+([evidence](../../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
 
 **The prior is against it.** Published index evidence says long volatility loses on average:
 
@@ -383,7 +383,7 @@ A read-only census of the option cache counted onsets and quote coverage
 
 While counting onsets for the proposal, SPY and VIX moves after 23 onsets from 2023-06 to
 2026-09-22 were printed
-([entry](../../current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
+([entry](../../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
 
 - **What it saw.** VIX fell after 15 of the 23. SPY's moves were printed too.
 - **What it did not see.** No option price was read.
@@ -395,7 +395,7 @@ While counting onsets for the proposal, SPY and VIX moves after 23 onsets from 2
 ### The 1993–2022 descriptive count, 2026-11-06
 
 Over 140 onsets from 1993 to 2022-02, SPY moved no more relative to implied than on other days, and
-VIX fell after 72% of onsets ([entry](../../current.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
+VIX fell after 72% of onsets ([entry](../../archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-06--long-straddles-and-backspreads-after-a-vol-expansion-untested-one-spy-study-proposed)).
 It ends before this window and read no option price. It motivated printing the 10-session hold.
 
 ### Other studies seen on the same state
@@ -412,7 +412,7 @@ It ends before this window and read no option price. It motivated printing the 1
 
 ### The current sell-off
 
-The [2026-11-21 entry](../../current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
+The [2026-11-21 entry](../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
 showed SPY falling 11.5% from 2026-10-06 to 2026-11-20, with `E-VOL` holding on 2026-11-20. It is in
 the gap and in no population.
 

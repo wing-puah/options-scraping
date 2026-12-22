@@ -284,7 +284,7 @@ These were disclosed in `state_map`'s registration and seen by the operator.
 
 ### The 2026-11-21 peek at the current sell-off
 
-The [entry](../../../current.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
+The [entry](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--bear-strategies-in-2026-peek-ungraded-sealed-dates)
 read sealed play rows at the operator's request.
 
 | What it showed | Value |

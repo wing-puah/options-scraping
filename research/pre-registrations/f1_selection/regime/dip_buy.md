@@ -25,7 +25,7 @@ population only: signal dates on or after the holdout seal's start, read from
 and labelled post hoc.
 
 The exploratory read is the 2026-10-12 entry in
-[`current.md`](../../../current.md). Its three findings:
+[`archive/24`](../../../archive/24-dip-buy-programme-gate-and-the-spy-benchmark.md#2026-10-12--exploratory-read-v4-is-a-bull-tape-and-the-vetoes-are-its-only-ladder-edge). Its three findings:
 
 - The v4 book was mostly a bull tape. SPY closed above its 50-day SMA on about
   four in five v4 signal dates and about one in three v3 dates.

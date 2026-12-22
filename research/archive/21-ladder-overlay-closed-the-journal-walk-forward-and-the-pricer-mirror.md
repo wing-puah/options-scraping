@@ -10,7 +10,7 @@ was folded into `scripts/journal/lib/mapping.py`. The last entry mirrors
 production's B5 zero-bid re-mark into `bear_rewrap`'s reconstruction, taking
 `hedge_structure`'s R2 to 1,320 / 1,321; the single remaining failure, HYG
 2025-04-09, turned out to be an entry-DAY problem and is resolved in
-[current.md](../current.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked).
+[`archive/22`](22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-19-later-still--the-2025-04-09-re-price-and-the-two-mirror-drifts-it-exposed-hedge_structure-unblocked).
 
 Sections run newest first, as they did in `current.md`.
 

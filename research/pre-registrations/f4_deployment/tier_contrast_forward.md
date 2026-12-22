@@ -19,7 +19,7 @@ The deploy ladder takes Tier A and Tier B and refuses Tier C ([`docs/deployment-
 
 - `v4_bridge` prints `LADDER UNVALIDATED`.
 - [`holdout_seal`](holdout_seal.md) graded Tier A and Tier B against zero only. Its one read was `UNDERPOWERED`.
-- `regime_map` tests each cell against zero. A 2026-11-28 check showed its eight NEGATIVE Tier C cells restate "Tier C loses" ([entry](../../current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime)).
+- `regime_map` tests each cell against zero. A 2026-11-28 check showed its eight NEGATIVE Tier C cells restate "Tier C loses" ([entry](../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime)).
 
 The in-sample tier means are now printed, so any in-sample contrast would be graded after a look. The only clean test is forward. This file fixes that test.
 
@@ -64,7 +64,7 @@ _Floors._ Each arm needs at least **377 closed positions** on at least **120 sig
 
 ## Plan-time observations, disclosed
 
-- The drafter has seen the in-sample tier means on the 2026-11-27 book, below ([entry](../../current.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime)). §7.1 of the deploy rules prints similar figures.
+- The drafter has seen the in-sample tier means on the 2026-11-27 book, below ([entry](../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#regime_map-against-uninformative-labels-the-cells-show-the-tier-not-the-regime)). §7.1 of the deploy rules prints similar figures.
 
 | Tier | Mean R, 2026-11-27 book | Rows |
 |---|---|---|
@@ -106,7 +106,7 @@ Every row the ladder would refuse for its tier. Vetoed rows are not Tier C.
 
 1. A minus C, and B minus C, each with its interval.
 2. Each tier's mean R against zero, with its interval.
-3. The contrast with exit marks capped inside the closing quote ([the exit-mark finding](../../current.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)). How the cap is computed is fixed under [Resolved at build (2026-12-10)](#resolved-at-build-2026-12-10).
+3. The contrast with exit marks capped inside the closing quote ([the exit-mark finding](../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#capped-exit-marks-and-the-live-candidates-selection_order-o3-does-not-survive)). How the cap is computed is fixed under [Resolved at build (2026-12-10)](#resolved-at-build-2026-12-10).
 4. The within-date contrast: for each date with both arms, that date's AB mean minus its C mean; then the mean over those dates, with a date bootstrap. This is the robustness line. If its sign differs from the graded contrast, the report says so in one line.
 5. Rows and dates per tier, vetoed rows, and proxy rows.
 6. The option-cache state at the run (check 12 below).

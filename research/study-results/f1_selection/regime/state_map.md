@@ -28,7 +28,7 @@ VERDICT
 
 ## Note 2026-11-21 (later) · re-run `state_map-v4-20261121b.txt`
 
-The verdict banner above is unchanged after a printing-only re-run. The report now prints the coincident Holm p (m = 6) and the raw p for C5 to C7, a discovery census that reconciles 19 episodes to the lift n, and a labelled post-hoc all-sessions TURN-ON table (not registered, descriptive only). Reading: [current.md](../../../current.md#2026-11-21--state_map-no-market-state-warned-before-a-top).
+The verdict banner above is unchanged after a printing-only re-run. The report now prints the coincident Holm p (m = 6) and the raw p for C5 to C7, a discovery census that reconciles 19 episodes to the lift n, and a labelled post-hoc all-sessions TURN-ON table (not registered, descriptive only). Reading: [`archive/27`](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--state_map-no-market-state-warned-before-a-top).
 
 ## Note 2026-11-21 (later) · re-run `state_map-v4-20261121c.txt`
 
@@ -38,7 +38,7 @@ Q4 priced after the fetch. Every other verdict line is unchanged from `-b`; only
   >>> state_map Q4 (SPY put spread on Q3 signals, 2022 on): DESCRIPTIVE <<<
 ```
 
-Reading: [current.md](../../../current.md#2026-11-21--state_map-no-market-state-warned-before-a-top).
+Reading: [`archive/27`](../../../archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-21--state_map-no-market-state-warned-before-a-top).
 
 ## Note 2026-11-21 (later) · re-graded on `state_map-v4-20261121c.txt`
 

@@ -21,10 +21,10 @@ Figures, populations and the export provenance are in one place: the
 
 - Era `v4` is current. `v3` is frozen, and is the era every shipped rule was
   derived on. The two are never pooled (see Standing rules below).
-- The population was refreshed 2026-09-08: the 193-date backfilled book, 598
-  real results over 193 dates, 1,665 proxy rows, a pooled study book of 1,374
-  rows over 208 dates, signal dates 2024-01-10 to 2026-05-07
-  ([the population](current.md#the-population)).
+- The population was refreshed 2026-09-08 to the 193-date backfilled book.
+  It holds 598 real results over 193 dates and 1,665 proxy rows. The pooled
+  study book is 1,374 rows over 208 dates, with signal dates 2024-01-10 to
+  2026-05-07 ([the population](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#the-population)).
 - **Every verdict on this page was read on the 2026-09-19 re-priced book**,
   the first full suite run since 2026-09-04. Its records are in
   [`study-results/`](study-results/README.md) and its per-study verdicts in
@@ -38,10 +38,10 @@ Figures, populations and the export provenance are in one place: the
   year" cut is live. The 2026 column was negative in most cells on the
   2026-09-04 book; on the re-priced one several of those cells came back
   positive, which is why per-year clauses flipped in both directions
-  ([where the 2026 column bit](current.md#where-the-2026-column-bit)).
+  ([where the 2026 column bit](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#where-the-2026-column-bit)).
 - Nothing new ships. The candidates that survive are held, because the added
   dates are a correlated backfill window rather than a fresh one
-  ([two firsts](current.md#two-firsts-that-hold-rather-than-ship)).
+  ([two firsts](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#two-firsts-that-hold-rather-than-ship)).
 - The hedge programme is closed on triggers and open on the instrument. The
   gap-up prohibition in [§4](../docs/deployment-rules.md#s4) was accepted on
   2026-09-06; the sleeve stays, and WHEN to open a hedge is an open item with
@@ -85,7 +85,7 @@ debit exit that switches on the *mechanical* regime; it came from
 2026-08-24 v4 re-read, so the sleeve is held as operator policy rather than
 as evidence. The §4 gap-up prohibition was accepted 2026-09-06 and rests on
 `hedge_timing`'s primary paired-[R](glossary.md#r) arm
-([the hedge programme](current.md#the-hedge-programme)).
+([the hedge programme](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#the-hedge-programme)).
 
 One rule shipped and then came off. The bear-debit peak-triggered breakeven
 stop (`be_after: 0.50`) shipped 2026-08-11. Its own pre-registered rollback
@@ -98,7 +98,7 @@ floor on a backfilling book is not a decision procedure
 
 Each rollback trigger is checked at its gate, with numbers. A trigger that
 printed nothing has not been checked, and that is not the same as "not met".
-Reading on the 2026-09-19 book ([rollback triggers](current.md#rollback-triggers)):
+Reading on the 2026-09-19 book ([rollback triggers](archive/28-state-of-play-headlines-and-the-2026-09-20-block.md#rollback-triggers)):
 
 | Trigger | On this export | What it waits on |
 |---|---|---|

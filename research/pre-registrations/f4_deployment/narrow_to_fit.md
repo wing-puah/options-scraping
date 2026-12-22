@@ -150,7 +150,7 @@ the entry day.
 - The unlisted skip-list (`backtests/option_history_cache/_unlisted.jsonl`)
   is not evidence. It holds 2,703 seeded entries that never passed the
   evidence gate
-  ([entry](../../current.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
+  ([entry](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
 - A network error, 403 or 5xx never marks a strike unlisted.
 
 *Resolved at build (2026-10-07).* An expired contract whose page loads and
@@ -275,7 +275,7 @@ been run.
 
 - **F2 refuses 455 of the 671 candidates it sizes** on the 2.50 cell.
 - **(R, F2) meets A1, A2, A3, A4 and A6 and fails A5** on both cap cells
-  ([entry](../../current.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
+  ([entry](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column)).
   Its A5 ratio moves +34 points on the ex-2025 Mar–Apr cut.
 - **The dollar stop binds often.** On the 2026-09-28 PRIMARY headline, 79 of
   321 taken positions exited on it, with a worst loss of −$1,654.

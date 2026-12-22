@@ -277,9 +277,9 @@ is at the $500 budget under ARM R unless the row says otherwise.
 | 2026-10-01 cached, exports 09-27 | 1.50 | SECONDARY | 170 | 120 | +0.163 [−0.001, +0.309] | 11.4% | 84% | +33, −7 | A1, A5 |
 
 Sources: the
-[2026-09-21 entry](../../current.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
+[2026-09-21 entry](../../archive/22-backtest-pricing-rebuild-account-sim-and-the-stored-book.md#2026-09-21--account_sim--the-registered-cap-cell-prints-feasible-the-run-on-record-does-not),
 `backtests/study_output/account_sim-latest.txt` (2026-09-28), the
-[2026-09-29 entry](../../current.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column),
+[2026-09-29 entry](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-09-29--operator-rulings-the-150-cell-and-the-2026-column),
 and `backtests/study_output/narrow_to_fit-cached-20261001.txt`, section
 `b500_n150`.
 
@@ -296,7 +296,7 @@ relatively worse than B2 in that window.
 
 | Source | Value |
 |---|---|
-| Report | `backtests/study_output/narrow_to_fit-latest.txt`, and the [2026-10-07 entry](../../current.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible) |
+| Report | `backtests/study_output/narrow_to_fit-latest.txt`, and the [2026-10-07 entry](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-07--narrow_to_fit-graded-headline-null-500-narrow-feasible) |
 | Run; exports, book | 2026-10-07 20:00; exports 2026-10-06 23:39, 1,850 rows over 280 dates |
 
 | Object | Cap cell | Pop. | n | Dates | Total $ | meanR | maxDD $ |
@@ -349,7 +349,7 @@ they will earn on new dates.
 | F2's refusals, 2.50, PRIMARY, 09-28 | 455 of 671 sized candidates, 68% | `account_sim-latest.txt` |
 | F2's 2026 year mean, both cap cells, PRIMARY | +0.003 | same, and the cached report |
 | F2 path bootstrap, 2.50, PRIMARY, 09-21 | 8.7% at its 47th–66th percentile; 0.0–0.1% of paths past 25% | 2026-09-21 entry |
-| F2 PF ($) and PF (R), $500, 1.50, PRIMARY | 1.75 and 1.73 | [2026-10-01 entry](../../current.md#2026-10-01--entry-window-and-narrow_to_fits-cached-cells) |
+| F2 PF ($) and PF (R), $500, 1.50, PRIMARY | 1.75 and 1.73 | [2026-10-01 entry](../../archive/23-suite-re-runs-operator-rulings-and-parked-drafts.md#2026-10-01--entry-window-and-narrow_to_fits-cached-cells) |
 | (R, F2, $1,000), 1.50, PRIMARY | 170 positions, meanR +0.178 [+0.037, +0.308], maxDD 34.9%, A2 26% | cached report, `b1000_n150` |
 | (R, F2, $1,000), 2.50, PRIMARY | 225 positions, meanR +0.182, maxDD 48.2%, A2 42% | cached report, `b1000_n250` |
 | One contract fits 2% of $25,000 | 39% of ladder-eligible PRIMARY candidates | 2026-09-21 entry, capital adequacy |
