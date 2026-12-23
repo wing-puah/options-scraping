@@ -384,7 +384,8 @@ def fragment(d: dict) -> str:
         sig = "".join(f"<li>{e(s.strip())}</li>" for s in str(d["market"].get("signal", "")).splitlines()
                       if s.strip())
         read = (f'<div class="b-box"><b>Written market read, {e(d["market"]["date"])}: {e(head)}{said}</b>'
-                f"<p>{e(body[:1].upper() + body[1:])}</p><details><summary>Evidence</summary><ul>{sig}</ul></details></div>")
+                f"<p>{e(body[:1].upper() + body[1:])}</p>"
+                f"<details><summary>Evidence</summary><ul>{sig}</ul></details></div>")
     warn = "".join(f'<div class="b-warn">{x}</div>' for x in warnings(d))
     moved = ("<ul>" + "".join(f"<li>{e(m)}</li>" for m in d["moved"]) + "</ul>" if d["moved"]
              else '<p class="b-sub">Nothing crossed a line the page watches.</p>')
