@@ -30,3 +30,29 @@ VERDICT — R is dollars / $1,000, per trade, net of commission
 >>> focus_structures PBO: 0.410 <<<
 ```
 
+
+## era none · inputs 1fe736b · sha 29053fe — recorded 2026-12-23
+<!-- key era=none sha=29053fe inputs=1fe736b -->
+
+population  7,022 NVDA · 5,621 GOOGL · 6,677 SMH · 7,035 TSM · 5,557 GLD · 7,028 IRX · 90,569 _unlisted  (inputs dated 2026-12-23 12:19 … 2026-12-23 15:37)
+run         2026-12-23 15:46:29 · git 29053fe (main, working tree clean) · exit 0 · 26.2s
+command     python -m scripts.backtest_study.f3_structure.focus_structures
+excerpt     verdict
+
+```
+VERDICT — R is dollars / $1,000, per trade, net of commission
+  ARM A bull call spread: n 610 in 134 signal weeks  theta -0.004 CI95 [-0.033, +0.026]  Holm p 1.0000  MDE 0.054  raw +0.137
+>>> focus_structures ARM A (bull call spread): NULL <<<
+  ARM B bull put spread, sold: n 617 in 136 signal weeks  theta -0.002 CI95 [-0.008, +0.004]  Holm p 1.0000  MDE 0.011  raw +0.050
+>>> focus_structures ARM B (bull put spread, sold): NULL <<<
+  ARM C PMCC: n 447 in 138 signal weeks  theta +0.036 CI95 [-0.009, +0.081]  Holm p 0.6596  MDE 0.080  raw +0.320
+>>> focus_structures ARM C (PMCC): NULL <<<
+  ARM D bear put spread: n 590 in 134 signal weeks  theta -0.006 CI95 [-0.028, +0.016]  Holm p 1.0000  MDE 0.040  raw -0.127
+>>> focus_structures ARM D (bear put spread): NULL <<<
+  ARM E long call + bear put spread: n 589 in 134 signal weeks  theta +0.012 CI95 [-0.069, +0.093]  Holm p 1.0000  MDE 0.145  raw +0.173
+>>> focus_structures ARM E (long call + bear put spread): UNDERPOWERED <<<
+  ARM F long put + bull call spread: n 585 in 134 signal weeks  theta +0.036 CI95 [-0.070, +0.143]  Holm p 1.0000  MDE 0.192  raw -0.067
+>>> focus_structures ARM F (long put + bull call spread): UNDERPOWERED <<<
+>>> focus_structures PBO: 0.410 <<<
+```
+
