@@ -23,7 +23,7 @@ THE RULE (all of it decided from data on or before the entry day)
 
 THE ENTRY CLOSE, ON THE OPTION CHAIN'S BASIS (`basis_factor`)
 -------------------------------------------------------------
-The closes (agent-trading `data/history`, `backtests/underlying_ohlc_cache`)
+The closes (`backtests/underlying_closes/history`, `backtests/underlying_ohlc_cache`)
 are SPLIT-ADJUSTED; strikes and the option files' `Price~` are not (NFLX x10
 before 2025-11-17, NVDA x10 before 2024-06-10, AVGO x10 before 2024-07-15).
 For each session d from the entry back 5 sessions, the day's ratio is the
@@ -120,9 +120,10 @@ log = logging.getLogger("fetch_earnings_legs")
 
 MANIFEST_PATH = ROOT / "backtests" / "sweep_cache" / "earnings_legs_manifest.csv"
 CATEGORY = "earnings"
-AGENT_TRADING = Path.home() / "claude_playground" / "agent-trading" / "data"
-EARNINGS_DIR = AGENT_TRADING / "earnings"
-HISTORY_DIRS = (AGENT_TRADING / "history", ROOT / "backtests" / "underlying_ohlc_cache")
+# A copy of the retired agent-trading desk's `data/`, taken 2026-12-23. Nothing refreshes it.
+DESK_DATA = ROOT / "backtests" / "underlying_closes"
+EARNINGS_DIR = DESK_DATA / "earnings"
+HISTORY_DIRS = (DESK_DATA / "history", ROOT / "backtests" / "underlying_ohlc_cache")
 RESCALED_FILE = ROOT / "backtests" / "underlying_ohlc_cache" / "rescaled_tickers.txt"
 
 UNIVERSE_FILE = (
@@ -452,7 +453,7 @@ def back_targets(plan: EventPlan, strike: float, status: Callable) -> tuple[list
 # ─── Inputs: calendar, closes, caches ──────────────────────────────────────────
 
 def read_events(ticker: str, earnings_dir: Path = EARNINGS_DIR) -> list[tuple[date, str]]:
-    """`[(ann_date, session)]` from agent-trading's earnings CSV; [] if absent."""
+    """`[(ann_date, session)]` from the copied desk earnings CSV; [] if absent."""
     p = earnings_dir / f"{ticker}.csv"
     if not p.exists():
         return []
@@ -467,7 +468,7 @@ def read_events(ticker: str, earnings_dir: Path = EARNINGS_DIR) -> list[tuple[da
 
 
 def read_closes(path: Path) -> dict[date, float]:
-    """Closes from agent-trading's `date,close` files or the repo's own
+    """Closes from the copied desk `date,close` files or the repo's own
     Barchart-schema `underlying_ohlc_cache` (`Time,...,Latest`)."""
     out = {}
     with open(path, newline="") as fh:
@@ -606,7 +607,7 @@ class TickerPlan:
 
 
 def sessions_from_calendar(path: Path | None = None) -> list[date]:
-    p = path or (AGENT_TRADING / "history" / "SPY.csv")
+    p = path or (DESK_DATA / "history" / "SPY.csv")
     if p.exists():
         return sorted(read_closes(p))
     return []

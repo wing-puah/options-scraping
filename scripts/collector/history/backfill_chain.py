@@ -1,7 +1,7 @@
 """
 Backfill a near-the-money option-CHAIN history into the shared Barchart cache
-so a separate simulated desk (``~/claude_playground/agent-trading``) can
-backtest on REAL quotes only, instead of a modelled/Black-Scholes proxy.
+so a simulated desk (the retired ``agent-trading`` repo, removed 2026-12-23)
+could backtest on REAL quotes only, instead of a modelled/Black-Scholes proxy.
 
 WHY THIS EXISTS
 ---------------
@@ -67,8 +67,10 @@ For each symbol:
      PER-SYMBOL grid table below (an assumption — see its docstring).
   4. Puts and/or calls per ``--rights``.
 
-Underlying closes come ONLY from ``~/claude_playground/agent-trading/data/
-history/<SYM>.csv`` (read-only — this script never writes there). There is
+Underlying closes come ONLY from ``backtests/underlying_closes/history/
+<SYM>.csv`` (read-only — this script never writes there). That folder is a
+copy of the retired agent-trading desk's ``data/history``, taken 2026-12-23:
+nothing refreshes it, so its last row is 2026-12-21 until something does. There is
 no network fallback (removed 2026-09-22, review item 9 — the previous
 yfinance fallback cached only the FIRST expiry's window forever, silently
 mis-covering every later one, and any fallback risks a dry run quietly
@@ -216,7 +218,7 @@ _DEFAULT_COOKIES = str(ROOT / "cookies" / "barchart_session.json")
 # Not a promise — a real run may be faster (session warm) or slower (retries).
 SECONDS_PER_CONTRACT = 2.0
 
-AGENT_TRADING_HISTORY_DIR = Path.home() / "claude_playground" / "agent-trading" / "data" / "history"
+UNDERLYING_CLOSES_DIR = ROOT / "backtests" / "underlying_closes" / "history"
 
 # Sibling of HISTORY_CACHE, never the same directory — review item 6.
 REFETCH_CACHE_DIR = ROOT / "backtests" / "option_history_cache_refetch"
@@ -265,7 +267,7 @@ class ManifestSchemaMismatch(RuntimeError):
 # `above_grid` apart. This is a documented ASSUMPTION about which strikes
 # Barchart actually lists, not something read off a chain: SPY/QQQ list $1
 # strikes too (skipped here on purpose — the desk's spreads in
-# ~/claude_playground/agent-trading are $5-wide, so a $1 grid would multiply
+# the retired agent-trading repo were $5-wide, so a $1 grid would multiply
 # the fetch volume ~5x for strikes the desk never trades) and list only $5
 # strikes above $200, which both symbols have stayed above for this whole
 # backfill span, so their `below_grid` value is unreachable in practice and
@@ -379,10 +381,10 @@ def candidate_expiries(lo: date, hi: date) -> list[date]:
 
 # ─── Underlying closes ──────────────────────────────────────────────────────────
 
-def _read_agent_trading_closes(symbol: str):
+def _read_desk_closes(symbol: str):
     """A pandas Series {date: close} from the desk's read-only history CSV,
     or None if it doesn't exist / isn't readable. Never writes there."""
-    path = AGENT_TRADING_HISTORY_DIR / f"{symbol}.csv"
+    path = UNDERLYING_CLOSES_DIR / f"{symbol}.csv"
     if not path.exists():
         return None
     try:
@@ -391,7 +393,7 @@ def _read_agent_trading_closes(symbol: str):
         df["date"] = pd.to_datetime(df["date"]).dt.date
         return df.set_index("date")["close"]
     except Exception as e:
-        log.warning("%s: agent-trading history unreadable (%s)", symbol, e)
+        log.warning("%s: close history unreadable (%s)", symbol, e)
         return None
 
 
@@ -400,19 +402,19 @@ def closes_in_window(symbol: str, lo: date, hi: date, *, cache: dict,
     """Daily closes for ``symbol`` within ``[lo, hi]`` inclusive.
 
     ``close_provider(symbol) -> Series | None`` is injectable (tests pass a
-    synthetic one); it defaults to agent-trading's CSV — the ONLY source
+    synthetic one); it defaults to the copied desk CSV — the ONLY source
     (review item 9: no network fallback). Raises ``UnderlyingDataUnavailable``
     if the symbol has no usable series at all; returns an empty list (not an
     error) when the series exists but this particular window has no rows in
     it — a normal, expected case for a window outside the CSV's covered span.
     """
     if symbol not in cache:
-        provider = close_provider or _read_agent_trading_closes
+        provider = close_provider or _read_desk_closes
         series = provider(symbol)
         if series is None or len(series) == 0:
             raise UnderlyingDataUnavailable(
                 f"{symbol}: no readable close history (checked "
-                f"{AGENT_TRADING_HISTORY_DIR / (symbol + '.csv')}) — the yfinance "
+                f"{UNDERLYING_CLOSES_DIR / (symbol + '.csv')}) — the yfinance "
                 "fallback was removed 2026-09-22 (review item 9); a dry run must "
                 "never touch the network, so a missing/empty desk CSV is a loud "
                 "failure now, not a silently narrower plan")

@@ -37,7 +37,7 @@ secondaries. The 8-config PBO prints as context. Events with E on or after
 `era.SEAL_START` are forward and print STILL-OPEN. Nothing ships.
 
 No network. Option quotes come from `backtests/option_history_cache/` only;
-closes and the session calendar from agent-trading's `data/history/`. No model
+closes and the session calendar from `backtests/underlying_closes/history/`. No model
 price.
 
 Run:
@@ -748,7 +748,7 @@ def main() -> int:
           "sessions ahead; a moved report is a risk the data cannot show. Nothing ships.")
 
     sessions, events_by, closes_by, prices_by, absent = load_inputs(UNIVERSE)
-    print(f"sessions: agent-trading SPY history, {sessions[0]} .. {sessions[-1]}; names with no "
+    print(f"sessions: desk SPY history, {sessions[0]} .. {sessions[-1]}; names with no "
           f"earnings file: {absent or 'none'}")
     rescaled = FEL.read_rescaled()
     kw = dict(sessions=sessions, events_by=events_by, closes_by=closes_by, prices_by=prices_by,
