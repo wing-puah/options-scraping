@@ -1313,6 +1313,12 @@ STUDIES: dict[str, Study] = {
                 "counted; alpha is per $25,000 of reference capital against unfinanced 4.5x "
                 "SPY (post-run review).",
     ),
+    "focus_structures": Study(
+        family="structure", state="open",
+        question="On NVDA, GOOGL, SMH, TSM and GLD, does any of six weekly option structures beat "
+                 "shares matched to its delta, and does a 50-day-average rule time these names?",
+        verdict="Registered 2026-12-23 after a second read. `NOT BUILT — AWAITING SCRAPE`.",
+    ),
     "vol_expansion_long_vol": Study(
         family="structure", state="null",
         question="After a SPY E-VOL onset, does a long ATM straddle or a 1x2 backspread, bought "

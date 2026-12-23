@@ -27,6 +27,8 @@ the book's own exposure again.
     vol_expansion_long_vol.py  registered 2026-11-27, accepted on the defaults — a SPY
                         straddle and two 1x2 backspreads after each E-VOL onset, against
                         calm weeks. NOT BUILT — AWAITING SCRAPE on its first run (2026-11-27).
+    focus_structures.py registered 2026-12-23 — six weekly structures on five focus tickers,
+                        against delta-matched shares. Awaits its leg fetch. Not yet graded.
     spy_put_write.py    NULL (2026-11-27) — a weekly SPY put credit spread on cached quotes:
                         cycle-mean net R +0.019, CI spans zero; alpha against beta-matched
                         SPY shares NO-ALPHA, beta about 4.5; PBO 0.829. Nothing ships.

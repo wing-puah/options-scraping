@@ -1077,6 +1077,27 @@ local to this study. `ARM P` is one of eight owners of that label, and `ARM F` i
   verdict words.
 - `CANDIDATE-FOUND` `WIDE-NET-NULL` (prose) — The study token.
 
+#### `focus_structures`
+
+_Registered in [`pre-registrations/f3_structure/focus_structures.md`](pre-registrations/f3_structure/focus_structures.md) · module `f3_structure/focus_structures.py`_
+
+Accepted 2026-12-23. Five focus tickers, one entry a week. R is net dollars
+over $1,000. Every label is local to this study.
+
+- `ARM A` (arm) — Bull call spread, about 65 days.
+- `ARM B` (arm) — Bull put spread, sold, about 50 days.
+- `ARM C` (arm) — PMCC: a 0.75-delta call six months or more out, against a
+  sold 0.25-delta call near 35 days.
+- `ARM D` (arm) — Bear put spread, about 65 days.
+- `ARM E` (arm) — Long call plus bear put spread.
+- `ARM F` (arm) — Long put plus bull call spread.
+- `T1` (arm) — Shares: long above the 50-day average and short below it, less
+  a constant position of the same average size.
+- `T2` (arm) — Shares: the short side of `T1` alone.
+- theta (criterion) — Hedged P&L per trade in R, against delta-matched shares.
+- `GE` `GA` `GS` `GC` `GC-SKEW` `GP` `GN` (gate) — As tabled in the registration.
+- `FORWARD` (population scope) — The first 52 signal weeks from 2026-12-28.
+
 #### `vol_expansion_long_vol`
 
 _Registered in [`pre-registrations/f3_structure/vol_expansion_long_vol.md`](pre-registrations/f3_structure/vol_expansion_long_vol.md) · module `f3_structure/vol_expansion_long_vol.py`_
