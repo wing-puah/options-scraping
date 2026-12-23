@@ -224,6 +224,7 @@ def fetch_data(
     days: int = 1,
     baseline: bool = True,
     vol: bool = True,
+    allow_stale_vix: bool = False,
     audit_csv_path: "Path | None" = None,
 ) -> str:
     """Fetch Drive data and format for LLM consumption.
@@ -236,6 +237,9 @@ def fetch_data(
     Otherwise → scored rollup (top_n tickers) + top raw_n raw trades per flow
     section. Unusual rows are fetched for scoring only — no separate table.
     days>1 appends a multi-day persistence callout.
+
+    Raises `VixNotPublished` when `date_str` has no VIX of its own yet;
+    allow_stale_vix=True uses the latest earlier one, labelled with its date.
     """
     client = get_drive_client()
     section_rows: dict[str, list[dict]] = {}
@@ -271,8 +275,8 @@ def fetch_data(
             "market-level sections (regime, hedge pressure, baseline) remain full-market."
         )
     if vol:
-        snap = fetch_vol_snapshot(date_str)
-        md = vol_snapshot_md(snap) if snap else ""
+        snap = fetch_vol_snapshot(date_str, allow_stale=allow_stale_vix or date_str is None)
+        md = vol_snapshot_md(snap, date_str) if snap else ""
         if md:
             sections_out.append(md)
     sections_out.append(_score_legend())

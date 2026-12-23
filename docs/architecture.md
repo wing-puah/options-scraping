@@ -2048,6 +2048,21 @@ a Drive probe never needs Sheets credentials to be told about a tab it will not 
 delete its rows from the tab first, keyed on `created_datetime`, which is what that column
 is for.
 
+### The late-VIX guard
+
+Yahoo can publish a session's close a day late. On 2026-12-22 the analysis read the 12-21 VIX as
+its own date's, and labelled the regime from it. So a date with no VIX of its own is **stopped**
+before any model call or write (`lib/vol_snapshot.py::VixNotPublished`).
+
+| | Behaviour |
+|---|---|
+| Yahoo has no row for the date, or its VIX is blank | stopped, exit 1; run the date again later |
+| one late date in a range | only that date is stopped; the others are written, and the run still exits 1 |
+| `--allow-stale-vix` | runs on the latest earlier VIX, labelled in the prompt with its date |
+| Yahoo returns nothing at all (an outage) | soft, as before: the run goes on with no volatility section |
+
+Only a complete reading of the date itself is saved in `.cache/`, so a retry sees the late close.
+
 ### The already-backtested guard
 
 The results tabs have the same hole for a different reason, and it is closed the same way.
@@ -2455,6 +2470,8 @@ python3 -m scripts.analysis_pipeline --skip-llm       # fetch + audit CSV only, 
 # A date the target tab ALREADY holds is REFUSED before the first fetch. --allow-duplicate-date
 # is the override and is almost never right: delete the unwanted run's rows first.
 python3 -m scripts.analysis_pipeline --date 2026-04-21 --allow-duplicate-date
+# A date whose own VIX Yahoo has not published is STOPPED before the model call (§The late-VIX guard).
+python3 -m scripts.analysis_pipeline --date 2026-04-21 --allow-stale-vix
 
 # Backtest
 python3 -m scripts.backtest --config config/backtest.yml            # add --dry-run to preview

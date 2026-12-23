@@ -26,6 +26,7 @@ from lib import sheets_client
 from lib.logger import setup_logging
 from lib.mech_regime import cell_for_date
 from lib.price_catalyst import compute_play_scores, price_catalyst_from_flow_rows
+from lib.vol_snapshot import VixNotPublished
 import argparse
 import csv
 import hashlib
@@ -799,6 +800,10 @@ def _build_parser() -> argparse.ArgumentParser:
                              "plays on it, and two runs propose DIFFERENT plays rather than "
                              "copies. Use only when pooling both runs is the intent; the "
                              "usual repair is to delete the unwanted run's rows first.")
+    parser.add_argument("--allow-stale-vix", action="store_true",
+                        help="Analyse a date whose own VIX Yahoo has not published yet, using the "
+                             "latest earlier VIX labelled with its date. Off by default: the date "
+                             "is stopped before any model call and can be run again later.")
     parser.add_argument("--skip-llm", action="store_true",
                         help="Fetch data and write audit CSV only — skip LLM analysis entirely. "
                              "Prints the prepared markdown to stdout.")
@@ -884,7 +889,7 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(1)
     log.info("Dates to process: %s", ", ".join(dates))
 
-    done, skipped, zero_plays = [], [], []   # `already` is reported on its own line, not as a skip
+    done, skipped, zero_plays, no_vix = [], [], [], []   # `already` is reported on its own line, not as a skip
     for d in dates:
         # A local-only run keeps its audit CSV inside the run dir, so a prompt
         # evaluation never overwrites the production audit/ rollup for the date.
@@ -894,7 +899,12 @@ def main(argv: list[str] | None = None) -> None:
             data_md = fetch_data(
                 date_str=d, top_n=args.top, raw_n=args.raw, days=args.days,
                 focus_tickers=focus_tickers, audit_csv_path=audit_path,
+                allow_stale_vix=args.allow_stale_vix,
             )
+        except VixNotPublished as exc:
+            log.error("STOPPED %s before the model call: %s", d, exc)
+            no_vix.append(str(exc))
+            continue
         except Exception:
             log.exception("Fetch failed for %s", d)
             skipped.append(d)
@@ -994,5 +1004,8 @@ def main(argv: list[str] | None = None) -> None:
               "(MARKET-only row not written; date stays open for re-run)")
     if skipped:
         print(f"Skipped:  {', '.join(skipped)}")
-    if not done:
+    for why in no_vix:
+        print(f"STOPPED:  {why}. Nothing was written. Run the date again later, or add "
+              "--allow-stale-vix to use the older reading, labelled with its date.")
+    if not done or no_vix:
         sys.exit(1)
