@@ -202,6 +202,25 @@ def test_nothing_after_the_cut_is_readable():
     assert all(s.dates[-1] <= F.CUT for s in b.sh.values())
 
 
+def test_reselect_sees_only_the_past_and_counts_a_moved_strike(monkeypatch):
+    sh = shares(np.ones(200), date(2024, 1, 2))
+    b = F.Book(Chain({}), set(), {t: sh for t in F.TICKERS}, sh, F.CUT)
+    legs = (Leg(1, "SMH", EXP, 100.0, "Call"),)
+    tr = F.Trade("A", "SMH", sh.dates[100], sh.dates[101], 65, legs=legs)
+    seen = {}
+
+    def fake(chain, _ev, s, *_a):
+        seen["share"], seen["chain"] = s.dates[-1], chain.end
+        return F.Trade("A", "SMH", tr.signal, tr.fill, 65, legs=seen["legs"])
+
+    monkeypatch.setattr(F, "select", fake)
+    seen["legs"] = legs
+    assert F.reselect(b, [tr]) == (1, 0)
+    assert (seen["share"], seen["chain"]) == (tr.signal, tr.fill)
+    seen["legs"] = (Leg(1, "SMH", EXP, 105.0, "Call"),)
+    assert F.reselect(b, [tr]) == (1, 1)
+
+
 # ── the test and the verdicts ────────────────────────────────────────────────
 
 def test_t_test_is_calibrated_and_sees_a_planted_effect():

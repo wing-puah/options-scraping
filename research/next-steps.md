@@ -751,6 +751,16 @@ Decisions owed. None of these is a study.
     forward fetch stays: its LIVE read grades rows after the holdout once their legs are
     fetched, so stopping the fetch would freeze that read at `UNDERPOWERED`.
 
+<a id="focus-structures"></a>
+29. **RUN 2026-12-23 — [`focus_structures`](pre-registrations/f3_structure/focus_structures.md)
+    is `NULL` or `UNDERPOWERED` on all six arms.** The record is in
+    [`current.md`](current.md). What is left:
+    - **The forward read,** once, on the first 52 signal weeks from 2026-12-28. It needs a leg
+      fetch and a share-price refresh first.
+    - **ANT** joins the forward print from its 60th session. It is never pooled with the five.
+    - **The daily market briefing page** for the focus names is not built. The operator put the
+      backtests first.
+
 <a id="s0c"></a>
 ## 0c. Study suite — historical, resolved 2026-08-14
 

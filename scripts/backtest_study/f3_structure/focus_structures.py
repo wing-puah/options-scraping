@@ -862,6 +862,21 @@ def census(book: Book, trades, label: str) -> int:
     return sum(t.status == "await" for t in trades)
 
 
+def reselect(book: Book, trades) -> tuple[int, int]:
+    """GS: `(checked, moved)` when closes stop at the signal and listings at the fill."""
+    chains, n, moved = {}, 0, 0
+    for t in trades:
+        if t.status != "built":
+            continue
+        ch = chains.setdefault(t.fill, CutChain(book.chain.chain, t.fill))
+        s = book.sh[t.ticker].cut(t.signal)
+        again = select(ch, book.evidence, s, t.arm, t.ticker, t.signal, t.fill, t.dte,
+                       book.cut)
+        n += 1
+        moved += again.legs != t.legs
+    return n, moved
+
+
 def report_structures(book: Book) -> None:
     hdr("PART 2 — six structures against delta-matched shares")
     trades = book.trades()
@@ -880,6 +895,10 @@ def report_structures(book: Book) -> None:
     print(f"  GP spot agreement within 1%: {ok:.1%} of {len(gaps)} entries")
     if ok < 0.98:
         raise Refused(2, "GP: share closes and option-file spots disagree")
+    n, moved = reselect(book, trades)
+    print(f"  GS strikes re-selected on data cut at D and F: {n} checked, {moved} moved")
+    if moved:
+        raise Refused(2, "GS: a strike moved when later data was removed")
     axis = week_axis(ps)
     fp, pw = calibrate(len(axis), WEEK_BLOCK)
     print(f"  GC weeks: false positives {fp:.3f} (max {GC_MAX})  power {pw:.3f}")
@@ -900,7 +919,8 @@ def report_structures(book: Book) -> None:
         t, n = ts[a], len(ps[a])
         w, why = word_structure(ps[a], t, adj[a], lambda a=a: failed_clauses(
             ps[a], pbo, axis, wret, skew <= GC_SKEW_MAX))
-        print(f"  ARM {a} {ARM_NAME[a]}: n {n}  theta {t.total / n:+.3f} CI95 "
+        weeks = len({p.tr.signal for p in ps[a]})
+        print(f"  ARM {a} {ARM_NAME[a]}: n {n} in {weeks} signal weeks  theta {t.total / n:+.3f} CI95 "
               f"[{(t.total - t.half) / n:+.3f}, {(t.total + t.half) / n:+.3f}]  "
               f"Holm p {adj[a]:.4f}  MDE {t.mde(len(ARMS)) / n:.3f}  "
               f"raw {statistics.fmean(p.raw for p in ps[a]):+.3f}")

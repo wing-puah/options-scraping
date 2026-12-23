@@ -1317,7 +1317,9 @@ STUDIES: dict[str, Study] = {
         family="structure", state="open",
         question="On NVDA, GOOGL, SMH, TSM and GLD, does any of six weekly option structures beat "
                  "shares matched to its delta, and does a 50-day-average rule time these names?",
-        verdict="Registered 2026-12-23 after a second read. `NOT BUILT — AWAITING SCRAPE`.",
+        verdict="Run 2026-12-23. No arm beats delta-matched shares: A to D `NULL`, E and F "
+                "`UNDERPOWERED`. The 50-day-average rule is `UNDERPOWERED-BY-DESIGN`. The one "
+                "forward read covers 52 signal weeks from 2026-12-28. Nothing ships.",
     ),
     "vol_expansion_long_vol": Study(
         family="structure", state="null",

@@ -443,7 +443,7 @@ controls, cells and descriptive cuts under the same letters.
 | [`daily_vol_structure.md`](f3_structure/daily_vol_structure.md) | Do daily straddles and 1x2 ratios on QQQ and SMH pay, and do results move with volume or price? | registered · accepted by default | not yet run — 2026-11-06 |
 | [`spy_put_write.md`](f3_structure/spy_put_write.md) | Does a weekly SPY put credit spread pay above zero and beyond its SPY beta? | registered · accepted by default | not yet run — 2026-11-27 |
 | [`vol_expansion_long_vol.md`](f3_structure/vol_expansion_long_vol.md) | Do SPY straddles and 1x2 backspreads pay after an `E-VOL` onset, and more than in calm weeks? | registered · accepted by default | straddle `NULL`, call backspread `NULL`, put backspread `CONTRARY` as registered, `NULL` with two off-clock exit marks inside the closing quote (post-run review); in-sample onsets 2022-03-01 to 2026-09-22; first run 2026-11-27 |
-| [`focus_structures.md`](f3_structure/focus_structures.md) | On NVDA, GOOGL, SMH, TSM and GLD, does any of six option structures beat shares matched to its delta? | registered | not yet run — 2026-12-23 |
+| [`focus_structures.md`](f3_structure/focus_structures.md) | On NVDA, GOOGL, SMH, TSM and GLD, does any of six option structures beat shares matched to its delta? | registered | arms A to D `NULL`, E and F `UNDERPOWERED`; both share tests `UNDERPOWERED-BY-DESIGN`; signal weeks 2024-01-08 to 2026-09-22; first run 2026-12-23 |
 
 ## ④ Deployment — `f4_deployment/`
 

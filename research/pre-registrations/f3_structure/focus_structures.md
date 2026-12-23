@@ -1,7 +1,8 @@
 ## focus_structures — on five focus tickers, does any option structure beat the same shares?
 
 <!-- outcome:start -->
-> Latest outcome: not yet run.
+> Latest outcome: run 2026-12-23. `ARM A` to `ARM D` `NULL`, `ARM E` and `ARM F` `UNDERPOWERED`,
+> `T1` and `T2` `UNDERPOWERED-BY-DESIGN`. Nothing ships. The forward read is `STILL-OPEN`.
 <!-- outcome:end -->
 
 _Registered 2026-12-23, before any module exists or any outcome of these rules is printed._

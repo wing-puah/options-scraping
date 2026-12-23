@@ -98,3 +98,62 @@ does not grow.
 done, as step S2 of the [2026-12-10 plan](next-steps.md#plan-20261210). The
 pre-refresh row count joins
 [item 24](next-steps.md#spy-put-write-cache) as a tooling note.
+
+## 2026-12-23 — focus_structures: no option structure beats shares on the five focus names
+
+**Conclusion.** On NVDA, GOOGL, SMH, TSM and GLD, none of six weekly option
+structures beat shares matched to its delta. The structures that made money made
+it from the names rising. Nothing ships, and the forward read stays open.
+
+The study is [`focus_structures`](pre-registrations/f3_structure/focus_structures.md),
+registered 2026-12-23. Signal weeks run from 2024-01-08 to 2026-09-22. R is net
+dollars over $1,000. Hedged R is the trade less its delta-matched shares.
+
+| Arm | Trades | Hedged R | CI95 | MDE | Raw R | Verdict |
+|---|---|---|---|---|---|---|
+| A, bull call spread | 610 | -0.004 | [-0.033, +0.026] | 0.054 | +0.137 | `NULL` |
+| B, bull put spread, sold | 617 | -0.002 | [-0.008, +0.004] | 0.011 | +0.050 | `NULL` |
+| C, PMCC | 447 | +0.036 | [-0.009, +0.081] | 0.080 | +0.320 | `NULL` |
+| D, bear put spread | 590 | -0.006 | [-0.028, +0.016] | 0.040 | -0.127 | `NULL` |
+| E, long call + bear put spread | 589 | +0.012 | [-0.069, +0.093] | 0.145 | +0.173 | `UNDERPOWERED` |
+| F, long put + bull call spread | 585 | +0.036 | [-0.070, +0.143] | 0.192 | -0.067 | `UNDERPOWERED` |
+
+PBO is 0.410. Every Holm p is 0.66 or higher.
+
+**Direction, on shares from 2000-06 to 2026-09.** The rule is long above the
+50-day average and short below it.
+
+- **Switching** (`T1`) returned -2.1% a year against a constant position, CI95
+  [-13.3%, +9.0%].
+- **The short side alone** (`T2`) returned -9.0% a year, CI95 [-17.4%, -0.7%]. It
+  lost on all five names. Holm p is 0.068.
+- Both print `UNDERPOWERED-BY-DESIGN`. The names were picked after they rose,
+  which counts against any short.
+
+**What the exits did.** The bull call spread's average best excursion was about
++0.44 R, and its raw result was +0.137 R. The bear put spread closed at its stop on
+302 of 590 trades.
+
+**Caveats.**
+
+- **The PMCC sample is thin.** 221 of 668 entries had no usable quote, because the
+  long call's closing quote was too wide. Its open risk also peaked at $160,272,
+  against a $13,000 account.
+- **The sold put spread cannot be a candidate in this window.** Its skew
+  calibration fails: 0.093 against a limit of 0.035.
+- **The window mostly rose.** Raw R says little about a flat or falling market.
+- **"Naked" was read as a bought option.** Selling a naked option is not tested.
+- NVDA, SMH and TSM move together, so five names are fewer than five bets.
+
+**Grading.** Two graders and a validator matched every printed number. They
+noted that the first report hid the signal-week count and the `GS` check. The
+report now prints both. Every arm covers at least 134 weeks, against a floor of
+80. No strike moved in the `GS` check. No other number changed.
+
+**Checks.** An independent agent rebuilt one trade per arm from the registration
+and the raw quotes. Legs, exits, raw and hedged P&L all matched. Three rulings
+went into the registration before any Part 2 outcome: strike rounding, the June
+2027 expiry and three strikes that never quoted.
+
+**Next.** One forward read covers the first 52 signal weeks from 2026-12-28.
+Listed in the [forward-reads table](pre-registrations/README.md#open-forward-reads).
