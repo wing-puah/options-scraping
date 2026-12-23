@@ -56,6 +56,7 @@ OUT = ROOT / "site" / "dashboard.html"
 LEDGER_SRC = ROOT / "research" / "flow-edge-ledger.html"
 LEDGER_NAME = "flow-edge-ledger.html"
 PUT_CALL_NAME = "put-call.html"
+BRIEFING_NAME = "briefing.html"       # written by scripts/briefing_page, never by this script
 
 
 # Pages shown inside the dashboard: (wrapper file, source page in site/, tab label, group).
@@ -69,6 +70,7 @@ EMBEDS = [
 # The navigation bar: (key, label, href). The charts entry points at the first
 # EMBEDS page of its group.
 NAV = [
+    ("briefing", "Focus briefing", BRIEFING_NAME),
     ("dashboard", "Dashboard", "dashboard.html"),
     ("charts", "Backtest charts", "charts-feasibility.html"),
     ("ledger", "Flow Edge Ledger", LEDGER_NAME),
@@ -96,8 +98,10 @@ html{{scroll-padding-top:{NAV_H + 12}px}}
 
 
 def site_pages(out_dir: Path, ledger_src: Path = LEDGER_SRC) -> set[str]:
-    """The NAV targets that this build will write into out_dir."""
+    """The NAV targets that this build will write into out_dir, or that are already there."""
     have = {"dashboard.html"} | {w for w, src, _, _ in EMBEDS if (out_dir / src).exists()}
+    if (out_dir / BRIEFING_NAME).exists():
+        have.add(BRIEFING_NAME)
     return have | {PUT_CALL_NAME} | ({LEDGER_NAME} if ledger_src.exists() else set())
 
 

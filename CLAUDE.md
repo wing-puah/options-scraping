@@ -73,6 +73,7 @@ python3 scripts/export_tabs.py                # Sheets tabs -> backtests/to_eval
 python3 -m scripts.backtest_study list|run <name>
 python3 -m scripts.study_review <name>
 make dashboard                                # site/dashboard.html
+make briefing                                 # site/briefing.html: the focus names, no model call
 
 # Cleaning (see §Cleaning)
 make clean-list ; make clean-dry ; make clean ARGS="--yes"

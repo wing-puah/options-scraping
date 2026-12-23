@@ -227,6 +227,15 @@ ifneq ($(strip $(RECORD)),)
 	$(PY) -m scripts.study_results
 endif
 
+# ── focus briefing ─────────────────────────────────────────────────────────────
+# One page on the few names the operator follows: price, trend, flow, option cost,
+# earnings, and the newest written notes. No model call. ARGS="--refresh" re-reads
+# earlier sessions from Drive.
+.PHONY: briefing
+briefing:
+	$(PY) -m scripts.briefing_page.build $(ARGS)
+	@open site/briefing.html 2>/dev/null || echo "built site/briefing.html"
+
 # One plain-English page for the whole project (data freshness, regime, backtested
 # book, keep-or-kill rule, studies, what waits on you). Local files only, never
 # journal/ or portfolio/. Its studies section IS the study map: what each study asks,

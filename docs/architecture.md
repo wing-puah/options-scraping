@@ -1257,6 +1257,20 @@ The dashboard is rebuilt after every study run and review (`build.refresh_quietl
 `make dashboard` forces a rebuild and opens it. `python3 -m scripts.study_map --check` (or
 `make study-check`) prints per-study last-run status, no HTML.
 
+**`scripts/briefing_page/`** — builds `site/briefing.html`, one page of context on the six names
+the operator follows (NVDA, GOOGL, SMH, TSM, GLD, ANT). Run it with `make briefing`; the daily loop
+also runs it, non-fatally.
+
+- Price, trend, flow, option cost and earnings are computed for every name every session, from
+  yfinance and `analysis_pipeline.fetch.fetch_scored_csv`. No model is called.
+- `AnalysisClaude` covers about ten tickers a date, so the page shows its market read and each
+  name's newest row with that row's date and age.
+- Yahoo can publish a close a day late. The page then uses the flow file's `price_d` for that
+  session, and never replaces a close Yahoo has.
+- Earlier sessions' rollups are cached in `backtests/briefing/`, which can be rebuilt with
+  `ARGS="--refresh"`. The newest session is always read again.
+- The page prints no play outcome, so it opens no sealed read.
+
 **`scripts/regime_page/`** — builds the "Regime watch" section of `site/dashboard.html`, after
 the regime section. It sets each regime-watch status run against SPY, QQQ and SMH, and lists
 the 5, 10 and 21 session returns after every CONFIRMED onset. It reads

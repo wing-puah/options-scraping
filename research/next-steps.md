@@ -758,8 +758,8 @@ Decisions owed. None of these is a study.
     - **The forward read,** once, on the first 52 signal weeks from 2026-12-28. It needs a leg
       fetch and a share-price refresh first.
     - **ANT** joins the forward print from its 60th session. It is never pooled with the five.
-    - **The daily market briefing page** for the focus names is not built. The operator put the
-      backtests first.
+    - **The daily market briefing page** for the focus names is built (2026-12-23): `make briefing`.
+      It is context only and grades nothing.
 
 <a id="s0c"></a>
 ## 0c. Study suite — historical, resolved 2026-08-14
