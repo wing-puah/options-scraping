@@ -167,6 +167,8 @@ not independent. Hedged P&L assigned to the week in which it occurs does not ove
 - **GE.** Every price file reaches 2026-09-22, or the run refuses with exit 3.
 - **GA.** While any primary trade awaits an uncached contract, no outcome is computed and the run prints
   `NOT BUILT — AWAITING SCRAPE`. A trade is final once each leg is cached or proven unlisted.
+  - Resolved at build (2026-12-23), before any Part 2 outcome: a delta strike is the exact-delta strike
+    from the formula, rounded to the nearest $5. It is not the grid strike whose delta is closest.
   - Resolved at build (2026-12-23), before any Part 2 outcome: a live contract whose feed came back
     empty in two or more separate runs counts as proven unlisted. The module names them in
     `EMPTY_FEED`.
