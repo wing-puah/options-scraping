@@ -204,10 +204,11 @@ def good_friday(year: int) -> date:
 def monthly_expiries(start: date, end: date) -> list[date]:
     """Standard monthly expiries in `[start, end]`: third Fridays, moved to
     the Thursday when the Friday is an exchange holiday (Good Friday, or
-    Juneteenth from 2022). The only two holidays a third Friday can fall on."""
+    Juneteenth from 2022, observed on the 18th when the 19th is a Saturday).
+    The only two holidays a third Friday can fall on."""
     out = []
     for f in third_fridays(start - timedelta(days=1), end + timedelta(days=1)):
-        hol = f == good_friday(f.year) or (f.month == 6 and f.day == 19 and f.year >= 2022)
+        hol = f == good_friday(f.year) or (f.month == 6 and f.day in (18, 19) and f.year >= 2022)
         e = f - timedelta(days=1) if hol else f
         if start <= e <= end:
             out.append(e)

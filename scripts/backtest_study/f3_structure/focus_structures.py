@@ -506,8 +506,14 @@ class Book:
         return out, drops
 
 
+#: Live contracts whose Barchart feed answered, empty, in two or more separate
+#: runs on 2026-12-23. The shared skip-list never records a live contract, and a
+#: history empty that late held no row on any 2026 fill, so the walk steps on.
+EMPTY_FEED = frozenset({"TSM_20270115_285.00C", "TSM_20270115_295.00C", "TSM_20270115_315.00C"})
+
+
 def build_book(cut: date | None = CUT) -> Book:
-    return Book(NTF.Chain(), NTF.unlisted_evidence(), {t: load_shares(t) for t in TICKERS},
+    return Book(NTF.Chain(), NTF.unlisted_evidence() | EMPTY_FEED, {t: load_shares(t) for t in TICKERS},
                 load_shares("IRX"), cut)
 
 

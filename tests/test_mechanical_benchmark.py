@@ -100,6 +100,8 @@ def test_monthly_expiries_holiday_thursday():
     assert date(2025, 4, 17) in MB.monthly_expiries(date(2025, 4, 1), date(2025, 4, 30))
     assert MB.monthly_expiries(date(2026, 6, 1), date(2026, 6, 30)) == [date(2026, 6, 18)]
     assert MB.monthly_expiries(date(2026, 1, 1), date(2026, 1, 31)) == [date(2026, 1, 16)]
+    # 19 June 2027 is a Saturday: the exchange closes on Friday the 18th.
+    assert MB.monthly_expiries(date(2027, 6, 1), date(2027, 6, 30)) == [date(2027, 6, 17)]
 
 
 def test_monthly_for_stays_in_band():

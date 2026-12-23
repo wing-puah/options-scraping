@@ -167,6 +167,11 @@ not independent. Hedged P&L assigned to the week in which it occurs does not ove
 - **GE.** Every price file reaches 2026-09-22, or the run refuses with exit 3.
 - **GA.** While any primary trade awaits an uncached contract, no outcome is computed and the run prints
   `NOT BUILT — AWAITING SCRAPE`. A trade is final once each leg is cached or proven unlisted.
+  - Resolved at build (2026-12-23), before any Part 2 outcome: a live contract whose feed came back
+    empty in two or more separate runs counts as proven unlisted. The module names them in
+    `EMPTY_FEED`.
+  - Resolved at build (2026-12-23), before any Part 2 outcome: the June 2027 monthly expires on
+    Thursday the 17th, because the exchange closes on the 18th. `monthly_expiries` had named the 18th.
 - **GS.** Selection repeated on data cut at D (prices) and F (listing) returns the same strikes.
 - **GC.** 20,000 simulated weekly series, seed 20261223, with t5 shocks, GARCH(0.10, 0.85) and no
   effect. At a nominal two-sided 5% the t-test must reject at most 6.5%, and must find a planted
