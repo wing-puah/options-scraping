@@ -1296,6 +1296,31 @@ under `account_sim` `ARM R`.
 - `HEADLINE` `DECLARED SECONDARY` (prose) — The $500 and the $1,000
   budget-and-stop runs. Each prints its own verdict.
 
+#### `position_cap_replay`
+
+_Registered in [`pre-registrations/f4_deployment/position_cap_replay.md`](pre-registrations/f4_deployment/position_cap_replay.md)_
+
+Accepted by default 2026-12-24, as a one-off fourth arm on this era. The study
+replays the book under the deploy card's open-position cap on a $13,000
+account, with a $1,000 budget and stop. It asks whether that account stays
+inside `ruin_bound`'s bounds. It reads signal dates before 2026-08-12.
+
+- `C3` (arm) — The graded line. At most three open positions, one per ticker,
+  the card's first three picks, no reserve promoted. `F1`, no delta caps.
+- `NOCAP` `C2` `C1` `C3-TIGHT` (arm) — Context lines, printed and never
+  graded. No cap; a cap of two; a cap of one; and `C3` with `F2` and the 0.25
+  and 2.50 delta caps as refusals.
+- `O0` `O1` `O2` `O3` (arm) — `ruin_bound`'s overlays, unchanged.
+- `R0` `P1` `R1` `R2` `R3` `R4` `R5` `R6` `C1` (gate) — Era; no pending row in
+  the sample; cost coverage; identity with `simulate()`; the ledger; outcome
+  blindness; the overlay order; the cap held on every path; the calibration
+  ran.
+- `B1` `B2` `B3` `B4` `B5` (criterion) — `ruin_bound`'s bounds, unchanged, on
+  $13,000. Each must hold at every readable block length, on both populations.
+- `ENTRY SIZE ONLY` `NOT RELIABLE` (prose) — Verdict suffixes. The first
+  marks a failure of B5 alone. The second marks a verdict whose error rate on
+  simulated books is above 20% or was not measured.
+
 #### `pbo_ledger`
 
 _Not registered: an operator request of 2026-10-06. Module

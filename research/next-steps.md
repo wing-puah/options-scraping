@@ -25,6 +25,12 @@ to the [2026-12-10 plan](#plan-20261210) and replaces none of it.
 | W1 | DONE 2026-12-24 — [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) prints `UNDERPOWERED`, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)) | nothing |
 | W2 | CLOSED 2026-12-24 — the option-cost registration does not open, because W1 printed no `CANDIDATE` | nothing |
 | W3 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its power screen and is not registered ([item 27](#selloff-risk-budget)). The operator adopted a cap of three open positions the same day ([rule](../docs/deployment-rules.md#position-cap)) | nothing |
+| W4 | [`position_cap_replay`](pre-registrations/f4_deployment/position_cap_replay.md) is registered. It replays the book under the new cap on a $13,000 account and asks whether `ruin_bound`'s bounds hold. The operator asked for it on 2026-12-24 | its first run |
+
+**W4 is an exception to the arm cap.** The [feasibility plan](account-sim-feasibility-plan.md) caps
+new arms on this era at three, and `ruin_bound` used all three. The operator approved
+`position_cap_replay` as a one-off fourth on 2026-12-24. A fifth needs its own ruling. The study
+changes no rule: the card, the cap and the stop stay as they are, whatever it prints.
 
 **What S6 would have stated.** It was dropped at its power screen on 2026-12-24, so nothing here
 is owed. The plan had asked its registration for three things:

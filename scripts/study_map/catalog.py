@@ -1507,6 +1507,14 @@ STUDIES: dict[str, Study] = {
                 "fails at $500 (N150-F1 G-none: P(ruin) 17.8%, p95 marked DD 86.7%); the chosen "
                 "cell reads 0.0% and 24.1%. All gates pass. A reading only; no cap moves.",
     ),
+    "position_cap_replay": Study(
+        family="deployment", state="open",
+        question="The deploy card caps open positions at three while the stop is $1,000. "
+                 "Replayed as the card applies it, on a $13,000 account with a $1,000 budget "
+                 "and stop, does that account stay inside ruin_bound's five risk limits, on "
+                 "signal dates before 2026-08-12?",
+        verdict="REGISTERED, not yet run. Nothing ships.",
+    ),
     "pbo_ledger": Study(
         family="deployment", state="reference",
         question="The feasibility plan's trial ledger scored more than 70 account-sizing "
@@ -1946,7 +1954,8 @@ INFRA: dict[str, str] = {
                         "one configuration in lock-step, with the registered guardrails (G-M, "
                         "G-K, G-C) and overlays (O1, O2), plus the stationary block sampler. "
                         "Gate R2 holds it equal to simulate() on the real book; simulate() is "
-                        "unchanged.",
+                        "unchanged. Since 2026-12-24 it also carries the open-position cap for "
+                        "position_cap_replay, as fields that default to off.",
     "lib/triggers.py": "The rollback-trigger power census: is_affected/affected (outcome-"
                        "triple disagreement), peak_pnl/arming_rows (trigger 3's literal "
                        "'reach peak >= threshold'), and census_line (n rows/dates, the "
