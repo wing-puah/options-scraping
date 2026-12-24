@@ -64,6 +64,10 @@ DEPLOY_BUDGET = 3
 # maximum loss. Revisit this number when the stop or the account size changes.
 MAX_OPEN_POSITIONS = 3
 POSITION_CAP_RULED = "2026-12-24"
+# A broker pull older than this many calendar days before the card's as-of date
+# is called out on the card. Four covers a Friday pull read on a Tuesday after a
+# Monday holiday. The count is still applied; the card says it is unreliable.
+POSITION_CAP_MAX_PULL_AGE_DAYS = 4
 
 # deployment-rules.md §1.4: bear debit is a hedge, never a selection play. It
 # stays emitted/visible and is eligible for the §4 hedge sleeve, but is NEVER a
@@ -451,6 +455,7 @@ class PositionCap:
     open_tickers: tuple[str, ...] | None
     held_back: tuple[str, ...] = ()
     book_as_of: str = ""
+    caveat: str = ""          # why the count may be wrong: an old or rebuilt pull
 
     @property
     def evaluated(self) -> bool:
@@ -471,7 +476,7 @@ class PositionCap:
 
 
 def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: bool,
-                       book_as_of: str = "",
+                       book_as_of: str = "", caveat: str = "",
                        limit: int = MAX_OPEN_POSITIONS) -> PositionCap:
     """Hold back budgeted picks the open book has no slot for.
 
@@ -479,10 +484,17 @@ def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: boo
     diagonal into two groups, and `s03_risk` already rules that the split is
     presentation and must not change a risk verdict. Unpriced positions count:
     a position with no delta is still open. Hedges count too; the ruling says
-    open positions, not long ones.
+    open positions, not long ones. A position past its expiry (`dte < 0`) does
+    not count: `book.open_positions` keeps it, but it holds no slot.
 
     Every new pick takes one slot, including a pick on a ticker that is already
-    open. A second trade on an open ticker is a second stop.
+    open. KNOWN LIMIT: once that pick is filled, the next card counts its ticker
+    once, so two trades on one ticker hold one slot. The broker book has no
+    trade identity to count by. The operator card states this limit.
+
+    `book` should be the newest pull not after the card's AS-OF date, which
+    `cmd_recommend` builds apart from the session-dated book `rank()` reads.
+    `caveat` is passed through to the card when that pull is old or rebuilt.
 
     ONE-WAY. This only ever sets `deploy` from True to False, in rank order from
     the bottom of the budgeted set. It never flags a play `deploy`, never
@@ -493,9 +505,10 @@ def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: boo
     returned record says the cap was not evaluated.
     """
     if not book_evaluable or book is None:
-        return PositionCap(limit, None, (), book_as_of)
+        return PositionCap(limit, None, (), book_as_of, caveat)
 
-    open_tickers = sorted({p.ticker for p in list(book.positions) + list(book.unpriced)})
+    open_tickers = sorted({p.ticker for p in list(book.positions) + list(book.unpriced)
+                           if p.dte is None or p.dte >= 0})
     free = max(0, limit - len(open_tickers))
     held: list[str] = []
     kept = 0
@@ -511,7 +524,7 @@ def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: boo
         c.reasons.append(f"held back by the open-position cap "
                          f"({len(open_tickers)} ticker(s) open, cap {limit})")
         held.append(c.ticker)
-    return PositionCap(limit, tuple(open_tickers), tuple(held), book_as_of)
+    return PositionCap(limit, tuple(open_tickers), tuple(held), book_as_of, caveat)
 
 
 def _render_position_cap(cap: PositionCap | None) -> list[str]:
@@ -525,11 +538,14 @@ def _render_position_cap(cap: PositionCap | None) -> list[str]:
                 "or more, deploy nothing new.", ""]
     n = len(cap.open_tickers)
     pull = f" in the broker pull of {cap.book_as_of}" if cap.book_as_of else ""
-    out = [f"{head} {n} ticker(s) open{pull} — {cap.free} slot(s) free."]
+    out = [f"{head} {n} ticker(s) open{pull} — {cap.free} slot(s) free. Check the "
+           "count in IBKR before acting; a hedge you open takes a slot too."]
+    if cap.caveat:
+        out.append(f"> ⚠ **The count may be wrong.** {cap.caveat}")
     if cap.held_back:
         out.append(f"> Held back today: {', '.join(cap.held_back)}. They are listed "
-                   "under Reserve. A position closed since the pull frees a slot, so "
-                   "check the count in IBKR before acting.")
+                   f"under Reserve. A slot is free only while fewer than {cap.limit} "
+                   "tickers are open.")
     out.append("")
     return out
 
@@ -1109,15 +1125,19 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
     if reserve:
         lines.append(f"### Reserve — {len(reserve)} NOT for deployment")
         lines.append("")
-        lines.append("These cleared §1-§3 but sit past the §0 budget. A reserve "
+        lines.append("These cleared §1-§3 but sit past the §0 budget"
+                     + (" or the open-position cap" if held else "")
+                     + ". A reserve "
                      "REPLACES a budgeted pick that turns out to be untradeable; "
                      "it is never a fourth position. Taking one as an addition "
                      "puts the day over budget.")
         if held:
             lines.append("")
             lines.append(f"{len(held)} of these are HELD BACK by the open-position "
-                         "cap, not by the budget. Take one only after a position "
-                         "closes and frees a slot.")
+                         "cap, not by the budget. Take one only while fewer than "
+                         f"{cap.limit} tickers are open."
+                         + (" With no free slot, take no reserve at all."
+                            if not budgeted else ""))
         lines.append("")
         for i, c in enumerate(reserve, 1):
             lines.append(_render_reserve_candidate(i, c))

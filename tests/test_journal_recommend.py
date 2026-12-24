@@ -986,21 +986,133 @@ def test_the_operator_card_states_the_same_cap_as_the_code():
     assert f"at most {MAX_OPEN_POSITIONS} open positions" in rules
 
 
-def test_recommend_command_applies_the_cap_to_the_card_and_the_saved_rows(monkeypatch, capsys):
+def test_position_cap_does_not_count_a_position_past_its_expiry():
+    from journal.config import PositionRisk
+    expired = PositionRisk(conid_key="e", ticker="OLD", structure="open", contracts=1,
+                           delta_notional=100.0, dte=-3.0)
+    today = PositionRisk(conid_key="t", ticker="NOW", structure="open", contracts=1,
+                         delta_notional=100.0, dte=0.0)
+    cap = apply_position_cap(_five_ranked(), _book_with([expired, today]), book_evaluable=True)
+    assert cap.open_tickers == ("NOW",) and cap.free == MAX_OPEN_POSITIONS - 1
+
+
+def test_position_cap_never_touches_a_hedge_even_one_flagged_deploy():
+    # rank() never flags a hedge. Force the flag so the role check itself is pinned.
+    plays = [_row("H1", "Long put 95, ~45 DTE", delta=-0.4)]
+    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, _empty_book(), None)
+    hedge = [c for c in candidates if c.role == "hedge"]
+    assert len(hedge) == 1
+    hedge[0].deploy = True
+    book = _book_with([_position(f"X{i}", 1000.0) for i in range(5)])
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert hedge[0].deploy is True and not hedge[0].cap_held and cap.held_back == ()
+
+
+def test_render_always_says_to_check_the_count_and_prints_a_caveat():
+    book = _book_with([_position("AAA", 1000.0)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True,
+                             caveat="The pull is 9 days older than this card.")
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "Check the count in IBKR before acting" in card
+    assert "**The count may be wrong.** The pull is 9 days older than this card." in card
+    clean = render(candidates, [], None, date=DATE, book=book,
+                   cap=apply_position_cap(_five_ranked(), book, book_evaluable=True))
+    assert "The count may be wrong" not in clean
+
+
+def test_render_with_no_free_slot_says_take_no_reserve():
+    book = _book_with([_position(f"X{i}", 1000.0) for i in range(5)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "sit past the §0 budget or the open-position cap" in card
+    assert "With no free slot, take no reserve at all." in card
+    assert "frees a slot" not in card   # closing one of five frees nothing
+
+
+def _stub_pull(monkeypatch, cli, raw, tickers):
+    """Route the cap's book through a synthetic pull. Returns the list that
+    records every bound `_raw_on_or_before` was asked for."""
+    asked = []
+
+    def fake_raw(bound):
+        asked.append(bound)
+        return None if raw is None else ("pull.json", raw)
+    monkeypatch.setattr(cli, "_raw_on_or_before", fake_raw)
+    monkeypatch.setattr(cli, "_build_book", lambda raw, as_of: (
+        _book_with([_position(t, 1000.0) for t in tickers]), [], []))
+    return asked
+
+
+def _declared(trade_date, pulled, **extra):
+    return {"trade_date": trade_date, "pulled_at_utc": f"{pulled}T22:15:00+00:00",
+            "book_reconstructed": False, "book_warnings": [], **extra}
+
+
+def test_cap_book_is_clean_for_a_fresh_declared_pull(monkeypatch):
+    from scripts.journal import __main__ as cli
+    # trade_date is the last FILL date and can be old; age reads pulled_at_utc.
+    asked = _stub_pull(monkeypatch, cli, _declared("2026-08-03", "2026-08-13"), ["AAA"])
+    book, prov = cli._cap_book_context(DATE)
+    assert asked == [DATE]
+    assert prov == {"evaluable": True, "as_of": "2026-08-03", "caveat": ""}
+    assert [p.ticker for p in book.positions] == ["AAA"]
+
+
+def test_cap_book_flags_an_old_a_rebuilt_and_a_warned_pull(monkeypatch):
+    from scripts.journal import __main__ as cli
+    from journal.s06_recommend import POSITION_CAP_MAX_PULL_AGE_DAYS as LIMIT
+    edge = (date.fromisoformat(DATE) - timedelta(days=LIMIT)).isoformat()
+    old = (date.fromisoformat(DATE) - timedelta(days=LIMIT + 1)).isoformat()
+
+    _stub_pull(monkeypatch, cli, _declared(edge, edge), [])
+    assert cli._cap_book_context(DATE)[1]["caveat"] == ""
+
+    _stub_pull(monkeypatch, cli, _declared(old, old), [])
+    assert f"{LIMIT + 1} days older than this card" in cli._cap_book_context(DATE)[1]["caveat"]
+
+    _stub_pull(monkeypatch, cli, _declared(DATE, DATE, book_reconstructed=True), [])
+    assert "rebuilt from fills" in cli._cap_book_context(DATE)[1]["caveat"]
+
+    # A pull that does not say is treated as rebuilt, as the report treats it.
+    raw = _declared(DATE, DATE)
+    del raw["book_reconstructed"]
+    _stub_pull(monkeypatch, cli, raw, [])
+    assert "rebuilt from fills" in cli._cap_book_context(DATE)[1]["caveat"]
+
+    _stub_pull(monkeypatch, cli, _declared(DATE, DATE, book_warnings=["x", "y"]), [])
+    assert "2 book warning(s)" in cli._cap_book_context(DATE)[1]["caveat"]
+
+    _stub_pull(monkeypatch, cli, {"book_reconstructed": False}, [])
+    assert "age is unknown" in cli._cap_book_context(DATE)[1]["caveat"]
+
+
+def test_cap_book_without_a_pull_is_not_evaluable(monkeypatch):
+    from scripts.journal import __main__ as cli
+    _stub_pull(monkeypatch, cli, None, [])
+    book, prov = cli._cap_book_context(DATE)
+    assert prov["evaluable"] is False and not book.positions
+
+
+def test_recommend_command_caps_on_the_as_of_book_not_the_session_book(monkeypatch, capsys):
     from argparse import Namespace
     from scripts.journal import __main__ as cli
     from scripts.journal import s07_recwriter
 
-    book = _book_with([_position("AAA", 1000.0), _position("BBB", -500.0)])
     plays = [_row(f"T{i}", "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
              for i in range(5)]
+    as_of = (date.fromisoformat(DATE) + timedelta(days=2)).isoformat()
     saved = {}
     monkeypatch.setattr(cli, "_drive_pull", lambda args: None)
     monkeypatch.setattr(cli.analysis, "load",
                         lambda: (_ac_df("RANGE + E-VOL", plays), "test"))
+    # The SESSION book is empty: were the cap read off it, all three would deploy.
     monkeypatch.setattr(cli, "_book_context", lambda session: (
-        book, 13000.0, {"evaluable": True, "source": "pull.json",
-                        "as_of": "2026-08-13", "note": ""}))
+        _empty_book(), 13000.0, {"evaluable": True, "source": "pull.json",
+                                 "as_of": DATE, "note": ""}))
+    # The newer pull, taken after the session, holds two tickers.
+    asked = _stub_pull(monkeypatch, cli, _declared(as_of, as_of), ["AAA", "BBB"])
     monkeypatch.setattr(cli, "_drive_push", lambda *a, **k: 0)
 
     def fake_write(candidates, rejected, ctx, **kwargs):
@@ -1009,10 +1121,12 @@ def test_recommend_command_applies_the_cap_to_the_card_and_the_saved_rows(monkey
         return {"csv_written": 0, "sheets_written": 0, "skipped_duplicate": 0}
     monkeypatch.setattr(s07_recwriter, "write", fake_write)
 
-    args = Namespace(as_of=DATE, date=None, allow_stale=False, no_llm=True, quiet=False,
+    args = Namespace(as_of=as_of, date=None, allow_stale=False, no_llm=True, quiet=False,
                      no_persist=False, dry_run=True, no_sheets=True)
     cli.cmd_recommend(args)
     card = capsys.readouterr().out
+    assert asked == [as_of]
+    assert f"2 ticker(s) open in the broker pull of {as_of} — 1 slot(s) free." in card
     assert "## Deploy set — 1 of 3" in card and "Held back today: T1, T2." in card
     assert saved["deploy"] == [True, False, False, False, False]
     assert "Open-position cap (3)" in saved["notes"] and "T1, T2" in saved["notes"]

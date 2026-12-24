@@ -167,6 +167,9 @@ in-sample cell lost replication on 2026-11-26 (p 0.076).
 **Risk:** heavier size on dip days still concentrates size when markets fall.
 The §4 hedge sleeve stays at ≤ ½ a position.
 
+The card shows the size class per candidate. It is an annotation: it never
+re-sorts, drops or re-tiers a play. It is not stored in the Recommendations tab.
+
 <a id="position-cap"></a>
 
 ### Open-position cap (operator ruling 2026-12-24)
@@ -180,15 +183,21 @@ counts the open book and holds back any pick it has no slot for.
 | $500 maximum loss | 7 |
 
 - **What counts.** Each ticker with an open option position counts once. A
-  diagonal is one position, not two. Hedges and unpriced positions count.
-- **A new pick takes one slot**, even on a ticker that is already open. A second
-  trade on an open ticker is a second stop.
-- **Held-back picks stay visible.** They move to the Reserve list, marked. Take
-  one only after a position closes and frees a slot.
-- **The count is as old as the broker pull.** The card prints the pull's date.
-  Check the count in IBKR before acting.
+  diagonal is one position, not two. Hedges and unpriced positions count. A
+  position past its expiry does not.
+- **A new pick takes one slot**, even on a ticker that is already open.
+- **Known limit: two trades on one ticker hold one slot.** The broker book has no
+  trade identity, so the card cannot count them apart once both are filled.
+  Count them as two yourself.
+- **Held-back picks stay visible.** They move to the Reserve list, marked. A slot
+  is free only while fewer than 3 tickers are open. Closing one of five frees none.
+- **The count is as old as the broker pull.** The card uses the newest pull up to
+  its as-of date and prints that pull's date. It warns when the pull is more
+  than four days old, was rebuilt from fills, or carries warnings. Check the
+  count in IBKR before acting.
 - **No broker pull:** the card says the cap was not evaluated. Count by hand.
-- The §4 hedge sleeve is not held back. It is optional and half-size.
+- **Hedges.** The card does not hold back the §4 hedge sleeve, which is optional
+  and half-size. A hedge you open still takes a slot on the next card.
 
 **Arithmetic, not evidence.** `ruin_bound` bounds the 95th-percentile drawdown at
 30%. On a $13,000 account that is $3,900. Three positions stopping out together
@@ -200,9 +209,6 @@ item 27). Recompute the cap when the stop or the account size changes.
 **Necessary, not shown sufficient.** `ruin_bound` found no cell inside its bounds
 at a $1,000 stop. The cap removes the worst joint loss; it does not put the
 $1,000 stop inside those bounds.
-
-The card shows the size class per candidate. It is an annotation: it never
-re-sorts, drops or re-tiers a play. It is not stored in the Recommendations tab.
 
 <a id="s4"></a>
 

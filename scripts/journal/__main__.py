@@ -307,6 +307,49 @@ def _load_raw(args) -> dict:
     return raw
 
 
+def _cap_book_context(as_of: str):
+    """`(book_risk, provenance)` for the open-position cap.
+
+    Bounded by the card's AS-OF date, not its analysis session. `_book_context`
+    marks the book at the session because duplicate exposure and DTE are read
+    against the plays of that session. The cap asks a different question: how
+    many positions are open on the day the operator deploys. A pull taken
+    between the session and the as-of date answers that better, and it is still
+    not lookahead, because nothing after the as-of date is read.
+
+    `provenance["caveat"]` names anything that makes the count unreliable: a
+    pull much older than the card, a book rebuilt from fills, or a pull that
+    carries warnings. The count is still applied; the card prints the caveat.
+    """
+    from . import s06_recommend as rec
+
+    found = _raw_on_or_before(as_of)
+    if found is None:
+        return risk.BookRisk(), {"evaluable": False, "as_of": "", "caveat": ""}
+    _, raw = found
+    book_risk, _, _ = _build_book(raw, date.fromisoformat(as_of))
+
+    caveats = []
+    pulled = str(raw.get("pulled_at_utc") or raw.get("trade_date") or "")[:10]
+    try:
+        age = (date.fromisoformat(as_of) - date.fromisoformat(pulled)).days
+    except ValueError:
+        age = None
+    if age is None:
+        caveats.append("The pull carries no usable date, so its age is unknown.")
+    elif age > rec.POSITION_CAP_MAX_PULL_AGE_DAYS:
+        caveats.append(f"The pull is {age} days older than this card. Positions "
+                       "opened or closed since then are not counted.")
+    if raw.get("book_reconstructed", True):
+        caveats.append("The book was rebuilt from fills, not declared by the "
+                       "broker, so it can miss a position.")
+    n_warn = len(raw.get("book_warnings") or [])
+    if n_warn:
+        caveats.append(f"The pull carries {n_warn} book warning(s).")
+    return book_risk, {"evaluable": True, "as_of": str(raw.get("trade_date") or ""),
+                       "caveat": " ".join(caveats)}
+
+
 def _build_book(raw: dict, as_of: date):
     """Open positions marked for exposure, plus the caps they are judged against.
 
@@ -605,9 +648,11 @@ def cmd_recommend(args) -> int:
     # 2026-12-24). Applied here and not in rank(): the research replay calls
     # rank() with a simulated book and must not inherit an operator ruling.
     # Before judge() and the writer, so both see the deploy set as capped.
-    cap = rec.apply_position_cap(candidates, book_risk,
-                                 book_evaluable=prov["evaluable"],
-                                 book_as_of=prov["as_of"])
+    cap_book, cap_prov = _cap_book_context(as_of)
+    cap = rec.apply_position_cap(candidates, cap_book,
+                                 book_evaluable=cap_prov["evaluable"],
+                                 book_as_of=cap_prov["as_of"],
+                                 caveat=cap_prov["caveat"])
 
     # §5 exit-by projection, assuming entry at the next session's open (§0).
     # Stamped here — not in rank() — because only this command knows the as-of
