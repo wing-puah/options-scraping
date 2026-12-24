@@ -22,11 +22,12 @@ to the [2026-12-10 plan](#plan-20261210) and replaces none of it.
 | Step | What | Waits on |
 |---|---|---|
 | W0 | DONE 2026-12-24 — round 0 passed: the source check, and a power screen that read no outcome | nothing |
-| W1 | [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) is registered, and its second read passed with fixes on 2026-12-24. It asks whether SPY, QQQ and IWM still bounce the session after a close near the day's low | its build and first run |
-| W2 | Only on a `CANDIDATE`: a separate registration that measures what an option costs to carry the rule. A `CANDIDATE (RISK PREMIUM)` does not open it without a separate operator ruling | the W1 verdict |
-| W3 | `selloff_risk_budget` ([item 27](#selloff-risk-budget)), step S6 of the 2026-12-10 plan | W1, and W2 if it opens |
+| W1 | DONE 2026-12-24 — [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) prints `UNDERPOWERED`, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)) | nothing |
+| W2 | CLOSED 2026-12-24 — the option-cost registration does not open, because W1 printed no `CANDIDATE` | nothing |
+| W3 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its planted-effect power screen and is not registered ([item 27](#selloff-risk-budget)). A cap of three open positions at the $1,000 stop follows from `ruin_bound` by arithmetic | the operator's ruling on the cap |
 
-**What S6 must state.** Its design is unchanged. Its registration adds three things:
+**What S6 would have stated.** It was dropped at its power screen on 2026-12-24, so nothing here
+is owed. The plan had asked its registration for three things:
 
 - 2026 is printed only, never graded;
 - the conversion from its shares result to `ruin_bound` dollars is written down;
@@ -73,7 +74,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 37 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | DONE 2026-12-10 — both owed parts of `tier_contrast_forward` are built and reviewed, and suite looks are logged by hand ([item 25](#tier-contrast-forward)) | nothing |
 | S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only and built; first run `STILL-OPEN` ([§2.5](#s2-5)) | forward dates |
-| S6 | Draft `selloff_risk_budget` (item 27): a planted-effect power check, then a second reader | S2 and S3 |
+| S6 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its planted-effect power check ([item 27](#selloff-risk-budget)) | nothing |
 | S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
 
 **Why this order.**
@@ -758,11 +759,34 @@ Decisions owed. None of these is a study.
       when a read fires, lapses, or a look is spent.
 
 <a id="selloff-risk-budget"></a>
-27. **CANDIDATE 2026-12-10 — `selloff_risk_budget`, drafted nowhere yet.** It asks how many
-    fixed-stop long positions stop out together when volatility spikes. The answer would set a
-    cap on open same-direction positions that keeps the joint loss inside the `ruin_bound`
-    bounds. It is a risk calibration, not an edge search. Plan step S6.
-    It follows `weak_close_reversal` in the [2026-12-24 plan](#plan-20261224).
+27. **DROPPED AT THE POWER SCREEN 2026-12-24 — `selloff_risk_budget` is not registered.** It
+    asked how many fixed-stop long positions stop out together when volatility spikes. A
+    planted-effect screen on synthetic returns could not see an effect of the published size.
+    It was step S6, and step W3 of the [2026-12-24 plan](#plan-20261224). The text below the
+    screen is the 2026-12-10 candidate, kept as written.
+
+    - **The screen (2026-12-24, one run, not independently rebuilt).** It planted a pairwise
+      correlation rising from 0.578 in calm states to 0.767 in high-volatility states. That size
+      is a one-factor conversion of Ang and Chen (2002). The test detected it in 18% of
+      calibration-fold runs and 11% of test-fold runs. It read no stop count on real prices.
+    - **Why it is weak.** High volatility means VIX at or above 20.75, the top-tercile cut on
+      2000 to 2019. Episodes merge across gaps of 21 sessions. The calibration fold holds 25
+      of them. The test fold, 2020 to 2025, holds 11. A 95th percentile rests on about four
+      windows.
+    - **The papers, verified.** Longin and Solnik (2001) report an average exceedance correlation
+      of 0.505 in the lower tail and 0.124 in the upper. They tie it to the market trend, not to
+      volatility, so "when volatility spikes" was the wrong frame. Ang and Chen (2002) report a
+      downside correlation near 87.6%, against 76% under a normal distribution.
+    - **What arithmetic already gives.** `ruin_bound` allows a 95th-percentile drawdown of 30%.
+      On $13,000 that is $3,900. If every open position stops at the published mean stop loss of
+      $1,160, three positions fit. At a $500 maximum loss, seven fit. No measurement is needed
+      for either figure, and none could raise them.
+    - **Owed by the operator.** Whether the card takes a cap of three open positions at the
+      $1,000 stop. `ruin_bound` already printed `NO CELL MEETS THE BOUNDS` at that stop, so a
+      cap is necessary there and not sufficient.
+    - **Do not propose it again** without a new power argument. A test of nine of nine sectors
+      stopping together reached 78% power in the same screen, but only with the calm-state
+      correlation assumed known.
 
     - **Anchor.** Published work finds equity correlations rise in falling markets (Longin and
       Solnik 2001; Ang and Chen 2002). Verify both citations and their effect sizes before the

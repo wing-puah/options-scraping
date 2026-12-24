@@ -1,7 +1,7 @@
 ## weak_close_reversal — does a US equity ETF still bounce the session after a close near its low?
 
 <!-- outcome:start -->
-> Latest outcome: not yet run.
+> Latest outcome: `>>> weak_close_reversal C (SPY, QQQ and IWM next-session return after IBS <= 0.20, close to close, net 2 bps a side, vs other sessions, signals 2013-05-13 to 2026-12-22): UNDERPOWERED <<<` (`Delta +8.49 bps  CI95 [-2.39 bps, +20.06 bps]  p 0.1288`, gross `+12.49 bps`). The interval spans zero and does not exclude `REF_NET`, 18.80 bps. `GC` and `GPW` pass. `>>> weak_close_reversal FORWARD (signal sessions from 2026-12-23, confidence sequence): STILL-OPEN <<<`, 0 event dates — era none (daily market bars only), bars to 2026-12-23, first graded run 2026-12-24 from a clean tree at `b3cac1f` · [record](../../../study-results/f1_selection/signal/weak_close_reversal.md)
 <!-- outcome:end -->
 
 _Registered 2026-12-24._

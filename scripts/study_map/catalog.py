@@ -627,7 +627,14 @@ STUDIES: dict[str, Study] = {
                  "below 0.20), is its next close-to-close return higher than on that ETF's other "
                  "sessions, net of 2 bps a side, on signal sessions 2013-05-13 to 2026-12-22, after "
                  "the 2013 paper's sample?",
-        verdict="REGISTERED, not yet run. Nothing ships.",
+        verdict="Registered 2026-12-24. First graded run 2026-12-24 (yfinance bars to 2026-12-23, "
+                "clean tree at `b3cac1f`): `>>> weak_close_reversal C (SPY, QQQ and IWM "
+                "next-session return after IBS <= 0.20, close to close, net 2 bps a side, vs other "
+                "sessions, signals 2013-05-13 to 2026-12-22): UNDERPOWERED <<<` on `Delta +8.49 bps  "
+                "CI95 [-2.39 bps, +20.06 bps]  p 0.1288`. The interval spans zero and does not "
+                "exclude the published size, 18.80 bps net. The published years are printed only: "
+                "`Delta +20.46 bps  CI95 [+10.17 bps, +31.09 bps]  p 0.0000`. Forward "
+                "`STILL-OPEN`. Shares only; nothing ships.",
     ),
     "spy_dip_forward": Study(
         family="selection", state="open",

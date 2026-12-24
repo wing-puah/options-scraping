@@ -37,6 +37,9 @@ verbatim into [archive volumes 22 to 27](archive/README.md), and the older state
 archived entry links to its new home there. Studies and their last verdicts are in the
 [study map](study-map.md); the open queue is [`next-steps.md`](next-steps.md) §2.
 
+**2026-12-24: `weak_close_reversal` prints `UNDERPOWERED`; the bounce after a weak close is smaller since its 2013 publication and is not shown, and its forward read is `STILL-OPEN`**
+([entry](#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)).
+
 ---
 
 ## 2026-12-10 — calendar_drift: neither calendar window still pays on SPY
@@ -157,3 +160,74 @@ went into the registration before any Part 2 outcome: strike rounding, the June
 
 **Next.** One forward read covers the first 52 signal weeks from 2026-12-28.
 Listed in the [forward-reads table](pre-registrations/README.md#open-forward-reads).
+
+## 2026-12-24 — weak_close_reversal: the weak-close bounce is smaller since publication and not shown
+
+**Conclusion.** After SPY, QQQ or IWM closes in the bottom fifth of its day's range, the next
+session's extra return is not shown since 2013. The estimate is positive and its interval spans
+zero. `weak_close_reversal` prints `UNDERPOWERED`, and nothing ships.
+
+_Era none (daily market bars only) · signal sessions 2013-05-13 to 2026-12-22 · first graded
+run 2026-12-24 from a clean tree at `b3cac1f` · report:
+`backtests/study_output/weak_close_reversal-latest.txt` · recorded in
+[study-results](study-results/f1_selection/signal/weak_close_reversal.md) ·
+[pre-registration](pre-registrations/f1_selection/signal/weak_close_reversal.md)._
+
+**In production.** Nothing changes. No rule on the operator card uses a weak close.
+
+**Evidence.** Delta is the mean next-session return after a weak close minus the mean on the
+ETF's other sessions. It is net of 2 bps a side and equal-weighted over the three ETFs.
+
+| Object | Population | Events | Delta, bps | CI95 | p | Verdict |
+|---|---|---|---|---|---|---|
+| `weak_close_reversal` C | graded, 2013-05 on | 1,891 | +8.49 | [-2.39, +20.06] | 0.1288 | `UNDERPOWERED` |
+| `weak_close_reversal` C | published years, to 2013-05, printed only | 2,571 | +20.46 | [+10.17, +31.09] | 0.0000 | none |
+
+- **The effect was there before publication and is smaller after.** The published years
+  reproduce the 2013 paper's bucket table to within a few basis points.
+- **The verdict is "could not see one", not "no effect".** The interval's upper bound, 20.06 bps,
+  sits just above the published size of 18.80 bps net. So the published size is not ruled out.
+- **The test could see the published size.** On scrambled pairings it detected 18.80 bps in
+  97.60% and 91.65% of runs. Its false-positive rates were 3.30% and 2.65%, under the 3.75% limit.
+- **The vol-scaled line spans zero.** It reads +0.0509 sigma, CI95 [-0.0353, +0.1381].
+
+**Printed only, never graded.** These lines cannot move the verdict, and they were not picked in
+advance.
+
+| Line, graded window | Delta, bps | CI95 |
+|---|---|---|
+| Entry at the next open, exit at that close | +1.83 | [-6.23, +9.97] |
+| QQQ alone | +16.58 | [+1.83, +32.06] |
+| SPY alone | +4.33 | [-7.62, +16.93] |
+| IWM alone | +4.58 | [-6.76, +16.26] |
+| Hold two sessions | +19.36 | [+6.11, +32.54] |
+| IBS below 0.10 | +15.30 | [+0.03, +31.52] |
+| SMH, not in the paper | +30.48 | [+11.87, +49.90] |
+
+- **Nothing is left at the next open.** A rule that cannot trade the closing minutes earned about
+  nothing. In the published years the same entry earned +15.28 bps.
+- **Four lines clear zero, and none is evidence.** They are four of about a dozen printed cuts on
+  a window a public audit has already read. PBO over the nine threshold-by-hold cells is 0.189.
+
+**Caveats.**
+
+- Clock `C` trades at the close its signal needs. It is not shown to be executable.
+- The reference size is the paper's in-sample size. A real but smaller effect was always likely
+  to miss it.
+- Delta was above zero in 8 of 14 years. About half is expected under no effect.
+
+**Grading.** Two graders and a validator matched every printed number and both verdict words.
+One row stayed unresolved: whether the risk-premium qualifier is graded when no `CANDIDATE`
+prints. Ruling: it is not, because the registration ties the qualifier to the `CANDIDATE` banner.
+
+**Checks before the run.** A second reader passed the registration with seven blockers and twelve
+fixes, all folded in. A pre-run code review rebuilt the statistic on synthetic data and found no
+blocker. All 14 registered mutations fail a test.
+
+**Forward.** `STILL-OPEN`, with no event date yet against a floor of 120. The registration expects
+the floor around the third quarter of 2028. The read lapses on 2031-12-31.
+
+**Next.** The option-cost registration does not open, because no `CANDIDATE` printed. Step W3 of
+the [2026-12-24 plan](next-steps.md#plan-20261224), `selloff_risk_budget`, failed its power screen
+the same day and is not registered ([item 27](next-steps.md#selloff-risk-budget)). One ruling is
+owed: whether the card caps open positions at three while the stop is $1,000.
