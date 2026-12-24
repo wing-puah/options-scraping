@@ -249,8 +249,11 @@ _Era v4 · signal dates 2024-01-10 to 2026-08-11 · first graded run 2026-12-24 
 [pre-registration](pre-registrations/f4_deployment/position_cap_replay.md)._
 
 **In production.** Nothing changes. The [cap](../docs/deployment-rules.md#position-cap) stays at
-three. The card already calls it "necessary, not shown sufficient", and this run agrees. A smaller
-stop, a refusal of oversized contracts or a lower cap is each a separate operator ruling.
+three. The card already calls it "necessary, not shown sufficient", and this run agrees.
+
+**Operator ruling, 2026-12-24.** Keep the cap at three and the $1,000 stop, with no card change.
+The operator read this result first. A smaller stop, a refusal of oversized contracts or a lower
+cap stays a separate ruling, and none is open.
 
 **Evidence.** The graded line `C3` is the cap as the card applies it: at most three open, one per
 ticker, the day's first three picks, one contract taken even when its max loss is over $1,000.
