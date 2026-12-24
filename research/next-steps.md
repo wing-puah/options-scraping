@@ -783,7 +783,8 @@ Decisions owed. None of these is a study.
       for either figure, and none could raise them.
     - **Ruled 2026-12-24: adopted.** The card holds at most three open positions while the
       stop is $1,000 ([rule](../docs/deployment-rules.md#position-cap)). It counts open tickers
-      and moves a pick with no free slot to the Reserve list. `ruin_bound` already printed
+      and moves a pick with no free slot to the Reserve list. A second ruling the same day
+      holds back any pick on a ticker that is already open. `ruin_bound` already printed
       `NO CELL MEETS THE BOUNDS` at that stop, so the cap is necessary there and not sufficient.
     - **Do not propose it again** without a new power argument. A test of nine of nine sectors
       stopping together reached 78% power in the same screen, but only with the calm-state

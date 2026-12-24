@@ -128,6 +128,10 @@ class Candidate:
     headroom_note: str = ""
     deploy: bool = False      # top-DEPLOY_BUDGET flag, role="deploy" only
     cap_held: bool = False    # apply_position_cap() only: budgeted, then held back
+    # apply_position_cap() only: the ticker is open in the book, or a kept pick
+    # above takes it. Set on a held-back pick AND on a past-budget reserve, so
+    # the card can say "do not substitute". On its own it never moves `deploy`.
+    cap_same_ticker: bool = False
 
     # --- §5 exit-by projection (annotate_exit_by() only; display-only) ----
     # Set by neither rank() nor judge(): `cmd_recommend` stamps these after
@@ -456,6 +460,12 @@ class PositionCap:
     held_back: tuple[str, ...] = ()
     book_as_of: str = ""
     caveat: str = ""          # why the count may be wrong: an old or rebuilt pull
+    # The subset of `held_back` held for its TICKER, not for want of a slot: the
+    # ticker is open in the book, or a pick above it on this card takes it.
+    held_same_ticker: tuple[str, ...] = ()
+    # Past-budget reserves on a taken ticker. Never flagged `deploy`, so not
+    # held back; marked so the operator does not substitute one in.
+    reserve_same_ticker: tuple[str, ...] = ()
 
     @property
     def evaluated(self) -> bool:
@@ -471,8 +481,10 @@ class PositionCap:
         """One sentence for the persisted row's `notes`; blank unless it bound."""
         if not self.held_back:
             return ""
+        same = (f" One position per ticker: {', '.join(self.held_same_ticker)}."
+                if self.held_same_ticker else "")
         return (f"Open-position cap ({self.limit}): {len(self.open_tickers or ())} "
-                f"ticker(s) open, held back {', '.join(self.held_back)}.")
+                f"ticker(s) open, held back {', '.join(self.held_back)}.{same}")
 
 
 def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: bool,
@@ -487,10 +499,19 @@ def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: boo
     open positions, not long ones. A position past its expiry (`dte < 0`) does
     not count: `book.open_positions` keeps it, but it holds no slot.
 
-    Every new pick takes one slot, including a pick on a ticker that is already
-    open. KNOWN LIMIT: once that pick is filled, the next card counts its ticker
-    once, so two trades on one ticker hold one slot. The broker book has no
-    trade identity to count by. The operator card states this limit.
+    ONE POSITION PER TICKER (operator ruling 2026-12-24). A pick on a ticker
+    that is already open is held back whatever the free-slot count. So is a
+    pick on a ticker that a pick above it on this card already takes. Without
+    this, two trades on one ticker would hold one slot once both were filled,
+    because the broker book has no trade identity to count them apart, and
+    four stops could sit under a count of three. A pick held back this way
+    takes no slot, so a lower budgeted pick can still use it. A past-budget
+    reserve on a taken ticker is marked too (`cap_same_ticker`), because the
+    card invites the operator to substitute a reserve for an untradeable pick.
+    Tickers are matched with their separators removed (`_cap_ticker`): the
+    broker writes a class share `BRK B` and the analysis writes `BRK.B`. The
+    card cannot see a second trade the operator opens by hand, nor a hedge on
+    an open ticker; the operator card says so.
 
     `book` should be the newest pull not after the card's AS-OF date, which
     `cmd_recommend` builds apart from the session-dated book `rank()` reads.
@@ -507,24 +528,63 @@ def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: boo
     if not book_evaluable or book is None:
         return PositionCap(limit, None, (), book_as_of, caveat)
 
-    open_tickers = sorted({p.ticker for p in list(book.positions) + list(book.unpriced)
+    open_tickers = sorted({_cap_ticker(p.ticker)
+                           for p in list(book.positions) + list(book.unpriced)
                            if p.dte is None or p.dte >= 0})
     free = max(0, limit - len(open_tickers))
+    taken = set(open_tickers)       # grows as this card's own picks keep a slot
     held: list[str] = []
+    held_same: list[str] = []
     kept = 0
     for c in candidates:
         if c.role != "deploy" or not c.deploy:
             continue
-        if kept < free:
+        ticker = _cap_ticker(c.ticker)
+        if ticker in taken:
+            why = ("held back by the open-position cap: one position per ticker, "
+                   + (f"{c.ticker} is already open" if ticker in open_tickers
+                      else f"a pick above already takes {c.ticker}"))
+            c.cap_same_ticker = True
+            held_same.append(c.ticker)
+        elif kept < free:
             kept += 1
+            taken.add(ticker)
             continue
+        else:
+            why = (f"held back by the open-position cap "
+                   f"({len(open_tickers)} ticker(s) open, cap {limit})")
         c.deploy = False
         c.cap_held = True
         c.reasons = [r for r in c.reasons if not r.startswith("deploy set (")]
-        c.reasons.append(f"held back by the open-position cap "
-                         f"({len(open_tickers)} ticker(s) open, cap {limit})")
+        c.reasons.append(why)
         held.append(c.ticker)
-    return PositionCap(limit, tuple(open_tickers), tuple(held), book_as_of, caveat)
+
+    # Reserves the budget already cut. Their `deploy` flag is False and stays
+    # False; this only marks the ones the operator must not substitute in.
+    reserve_same: list[str] = []
+    for c in candidates:
+        if c.role != "deploy" or c.deploy or c.cap_held:
+            continue
+        if _cap_ticker(c.ticker) in taken:
+            c.cap_same_ticker = True
+            c.reasons.append("not a substitute: one position per ticker, "
+                             f"{c.ticker} is already taken")
+            reserve_same.append(c.ticker)
+    return PositionCap(limit, tuple(open_tickers), tuple(held), book_as_of, caveat,
+                       tuple(held_same), tuple(reserve_same))
+
+
+_CAP_TICKER_SEPARATORS = re.compile(r"[\s./\-_]+")
+
+
+def _cap_ticker(ticker) -> str:
+    """The key tickers are matched on: upper case, separators removed.
+
+    The broker book and the analysis spell a class share differently (`BRK B`
+    against `BRK.B`). A miss here lets a second stop through on an open ticker,
+    so the match errs toward holding back.
+    """
+    return _CAP_TICKER_SEPARATORS.sub("", str(ticker or "").upper())
 
 
 def _render_position_cap(cap: PositionCap | None) -> list[str]:
@@ -535,17 +595,26 @@ def _render_position_cap(cap: PositionCap | None) -> list[str]:
     if not cap.evaluated:
         return [f"{head} NOT evaluated — no broker pull for this session. This is "
                 f"UNKNOWN, not clear. Count the open tickers in IBKR. At {cap.limit} "
-                "or more, deploy nothing new.", ""]
+                "or more, deploy nothing new. Below that, deploy nothing on a "
+                "ticker that is already open.", ""]
     n = len(cap.open_tickers)
     pull = f" in the broker pull of {cap.book_as_of}" if cap.book_as_of else ""
-    out = [f"{head} {n} ticker(s) open{pull} — {cap.free} slot(s) free. Check the "
-           "count in IBKR before acting; a hedge you open takes a slot too."]
+    out = [f"{head} {n} ticker(s) open{pull} — {cap.free} slot(s) free. One "
+           "position per ticker. Check the count in IBKR before acting; a hedge "
+           "you open takes a slot too."]
     if cap.caveat:
         out.append(f"> ⚠ **The count may be wrong.** {cap.caveat}")
     if cap.held_back:
+        for_slot = len(cap.held_back) > len(cap.held_same_ticker)
         out.append(f"> Held back today: {', '.join(cap.held_back)}. They are listed "
-                   f"under Reserve. A slot is free only while fewer than {cap.limit} "
-                   "tickers are open.")
+                   "under Reserve."
+                   + (f" A slot is free only while fewer than {cap.limit} tickers "
+                      "are open." if for_slot else ""))
+    taken = list(dict.fromkeys(cap.held_same_ticker + cap.reserve_same_ticker))
+    if taken:
+        out.append(f"> Ticker already taken: {', '.join(taken)}. Each has an open "
+                   "position, or a pick above it on this card. A free slot does "
+                   "not release them, and none is a substitute.")
     out.append("")
     return out
 
@@ -984,7 +1053,10 @@ def _render_reserve_candidate(i: int, c: Candidate) -> str:
     return (f"{i}. **{c.ticker}** — {c.structure} — Tier {c.tier} "
             f"[score_total: {_fmt_score(c.score_total)}]"
             + ("  ⚠ duplicate exposure" if c.duplicate_exposure else "")
-            + ("  ⚠ HELD BACK by the open-position cap" if c.cap_held else ""))
+            + ("  ⚠ HELD BACK by the open-position cap" if c.cap_held else "")
+            + (" (ticker already taken)" if c.cap_held and c.cap_same_ticker else "")
+            + ("  ⚠ ticker already taken — do not substitute"
+               if c.cap_same_ticker and not c.cap_held else ""))
 
 
 def _render_hedge_candidate(i: int, c: Candidate) -> str:
@@ -1111,9 +1183,12 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
                  "1-3/day, Tier A before Tier B)")
     lines.append("")
     held = [c for c in deploy if c.cap_held]
+    no_slot = bool(held) and cap is not None and not cap.free
     if not budgeted and held:
-        lines.append(f"_The open-position cap leaves no free slot. {len(held)} "
-                     "candidate(s) cleared §1-§3 and are held back below._")
+        lines.append(("_The open-position cap leaves no free slot. " if no_slot else
+                      "_The open-position cap allows one position per ticker. ")
+                     + f"{len(held)} candidate(s) cleared §1-§3 and are held back "
+                     "below._")
         lines.append("")
     elif not budgeted:
         lines.append("_No Tier A/B candidates survived §1 today._")
@@ -1137,7 +1212,12 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
                          "cap, not by the budget. Take one only while fewer than "
                          f"{cap.limit} tickers are open."
                          + (" With no free slot, take no reserve at all."
-                            if not budgeted else ""))
+                            if no_slot else ""))
+        if cap is not None and cap.evaluated:
+            lines.append("")
+            lines.append("One position per ticker: never take a reserve on a "
+                         "ticker that is already open, or that a pick above it "
+                         "takes.")
         lines.append("")
         for i, c in enumerate(reserve, 1):
             lines.append(_render_reserve_candidate(i, c))

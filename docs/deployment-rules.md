@@ -27,6 +27,7 @@ rollback triggers behind them live in
   [§ Sizing](#s2-sizing): heavier, staged in, only for Tier A on a dip date; otherwise $500.
 - **Hold at most 3 open positions** while the stop is $1,000
   ([§ Sizing](#s2-sizing), open-position cap). With no free slot, deploy nothing.
+  One position per ticker: deploy nothing on a ticker that is already open.
 - Entry basis: the **next trading day's OPEN**. Same-day fills were never
   modeled and are not covered by any rule here.
 
@@ -185,12 +186,22 @@ counts the open book and holds back any pick it has no slot for.
 - **What counts.** Each ticker with an open option position counts once. A
   diagonal is one position, not two. Hedges and unpriced positions count. A
   position past its expiry does not.
-- **A new pick takes one slot**, even on a ticker that is already open.
-- **Known limit: two trades on one ticker hold one slot.** The broker book has no
-  trade identity, so the card cannot count them apart once both are filled.
-  Count them as two yourself.
+- **One position per ticker.** The card holds back a pick on a ticker that is
+  already open, however many slots are free. It also holds back a second pick on
+  a ticker that a pick above it on the same card takes. A pick held back this
+  way takes no slot.
+- **Reserves too.** A reserve on a taken ticker is marked "do not substitute".
+  It was never flagged for deployment, so the card does not call it held back.
+- **Matching.** Tickers match with spaces, dots, slashes and dashes removed, so
+  the broker's `BRK B` matches the analysis's `BRK.B`.
+- **Why.** The broker book has no trade identity. Two trades on one ticker would
+  count as one once both were filled, so four stops could sit under a count of three.
+- **Known limit: the card sees only its own picks.** Do not add a second trade
+  by hand on an open ticker. A hedge on an open ticker is not held back either;
+  count it as a second position yourself.
 - **Held-back picks stay visible.** They move to the Reserve list, marked. A slot
   is free only while fewer than 3 tickers are open. Closing one of five frees none.
+  The card never promotes a reserve into the place of a held-back pick.
 - **The count is as old as the broker pull.** The card uses the newest pull up to
   its as-of date and prints that pull's date. It warns when the pull is more
   than four days old, was rebuilt from fills, or carries warnings. Check the

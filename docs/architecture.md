@@ -1769,7 +1769,11 @@ never loses a row.
 
 **Recommender** — `rank()` applies §1 VETO, §2 tiers, §3 geometry and cap headroom
 deterministically; §1.4 routes bear debit to the hedge sleeve only. Its duplicate-exposure
-and cap-headroom checks are ADVISORY — printed, filtered on neither. `judge()` then makes
+and cap-headroom checks are ADVISORY — printed, filtered on neither. One book check does
+bind, outside `rank()`: `apply_position_cap()`, which `cmd_recommend` calls next. It follows
+the Sizing section of `deployment-rules.md` and can only remove a `deploy` flag.
+
+`judge()` then makes
 the pipeline's ONLY model call, sees only survivors, and applies verdicts as annotations
 onto that ordering — it never sorts, filters, or rebuilds the list, and a returned ticker
 outside the survivor set is dropped.

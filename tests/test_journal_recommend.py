@@ -901,14 +901,201 @@ def test_position_cap_counts_an_unpriced_position_as_open():
     assert cap.free == 0 and _flags(candidates) == [False] * 5
 
 
-def test_position_cap_a_pick_on_an_open_ticker_still_takes_a_slot():
-    # A second trade on an open ticker is a second stop. It must not ride free.
+def _ranked(tickers, book=None):
+    plays = [_row(t, "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
+             for i, t in enumerate(tickers)]
+    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, book or _empty_book(), None)
+    return candidates
+
+
+def test_position_cap_holds_back_a_pick_on_an_open_ticker_and_it_takes_no_slot():
+    # Ruling 2026-12-24: one position per ticker. A second trade on an open
+    # ticker is a second stop that the next card would count as one. The slot
+    # it does not take goes to the next budgeted pick.
     book = _book_with([_position("AAA", 1000.0), _position("BBB", 1000.0)])
-    plays = [_row("AAA", "Bull call spread 100/110, ~50 DTE", score_total=40),
-             _row("CCC", "Bull call spread 100/110, ~50 DTE", score_total=30)]
-    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, book, None)
+    candidates = _ranked(["AAA", "CCC"], book)
     cap = apply_position_cap(candidates, book, book_evaluable=True)
-    assert _flags(candidates) == [True, False] and cap.held_back == ("CCC",)
+    assert [c.ticker for c in candidates] == ["AAA", "CCC"]
+    assert _flags(candidates) == [False, True]
+    assert cap.held_back == ("AAA",) and cap.held_same_ticker == ("AAA",)
+    assert candidates[0].cap_held and candidates[0].cap_same_ticker
+    assert "AAA is already open" in candidates[0].reasons[-1]
+    assert not candidates[1].cap_held and not candidates[1].cap_same_ticker
+    assert "One position per ticker: AAA." in cap.note()
+
+
+def test_position_cap_holds_an_open_ticker_back_even_with_every_slot_free_otherwise():
+    book = _book_with([_position("AAA", 1000.0)])
+    candidates = _ranked(["AAA", "CCC", "DDD", "EEE"], book)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    # Two slots free. AAA is held for its ticker; CCC and DDD keep the slots.
+    # EEE was past the budget before the cap ran, and the cap never promotes.
+    assert _flags(candidates) == [False, True, True, False]
+    assert cap.free == 2 and cap.held_back == ("AAA",)
+    assert not candidates[3].cap_held
+
+
+def test_position_cap_matches_an_open_ticker_whatever_its_case_or_padding():
+    book = _book_with([_position(" aaa ", 1000.0)])
+    candidates = _ranked(["AAA", "CCC"], book)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert cap.open_tickers == ("AAA",) and cap.held_same_ticker == ("AAA",)
+    assert _flags(candidates) == [False, True]
+
+
+def test_position_cap_holds_back_a_second_pick_on_one_ticker_within_a_card():
+    # Two budgeted picks on one new ticker would be two stops under one count.
+    candidates = [_candidate("NEW"), _candidate("NEW"), _candidate("ZZZ")]
+    cap = apply_position_cap(candidates, _empty_book(), book_evaluable=True)
+    assert _flags(candidates) == [True, False, True]
+    assert cap.held_back == ("NEW",) and cap.held_same_ticker == ("NEW",)
+    assert "a pick above already takes NEW" in candidates[1].reasons[-1]
+
+
+def test_position_cap_names_the_slot_not_the_ticker_when_the_slots_ran_out():
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", 1000.0)])
+    candidates = _ranked(["CCC", "DDD", "AAA"], book)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert _flags(candidates) == [True, False, False]
+    assert cap.held_back == ("DDD", "AAA") and cap.held_same_ticker == ("AAA",)
+    assert not candidates[1].cap_same_ticker and candidates[2].cap_same_ticker
+
+
+def test_position_cap_leaves_a_hedge_on_an_open_ticker_alone():
+    plays = [_row("AAA", "Long put 95, ~45 DTE", delta=-0.4)]
+    book = _book_with([_position("AAA", 1000.0)])
+    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, book, None)
+    hedge = [c for c in candidates if c.role == "hedge"]
+    assert len(hedge) == 1
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert not hedge[0].cap_held and not hedge[0].cap_same_ticker and cap.held_back == ()
+
+
+def test_render_marks_a_pick_held_for_its_ticker_apart_from_one_held_for_a_slot():
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", 1000.0)])
+    candidates = _ranked(["CCC", "DDD", "AAA"], book)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "One position per ticker." in card
+    assert "Held back today: DDD, AAA." in card
+    assert "> Ticker already taken: AAA." in card
+    assert card.count("⚠ HELD BACK by the open-position cap") == 2
+    assert card.count("⚠ HELD BACK by the open-position cap (ticker already taken)") == 1
+    assert "never take a reserve on a ticker that is already open" in card
+
+
+def test_render_with_free_slots_but_every_pick_on_an_open_ticker_does_not_blame_the_slots():
+    book = _book_with([_position("AAA", 1000.0)])
+    candidates = _ranked(["AAA"], book)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "## Deploy set — 0 of 3" in card
+    assert "The open-position cap allows one position per ticker. 1 candidate(s)" in card
+    assert "leaves no free slot" not in card
+    assert "take no reserve at all" not in card
+    assert "No Tier A/B candidates survived" not in card
+
+
+def test_position_cap_matches_a_class_share_across_broker_and_analysis_spellings():
+    # Flex writes the underlying `BRK B`; the analysis writes `BRK.B`.
+    for held, ranked in (("BRK B", "BRK.B"), ("BRK.B", "BRK B"), ("BF-B", "BF.B"),
+                         ("BRK/B", "BRKB")):
+        book = _book_with([_position(held, 1000.0)])
+        candidates = [_candidate(ranked), _candidate("ZZZ")]
+        cap = apply_position_cap(candidates, book, book_evaluable=True)
+        assert _flags(candidates) == [False, True], (held, ranked)
+        assert cap.held_same_ticker == (ranked,) and len(cap.open_tickers) == 1
+
+
+def test_position_cap_counts_two_spellings_of_one_ticker_once():
+    book = _book_with([_position("BRK B", 1000.0), _position("BRK.B", 500.0, key="b2")])
+    cap = apply_position_cap(_five_ranked(), book, book_evaluable=True)
+    assert len(cap.open_tickers) == 1 and cap.free == MAX_OPEN_POSITIONS - 1
+
+
+def test_position_cap_marks_a_past_budget_reserve_on_an_open_ticker_without_moving_it():
+    # The card invites a reserve as a substitute for an untradeable pick. One on
+    # an open ticker must say it is not a substitute. It was never `deploy`, so
+    # it is not "held back" and the flag stays as rank() left it.
+    book = _book_with([_position("AAA", 1000.0)])
+    candidates = _ranked(["CCC", "DDD", "EEE", "AAA", "FFF"])   # ranked on an EMPTY book
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert _flags(candidates) == [True, True, False, False, False]
+    aaa, fff = candidates[3], candidates[4]
+    assert aaa.cap_same_ticker and not aaa.cap_held and aaa.deploy is False
+    assert "not a substitute" in aaa.reasons[-1]
+    assert not fff.cap_same_ticker and "substitute" not in " ".join(fff.reasons)
+    assert cap.held_back == ("EEE",) and cap.held_same_ticker == ()
+    assert cap.reserve_same_ticker == ("AAA",)
+    card = render(candidates, [], None, date=DATE, book=_empty_book(), cap=cap)
+    assert "**AAA**" in card
+    assert card.count("⚠ ticker already taken — do not substitute") == 1
+    assert "> Ticker already taken: AAA." in card
+    assert "never take a reserve on a ticker that is already open" in card
+
+
+def test_position_cap_marks_a_reserve_on_a_ticker_a_kept_pick_takes():
+    candidates = _ranked(["NEW", "BBB", "CCC", "DDD"]) + [_candidate("NEW", deploy=False)]
+    cap = apply_position_cap(candidates, _empty_book(), book_evaluable=True)
+    assert _flags(candidates) == [True, True, True, False, False]
+    assert candidates[4].cap_same_ticker and not candidates[4].cap_held
+    assert cap.held_back == () and cap.reserve_same_ticker == ("NEW",)
+
+
+def test_render_warns_off_reserves_on_open_tickers_even_when_nothing_was_held_back():
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, _empty_book(), book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=_empty_book(), cap=cap)
+    assert cap.held_back == () and "HELD BACK" not in card
+    assert "never take a reserve on a ticker that is already open" in card
+
+
+def test_position_cap_matches_a_ticker_open_only_as_an_unpriced_position():
+    book = _book_with(unpriced=[_position("AAA")])
+    candidates = _ranked(["AAA", "CCC"])
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert _flags(candidates) == [False, True] and cap.held_same_ticker == ("AAA",)
+
+
+def test_position_cap_keeps_a_pick_whose_ticker_holds_only_an_expired_position():
+    from journal.config import PositionRisk
+    expired = PositionRisk(conid_key="e", ticker="AAA", structure="open", contracts=1,
+                           delta_notional=100.0, dte=-2.0)
+    candidates = _ranked(["AAA", "CCC"])
+    cap = apply_position_cap(candidates, _book_with([expired]), book_evaluable=True)
+    assert _flags(candidates) == [True, True] and cap.held_back == ()
+
+
+def test_position_cap_a_slot_held_ticker_does_not_block_a_later_pick_for_its_ticker():
+    # BBB is held for want of a slot, so BBB is not "taken". The second BBB is
+    # held for the slot too, never blamed on the ticker.
+    book = _book_with([_position("X0", 1000.0), _position("X1", 1000.0)])
+    candidates = [_candidate("AAA"), _candidate("BBB"), _candidate("BBB")]
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert _flags(candidates) == [True, False, False]
+    assert cap.held_back == ("BBB", "BBB") and cap.held_same_ticker == ()
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "A slot is free only while fewer than 3 tickers are open." in card
+
+
+def test_render_of_a_second_pick_on_one_ticker_within_a_card():
+    candidates = [_candidate("NEW"), _candidate("NEW"), _candidate("ZZZ")]
+    cap = apply_position_cap(candidates, _empty_book(), book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=_empty_book(), cap=cap)
+    assert "## Deploy set — 2 of 3" in card
+    assert "Held back today: NEW. They are listed under Reserve." in card
+    # Every hold is for its ticker, so the slot sentence would mislead.
+    assert "A slot is free only while" not in card
+    assert "> Ticker already taken: NEW." in card
+    assert "or that a pick above it takes" in card
+
+
+def test_render_without_same_ticker_holds_prints_no_ticker_line():
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", -500.0)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "Ticker already taken" not in card and "(ticker already taken)" not in card
 
 
 def test_position_cap_without_a_broker_pull_is_unknown_and_holds_nothing_back():
@@ -978,12 +1165,14 @@ def test_render_says_unknown_when_the_cap_could_not_be_evaluated():
     card = render(_five_ranked(), [], None, date=DATE, book_evaluable=False, cap=cap)
     assert "NOT evaluated" in card and "UNKNOWN, not clear" in card
     assert f"At {MAX_OPEN_POSITIONS} or more, deploy nothing new." in card
+    assert "deploy nothing on a ticker that is already open" in card
 
 
 def test_the_operator_card_states_the_same_cap_as_the_code():
     from pathlib import Path
     rules = (Path(__file__).resolve().parents[1] / "docs/deployment-rules.md").read_text()
     assert f"at most {MAX_OPEN_POSITIONS} open positions" in rules
+    assert "One position per ticker" in rules
 
 
 def test_position_cap_does_not_count_a_position_past_its_expiry():
@@ -1130,3 +1319,45 @@ def test_recommend_command_caps_on_the_as_of_book_not_the_session_book(monkeypat
     assert "## Deploy set — 1 of 3" in card and "Held back today: T1, T2." in card
     assert saved["deploy"] == [True, False, False, False, False]
     assert "Open-position cap (3)" in saved["notes"] and "T1, T2" in saved["notes"]
+
+
+def test_recommend_command_holds_back_a_pick_whose_ticker_the_as_of_book_holds(monkeypatch,
+                                                                              capsys):
+    from argparse import Namespace
+    from scripts.journal import __main__ as cli
+    from scripts.journal import s07_recwriter
+
+    plays = [_row(f"T{i}", "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
+             for i in range(5)]
+    as_of = (date.fromisoformat(DATE) + timedelta(days=2)).isoformat()
+    saved = {}
+    monkeypatch.setattr(cli, "_drive_pull", lambda args: None)
+    monkeypatch.setattr(cli.analysis, "load",
+                        lambda: (_ac_df("RANGE + E-VOL", plays), "test"))
+    # The session book knows nothing of T0 or T4. The newer pull holds both.
+    monkeypatch.setattr(cli, "_book_context", lambda session: (
+        _empty_book(), 13000.0, {"evaluable": True, "source": "pull.json",
+                                 "as_of": DATE, "note": ""}))
+    _stub_pull(monkeypatch, cli, _declared(as_of, as_of), ["T0", "T4"])
+    monkeypatch.setattr(cli, "_drive_push", lambda *a, **k: 0)
+
+    def fake_write(candidates, rejected, ctx, **kwargs):
+        saved["deploy"] = [c.deploy for c in candidates if c.role == "deploy"]
+        saved["reasons"] = {c.ticker: c.reasons[-1] for c in candidates}
+        saved["notes"] = ctx.notes
+        return {"csv_written": 0, "sheets_written": 0, "skipped_duplicate": 0}
+    monkeypatch.setattr(s07_recwriter, "write", fake_write)
+
+    args = Namespace(as_of=as_of, date=None, allow_stale=False, no_llm=True, quiet=False,
+                     no_persist=False, dry_run=True, no_sheets=True)
+    cli.cmd_recommend(args)
+    card = capsys.readouterr().out
+    # Two tickers open, one slot. T0 is held for its ticker and takes no slot,
+    # T1 keeps the slot, T2 is held for want of one. T4 is a marked reserve.
+    assert saved["deploy"] == [False, True, False, False, False]
+    assert "T0 is already open" in saved["reasons"]["T0"]
+    assert "not a substitute" in saved["reasons"]["T4"]
+    assert "One position per ticker: T0." in saved["notes"]
+    assert "## Deploy set — 1 of 3" in card and "Held back today: T0, T2." in card
+    assert "> Ticker already taken: T0, T4." in card
+    assert card.count("do not substitute") == 1
