@@ -621,6 +621,14 @@ STUDIES: dict[str, Study] = {
                 "event each against a floor of 40. The 2026-11-27 run refused at gate GE, as "
                 "designed. Nothing ships.",
     ),
+    "weak_close_reversal": Study(
+        family="selection", state="open",
+        question="After SPY, QQQ or IWM closes in the bottom fifth of its day's range (IBS at or "
+                 "below 0.20), is its next close-to-close return higher than on that ETF's other "
+                 "sessions, net of 2 bps a side, on signal sessions 2013-05-13 to 2026-12-22, after "
+                 "the 2013 paper's sample?",
+        verdict="REGISTERED, not yet run. Nothing ships.",
+    ),
     "spy_dip_forward": Study(
         family="selection", state="open",
         question="Do SPY entries at the close after a close below the 50-day SMA (the live dip "

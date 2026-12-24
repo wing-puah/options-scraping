@@ -12,6 +12,40 @@ its number as a one-line stub with a link. Written 2026-08-31, cut to queue-only
 <a id="s0"></a>
 ## 0. Repo state — read first
 
+<a id="plan-20261224"></a>
+### Plan from 2026-12-24 — one gated edge study, then S6
+
+**The position.** The operator approved a plan on 2026-12-24 that lifts the cap from one new study
+to two. The first is `weak_close_reversal`, and the second is `selloff_risk_budget`. This plan adds
+to the [2026-12-10 plan](#plan-20261210) and replaces none of it.
+
+| Step | What | Waits on |
+|---|---|---|
+| W0 | DONE 2026-12-24 — round 0 passed: the source check, and a power screen that read no outcome | nothing |
+| W1 | [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) is registered, and its second read passed with fixes on 2026-12-24. It asks whether SPY, QQQ and IWM still bounce the session after a close near the day's low | its build and first run |
+| W2 | Only on a `CANDIDATE`: a separate registration that measures what an option costs to carry the rule. A `CANDIDATE (RISK PREMIUM)` does not open it without a separate operator ruling | the W1 verdict |
+| W3 | `selloff_risk_budget` ([item 27](#selloff-risk-budget)), step S6 of the 2026-12-10 plan | W1, and W2 if it opens |
+
+**What S6 must state.** Its design is unchanged. Its registration adds three things:
+
+- 2026 is printed only, never graded;
+- the conversion from its shares result to `ruin_bound` dollars is written down;
+- a note says how survivorship affects the single-name sample.
+
+**Why this is an exception to item 28.** [Item 28](#close-state-forecast-family) proposes to close
+the market-state forecast family, and `weak_close_reversal` belongs to it. The exception rests on
+power alone: the screen says the test can see an effect of the published size. The published size is
+the in-sample size. The audit shows the annual return falling from 18.19% to 5.05%, so the true
+effect is probably smaller than the one this power covers.
+
+**Dropped while planning.** Do not propose these again without a new argument.
+
+- **Weekend option decay.** It is worth under 1% of premium, on a fifth of entries.
+- **An IV-rich or IV-cheap structure switch on the focus names.** It is a re-cut of
+  `focus_structures`.
+- **Single-stock option momentum.** It needs option chains for hundreds of names.
+- **Aggregate call buying as a contrarian signal.** It needs paid open/close data.
+
 <a id="plan-20261210"></a>
 ### Plan from 2026-12-10 — clear the owed runs, track the forward reads, one new study
 
@@ -728,6 +762,7 @@ Decisions owed. None of these is a study.
     fixed-stop long positions stop out together when volatility spikes. The answer would set a
     cap on open same-direction positions that keeps the joint loss inside the `ruin_bound`
     bounds. It is a risk calibration, not an edge search. Plan step S6.
+    It follows `weak_close_reversal` in the [2026-12-24 plan](#plan-20261224).
 
     - **Anchor.** Published work finds equity correlations rise in falling markets (Longin and
       Solnik 2001; Ang and Chen 2002). Verify both citations and their effect sizes before the

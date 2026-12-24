@@ -602,6 +602,15 @@ date's close and the exit day's close, else 0. Bull structures bet up,
 bear structures down. Defined by
 [`direction_hit`](pre-registrations/f1_selection/signal/direction_hit.md).
 
+<a id="ibs"></a>
+### IBS (internal bar strength)
+where a session's close sits in that session's range:
+`(close − low) / (high − low)`, on unadjusted prices. Zero is a close at the
+low and one is a close at the high. It is undefined when the high equals the
+low. [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md)
+calls a session with IBS at or below 0.20 an event. A tolerance of 1e-5 absorbs
+feed rounding, so an exact tie counts.
+
 ## 9. Verdict grammar
 
 ### ARM
@@ -650,6 +659,13 @@ Reports, registrations and log entries dated before 2026-08-22 call this
 same state a **POWER STOP** / **POWER-STOPPED**; the wording was retired
 that day, the meaning is unchanged, and the older documents are quoted as
 they printed rather than rewritten.
+
+<a id="decayed"></a>
+### DECAYED
+the effect clears zero over the whole graded window, but its point estimate
+since 2022 is zero or below. It opens nothing. The other robustness gates must
+pass, or the word is `FRAGILE`. Used by
+[`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md).
 
 ### FEASIBLE variants
 (`account_sim.print_verdict`) — **FEASIBLE** (every

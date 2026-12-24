@@ -722,6 +722,31 @@ walk-forward logistic model graded by out-of-sample [AUC](glossary.md#auc).
 - `PREDICTS` `WEAK` `NULL` (prose) — The verdict words: v4 AUC CI clear of
   0.5 and v3 above it, v4 only, or neither.
 
+#### `weak_close_reversal`
+
+_Registered in [`pre-registrations/f1_selection/signal/weak_close_reversal.md`](pre-registrations/f1_selection/signal/weak_close_reversal.md) · module `f1_selection/signal/weak_close_reversal.py`_
+
+Accepted by default 2026-12-24. After SPY, QQQ or IWM closes with
+[IBS](glossary.md#ibs) at or below 0.20, does its next session beat its other
+sessions, net of costs? Every label is local to this study.
+
+- `C` (arm) — The graded clock: signal close to next close, on adjusted
+  closes. Not any other study's `ARM C`.
+- `O` (descriptive cut) — The same signals bought at the next open and sold
+  at that session's close. Printed only.
+- `VOL-SCALED` (descriptive cut) — `C` with every return divided by its
+  21-session volatility. If its interval's lower bound is at or below zero,
+  a `CANDIDATE` banner adds `(RISK PREMIUM)`, and the option-cost registration
+  needs a separate operator ruling.
+- `GE` `GC` `GPW` `GL` `GR` `GP` (gate) — Data, false-positive rate, power at
+  the published effect, leave one year out, the years from 2022, and the
+  7-session placebo.
+- `PRIOR` (population scope) — Signals to 2013-05-10, the paper's own sample.
+  Printed only.
+- `GRADED` (population scope) — Signals from 2013-05-13 to 2026-12-22.
+- `FORWARD` (population scope) — Signals from 2026-12-23. `STILL-OPEN` below
+  120 event dates; lapses 2031-12-31.
+
 ### ② Management — when to get out
 
 #### `cost_sensitivity`
