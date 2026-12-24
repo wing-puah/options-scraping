@@ -18,8 +18,9 @@ import pandas as pd
 import pytest
 
 from journal.lib import analysis, exit_rules
-from journal.s06_recommend import (Candidate, Rejected, StaleAnalysis, annotate_exit_by,
-                               check_freshness, judge, rank, render)
+from journal.s06_recommend import (MAX_OPEN_POSITIONS, Candidate, PositionCap, Rejected,
+                                   StaleAnalysis, annotate_exit_by, apply_position_cap,
+                                   check_freshness, judge, rank, render)
 from journal.s03_risk import BookRisk
 from scripts.journal.lib import mapping as live_mapping
 
@@ -833,3 +834,185 @@ def test_all_verdicts_invalid_but_hedge_pick_applied_is_not_failed():
     assert result["invalid_verdicts"] == ["AAA"]
     assert result["hedge_pick"] == "H1"
     assert result["ran"] is True
+
+
+# --------------------------------------------------------------------------
+# The open-position cap (deployment-rules.md § Sizing, operator ruling
+# 2026-12-24). The one book check that changes the deploy set. It lives OUTSIDE
+# rank(), because the research replay calls rank() with a simulated book.
+# --------------------------------------------------------------------------
+def _five_ranked(book=None):
+    plays = [_row(f"T{i}", "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
+             for i in range(5)]
+    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, book or _empty_book(), None)
+    return candidates
+
+
+def _flags(candidates):
+    return [c.deploy for c in candidates if c.role == "deploy"]
+
+
+def test_position_cap_on_an_empty_book_holds_nothing_back():
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, _empty_book(), book_evaluable=True)
+    assert _flags(candidates) == [True, True, True, False, False]
+    assert cap.evaluated and cap.free == MAX_OPEN_POSITIONS and cap.held_back == ()
+    assert cap.note() == ""
+
+
+def test_position_cap_keeps_only_as_many_picks_as_there_are_free_slots():
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", -500.0)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    # Two tickers open, cap three: one slot. The TOP-ranked pick keeps it.
+    assert _flags(candidates) == [True, False, False, False, False]
+    assert cap.free == 1 and cap.held_back == ("T1", "T2")
+    assert [c.cap_held for c in candidates] == [False, True, True, False, False]
+    assert all("open-position cap" in c.reasons[-1] for c in candidates[1:3])
+    assert not any(r.startswith("deploy set (") for c in candidates[1:3] for r in c.reasons)
+    # The two that were already past the budget are reserves for that reason only.
+    assert all("open-position cap" not in " ".join(c.reasons) for c in candidates[3:])
+    assert "T1, T2" in cap.note()
+
+
+def test_position_cap_at_or_over_the_limit_holds_every_pick_back():
+    for n in (MAX_OPEN_POSITIONS, MAX_OPEN_POSITIONS + 6):
+        book = _book_with([_position(f"X{i}", 1000.0) for i in range(n)])
+        candidates = _five_ranked()
+        cap = apply_position_cap(candidates, book, book_evaluable=True)
+        assert _flags(candidates) == [False] * 5
+        assert cap.free == 0 and cap.held_back == ("T0", "T1", "T2")
+
+
+def test_position_cap_counts_tickers_not_expiry_groups():
+    # book.py splits a diagonal into two (ticker, expiry) groups. s03_risk rules
+    # that split presentational; the cap follows it. Four groups, two tickers.
+    book = _book_with([_position("AAA", 1000.0, key="a1"), _position("AAA", -300.0, key="a2"),
+                       _position("BBB", 800.0, key="b1"), _position("BBB", -200.0, key="b2")])
+    cap = apply_position_cap(_five_ranked(), book, book_evaluable=True)
+    assert cap.open_tickers == ("AAA", "BBB") and cap.free == 1
+
+
+def test_position_cap_counts_an_unpriced_position_as_open():
+    book = _book_with([_position("AAA", 1000.0)],
+                      unpriced=[_position("BBB"), _position("CCC")])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert cap.free == 0 and _flags(candidates) == [False] * 5
+
+
+def test_position_cap_a_pick_on_an_open_ticker_still_takes_a_slot():
+    # A second trade on an open ticker is a second stop. It must not ride free.
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", 1000.0)])
+    plays = [_row("AAA", "Bull call spread 100/110, ~50 DTE", score_total=40),
+             _row("CCC", "Bull call spread 100/110, ~50 DTE", score_total=30)]
+    candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, book, None)
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    assert _flags(candidates) == [True, False] and cap.held_back == ("CCC",)
+
+
+def test_position_cap_without_a_broker_pull_is_unknown_and_holds_nothing_back():
+    for book, evaluable in ((_empty_book(), False), (None, True)):
+        candidates = _five_ranked()
+        cap = apply_position_cap(candidates, book, book_evaluable=evaluable)
+        assert _flags(candidates) == [True, True, True, False, False]
+        assert not cap.evaluated and cap.free is None and cap.held_back == ()
+
+
+def test_position_cap_is_one_way_and_leaves_order_membership_and_hedges_alone():
+    plays = [_row(f"T{i}", "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
+             for i in range(5)] + [_row("H1", "Long put 95, ~45 DTE", delta=-0.4)]
+    for n_open in range(0, 6):
+        book = _book_with([_position(f"X{i}", 1000.0) for i in range(n_open)])
+        candidates, _ = rank(_ac_df("RANGE + E-VOL", plays), DATE, _empty_book(), None)
+        before = [(c.ticker, c.role, c.deploy, c.tier) for c in candidates]
+        apply_position_cap(candidates, book, book_evaluable=True)
+        after = [(c.ticker, c.role, c.deploy, c.tier) for c in candidates]
+        assert [a[:2] + a[3:] for a in after] == [b[:2] + b[3:] for b in before]
+        # Never False -> True, for any book size.
+        assert all(b[2] or not a[2] for a, b in zip(after, before))
+        hedge = [c for c in candidates if c.role == "hedge"]
+        assert len(hedge) == 1 and not hedge[0].cap_held
+
+
+def test_rank_itself_ignores_the_position_cap():
+    # live_select replays rank() with a simulated book of any size. The cap is an
+    # operator ruling on the live card and must never reach that replay.
+    book = _book_with([_position(f"X{i}", 1000.0) for i in range(9)])
+    assert _flags(_five_ranked(book)) == [True, True, True, False, False]
+
+
+def test_render_without_a_cap_prints_nothing_about_it():
+    candidates = _five_ranked()
+    card = render(candidates, [], None, date=DATE, book=_empty_book())
+    assert "Open-position cap" not in card and "HELD BACK" not in card
+
+
+def test_render_shows_the_cap_count_and_the_held_back_picks():
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", -500.0)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True, book_as_of="2026-08-13")
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "2 ticker(s) open in the broker pull of 2026-08-13 — 1 slot(s) free." in card
+    assert "Held back today: T1, T2." in card
+    assert "## Deploy set — 1 of 3" in card
+    assert "### Reserve — 4 NOT for deployment" in card
+    assert card.count("⚠ HELD BACK by the open-position cap") == 2
+    assert "2 of these are HELD BACK" in card
+    assert card.count("[DEPLOY]") == 1
+
+
+def test_render_with_no_free_slot_does_not_say_nothing_survived():
+    book = _book_with([_position(f"X{i}", 1000.0) for i in range(4)])
+    candidates = _five_ranked()
+    cap = apply_position_cap(candidates, book, book_evaluable=True)
+    card = render(candidates, [], None, date=DATE, book=book, cap=cap)
+    assert "## Deploy set — 0 of 3" in card
+    assert "The open-position cap leaves no free slot. 3 candidate(s)" in card
+    assert "No Tier A/B candidates survived" not in card
+    assert "[DEPLOY]" not in card
+
+
+def test_render_says_unknown_when_the_cap_could_not_be_evaluated():
+    cap = PositionCap(MAX_OPEN_POSITIONS, None)
+    card = render(_five_ranked(), [], None, date=DATE, book_evaluable=False, cap=cap)
+    assert "NOT evaluated" in card and "UNKNOWN, not clear" in card
+    assert f"At {MAX_OPEN_POSITIONS} or more, deploy nothing new." in card
+
+
+def test_the_operator_card_states_the_same_cap_as_the_code():
+    from pathlib import Path
+    rules = (Path(__file__).resolve().parents[1] / "docs/deployment-rules.md").read_text()
+    assert f"at most {MAX_OPEN_POSITIONS} open positions" in rules
+
+
+def test_recommend_command_applies_the_cap_to_the_card_and_the_saved_rows(monkeypatch, capsys):
+    from argparse import Namespace
+    from scripts.journal import __main__ as cli
+    from scripts.journal import s07_recwriter
+
+    book = _book_with([_position("AAA", 1000.0), _position("BBB", -500.0)])
+    plays = [_row(f"T{i}", "Bull call spread 100/110, ~50 DTE", score_total=50 - i)
+             for i in range(5)]
+    saved = {}
+    monkeypatch.setattr(cli, "_drive_pull", lambda args: None)
+    monkeypatch.setattr(cli.analysis, "load",
+                        lambda: (_ac_df("RANGE + E-VOL", plays), "test"))
+    monkeypatch.setattr(cli, "_book_context", lambda session: (
+        book, 13000.0, {"evaluable": True, "source": "pull.json",
+                        "as_of": "2026-08-13", "note": ""}))
+    monkeypatch.setattr(cli, "_drive_push", lambda *a, **k: 0)
+
+    def fake_write(candidates, rejected, ctx, **kwargs):
+        saved["deploy"] = [c.deploy for c in candidates if c.role == "deploy"]
+        saved["notes"] = ctx.notes
+        return {"csv_written": 0, "sheets_written": 0, "skipped_duplicate": 0}
+    monkeypatch.setattr(s07_recwriter, "write", fake_write)
+
+    args = Namespace(as_of=DATE, date=None, allow_stale=False, no_llm=True, quiet=False,
+                     no_persist=False, dry_run=True, no_sheets=True)
+    cli.cmd_recommend(args)
+    card = capsys.readouterr().out
+    assert "## Deploy set — 1 of 3" in card and "Held back today: T1, T2." in card
+    assert saved["deploy"] == [True, False, False, False, False]
+    assert "Open-position cap (3)" in saved["notes"] and "T1, T2" in saved["notes"]

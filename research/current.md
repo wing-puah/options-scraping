@@ -229,5 +229,7 @@ the floor around the third quarter of 2028. The read lapses on 2031-12-31.
 
 **Next.** The option-cost registration does not open, because no `CANDIDATE` printed. Step W3 of
 the [2026-12-24 plan](next-steps.md#plan-20261224), `selloff_risk_budget`, failed its power screen
-the same day and is not registered ([item 27](next-steps.md#selloff-risk-budget)). One ruling is
-owed: whether the card caps open positions at three while the stop is $1,000.
+the same day and is not registered ([item 27](next-steps.md#selloff-risk-budget)). The operator
+ruled the same day that the card caps open positions at three while the stop is $1,000
+([rule](../docs/deployment-rules.md#position-cap)). The cap is arithmetic on `ruin_bound`, not a
+tested result.

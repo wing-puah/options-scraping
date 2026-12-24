@@ -601,6 +601,14 @@ def cmd_recommend(args) -> int:
 
     candidates, rejected = rec.rank(ac_df, session, book_risk, net_liq)
 
+    # The open-position cap (deployment-rules.md § Sizing, operator ruling
+    # 2026-12-24). Applied here and not in rank(): the research replay calls
+    # rank() with a simulated book and must not inherit an operator ruling.
+    # Before judge() and the writer, so both see the deploy set as capped.
+    cap = rec.apply_position_cap(candidates, book_risk,
+                                 book_evaluable=prov["evaluable"],
+                                 book_as_of=prov["as_of"])
+
     # §5 exit-by projection, assuming entry at the next session's open (§0).
     # Stamped here — not in rank() — because only this command knows the as-of
     # date; live_select's historical replays therefore never carry one, which
@@ -629,7 +637,7 @@ def cmd_recommend(args) -> int:
                       date=session, source=ac_source, net_liq=net_liq,
                       as_of=as_of, staleness_days=staleness, stale_note=stale_note,
                       book_evaluable=prov["evaluable"], book_note=prov["note"],
-                      book=book_risk, dip=dip)
+                      book=book_risk, dip=dip, cap=cap)
     # PRINT BEFORE PERSISTING. A disk error or a missing credential must never
     # cost you the card on screen — the record is a convenience, the card is the
     # product. Under --quiet there is no screen to lose it to, so the ordering
@@ -647,7 +655,7 @@ def cmd_recommend(args) -> int:
     if args.no_persist:
         return _drive_push(args, session, card_text=card, archives=False)
 
-    notes = " ".join(n for n in (stale_note, prov["note"]) if n)
+    notes = " ".join(n for n in (stale_note, prov["note"], cap.note()) if n)
     ctx = RecContext(
         session_date=session, as_of_date=as_of, staleness_days=staleness,
         analysis_source=ac_source, net_liq=net_liq,

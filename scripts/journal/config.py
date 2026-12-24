@@ -539,7 +539,7 @@ RECOMMENDATION_COLUMNS = [
     # --- what the deterministic ranker decided --------------------------
     "role",                # deploy | hedge | veto | tier_c
     "rank",                # 1-based within role; blank for veto/tier_c
-    "deploy",              # top-DEPLOY_BUDGET flag, role=deploy only
+    "deploy",              # top-DEPLOY_BUDGET flag less the open-position cap, role=deploy only
     "ticker",
     "structure",
     "market_regime",       # the LABEL only; the full cell is a paragraph

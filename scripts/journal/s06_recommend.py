@@ -16,6 +16,12 @@ already cleared:
               questions (see `lib/prompt.py`). Structurally cannot promote, re-tier,
               or resurrect anything — see the module-level note above
               `judge()` for exactly how that is enforced.
+    apply_position_cap()
+              The open-position cap (deployment-rules.md § Sizing). A separate
+              step that `cmd_recommend` alone calls after `rank()`. It can
+              only REMOVE a `deploy` flag. It is not inside `rank()` because
+              the research replay (`lib/live_select.py`) calls `rank()` with
+              a simulated book, and an operator ruling must not move it.
     render()  PART C — a markdown deploy card. Stands on its own with the
               judgment section marked "not run" when `judge()` was never
               called; the AI is an annotation layer, not a dependency.
@@ -49,6 +55,15 @@ log = logging.getLogger(__name__)
 
 # deployment-rules.md §0: "Budget: the analysis emits ~10 plays/day. Deploy 1-3."
 DEPLOY_BUDGET = 3
+
+# deployment-rules.md § Sizing, "Open-position cap". Operator ruling 2026-12-24:
+# at most three open positions while the per-position stop is $1,000. It is
+# arithmetic on `ruin_bound`'s 30% drawdown bound, not a tested result: 30% of a
+# $13,000 account is $3,900, and three positions stopping out together at the
+# $1,160 mean stop loss lose $3,480. The same arithmetic allows seven at a $500
+# maximum loss. Revisit this number when the stop or the account size changes.
+MAX_OPEN_POSITIONS = 3
+POSITION_CAP_RULED = "2026-12-24"
 
 # deployment-rules.md §1.4: bear debit is a hedge, never a selection play. It
 # stays emitted/visible and is eligible for the §4 hedge sleeve, but is NEVER a
@@ -108,6 +123,7 @@ class Candidate:
     headroom_ok: bool | None = None
     headroom_note: str = ""
     deploy: bool = False      # top-DEPLOY_BUDGET flag, role="deploy" only
+    cap_held: bool = False    # apply_position_cap() only: budgeted, then held back
 
     # --- §5 exit-by projection (annotate_exit_by() only; display-only) ----
     # Set by neither rank() nor judge(): `cmd_recommend` stamps these after
@@ -420,6 +436,105 @@ def rank(ac_df: pd.DataFrame, date: str, book: risk_mod.BookRisk,
 
 
 # --------------------------------------------------------------------------
+# The open-position cap (deployment-rules.md § Sizing) — the one book check
+# that changes the deploy set
+# --------------------------------------------------------------------------
+@dataclass(frozen=True)
+class PositionCap:
+    """What `apply_position_cap()` found, for `render()` and the persisted note.
+
+    `open_tickers` is None when no broker pull was available. That is UNKNOWN:
+    the cap was not applied, and the card must say so, never "clear".
+    """
+
+    limit: int
+    open_tickers: tuple[str, ...] | None
+    held_back: tuple[str, ...] = ()
+    book_as_of: str = ""
+
+    @property
+    def evaluated(self) -> bool:
+        return self.open_tickers is not None
+
+    @property
+    def free(self) -> int | None:
+        if self.open_tickers is None:
+            return None
+        return max(0, self.limit - len(self.open_tickers))
+
+    def note(self) -> str:
+        """One sentence for the persisted row's `notes`; blank unless it bound."""
+        if not self.held_back:
+            return ""
+        return (f"Open-position cap ({self.limit}): {len(self.open_tickers or ())} "
+                f"ticker(s) open, held back {', '.join(self.held_back)}.")
+
+
+def apply_position_cap(candidates: list[Candidate], book, *, book_evaluable: bool,
+                       book_as_of: str = "",
+                       limit: int = MAX_OPEN_POSITIONS) -> PositionCap:
+    """Hold back budgeted picks the open book has no slot for.
+
+    The cap counts open TICKERS, not (ticker, expiry) groups. `book.py` splits a
+    diagonal into two groups, and `s03_risk` already rules that the split is
+    presentation and must not change a risk verdict. Unpriced positions count:
+    a position with no delta is still open. Hedges count too; the ruling says
+    open positions, not long ones.
+
+    Every new pick takes one slot, including a pick on a ticker that is already
+    open. A second trade on an open ticker is a second stop.
+
+    ONE-WAY. This only ever sets `deploy` from True to False, in rank order from
+    the bottom of the budgeted set. It never flags a play `deploy`, never
+    re-sorts and never drops a candidate: a held-back pick stays on the card,
+    in the Reserve list, marked. The hedge sleeve is not touched.
+
+    With no broker pull the count is unknown, so nothing is held back and the
+    returned record says the cap was not evaluated.
+    """
+    if not book_evaluable or book is None:
+        return PositionCap(limit, None, (), book_as_of)
+
+    open_tickers = sorted({p.ticker for p in list(book.positions) + list(book.unpriced)})
+    free = max(0, limit - len(open_tickers))
+    held: list[str] = []
+    kept = 0
+    for c in candidates:
+        if c.role != "deploy" or not c.deploy:
+            continue
+        if kept < free:
+            kept += 1
+            continue
+        c.deploy = False
+        c.cap_held = True
+        c.reasons = [r for r in c.reasons if not r.startswith("deploy set (")]
+        c.reasons.append(f"held back by the open-position cap "
+                         f"({len(open_tickers)} ticker(s) open, cap {limit})")
+        held.append(c.ticker)
+    return PositionCap(limit, tuple(open_tickers), tuple(held), book_as_of)
+
+
+def _render_position_cap(cap: PositionCap | None) -> list[str]:
+    if cap is None:
+        return []
+    head = (f"**Open-position cap ({cap.limit} while the stop is $1,000; operator "
+            f"ruling {POSITION_CAP_RULED}, arithmetic not evidence):**")
+    if not cap.evaluated:
+        return [f"{head} NOT evaluated — no broker pull for this session. This is "
+                f"UNKNOWN, not clear. Count the open tickers in IBKR. At {cap.limit} "
+                "or more, deploy nothing new.", ""]
+    n = len(cap.open_tickers)
+    pull = f" in the broker pull of {cap.book_as_of}" if cap.book_as_of else ""
+    out = [f"{head} {n} ticker(s) open{pull} — {cap.free} slot(s) free."]
+    if cap.held_back:
+        out.append(f"> Held back today: {', '.join(cap.held_back)}. They are listed "
+                   "under Reserve. A position closed since the pull frees a slot, so "
+                   "check the count in IBKR before acting.")
+    out.append("")
+    return out
+
+
+# --------------------------------------------------------------------------
 # PART B — the ONE judgment call
 # --------------------------------------------------------------------------
 def _default_invoke(prompt_text: str) -> str:
@@ -659,9 +774,10 @@ def _book_concentration(book, deploy: list[Candidate],
     Every other line on this card judges ONE play. This one judges the pile:
     how many positions are already open, how many point the same way, and how
     many of today's picks land on a ticker that is already on. The deploy
-    budget caps the FLOW (new positions per day); nothing in this pipeline caps
+    budget caps the FLOW (new positions per day). Until 2026-12-24 nothing capped
     the STOCK, and the live record went from 3 open legs to 19 in three months
-    without a single rule firing.
+    without a single rule firing. `apply_position_cap()` now caps it; this
+    census stays advisory and is printed whether or not the cap ran.
 
     ADVISORY, and deliberately so: no concurrency or clustering rule has been
     backtested (`research/pre-registrations/f4_deployment/concurrency_correlation.md` is the
@@ -851,7 +967,8 @@ def _render_reserve_candidate(i: int, c: Candidate) -> str:
     """
     return (f"{i}. **{c.ticker}** — {c.structure} — Tier {c.tier} "
             f"[score_total: {_fmt_score(c.score_total)}]"
-            + ("  ⚠ duplicate exposure" if c.duplicate_exposure else ""))
+            + ("  ⚠ duplicate exposure" if c.duplicate_exposure else "")
+            + ("  ⚠ HELD BACK by the open-position cap" if c.cap_held else ""))
 
 
 def _render_hedge_candidate(i: int, c: Candidate) -> str:
@@ -880,7 +997,8 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
            *, date: str, source: str = "", net_liq: float | None = None,
            as_of: str = "", staleness_days: int | None = None,
            stale_note: str = "", book_evaluable: bool = True,
-           book_note: str = "", book=None, dip: str = "") -> str:
+           book_note: str = "", book=None, dip: str = "",
+           cap: PositionCap | None = None) -> str:
     """Render the full markdown deploy card.
 
     Stands on its own with `judgment=None` (the `--no-llm` path) — the
@@ -898,6 +1016,10 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
     not be checked, because a silently absent exposure read is exactly the
     thing the empty-book warning above exists to prevent. Nothing else on the
     card moves.
+
+    `cap` is what `apply_position_cap()` returned. None (the default, and what
+    `live_select` passes) prints nothing about the cap and leaves the card as it
+    was before the cap existed.
     """
     deploy = [c for c in candidates if c.role == "deploy"]
     hedge = [c for c in candidates if c.role == "hedge"]
@@ -958,6 +1080,7 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
     lines.extend(_render_size_policy(dip))
     lines.extend(_book_concentration(book, deploy, book_evaluable))
     lines.append("")
+    lines.extend(_render_position_cap(cap))
 
     # The budget is a CUT, not a label. `rank()` still returns every survivor
     # (nothing is dropped from the record), but the card renders the budgeted
@@ -971,7 +1094,12 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
     lines.append(f"## Deploy set — {len(budgeted)} of {DEPLOY_BUDGET} (§0 budget: "
                  "1-3/day, Tier A before Tier B)")
     lines.append("")
-    if not budgeted:
+    held = [c for c in deploy if c.cap_held]
+    if not budgeted and held:
+        lines.append(f"_The open-position cap leaves no free slot. {len(held)} "
+                     "candidate(s) cleared §1-§3 and are held back below._")
+        lines.append("")
+    elif not budgeted:
         lines.append("_No Tier A/B candidates survived §1 today._")
     else:
         for i, c in enumerate(budgeted, 1):
@@ -985,6 +1113,11 @@ def render(candidates: list[Candidate], rejected: list[Rejected], judgment: dict
                      "REPLACES a budgeted pick that turns out to be untradeable; "
                      "it is never a fourth position. Taking one as an addition "
                      "puts the day over budget.")
+        if held:
+            lines.append("")
+            lines.append(f"{len(held)} of these are HELD BACK by the open-position "
+                         "cap, not by the budget. Take one only after a position "
+                         "closes and frees a slot.")
         lines.append("")
         for i, c in enumerate(reserve, 1):
             lines.append(_render_reserve_candidate(i, c))

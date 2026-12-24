@@ -119,6 +119,9 @@ Journal / production tier (`scripts/journal/`):
 - Exposure caps bind on a ticker's signed total against live NetLiquidation;
   `s03_risk.py::assess` and `s04b_page.py::_breach_count` are deliberate twins. Change both by hand.
 - ONE model call in the pipeline: `judge()` in `s06_recommend.py`.
+- The open-position cap (`apply_position_cap`, `docs/deployment-rules.md` § Sizing) is called by
+  `cmd_recommend` only and can only remove a `deploy` flag. Never move it into `rank()`:
+  `lib/live_select.py` replays `rank()` with a simulated book.
 - `JOURNAL_DRIVE_FOLDER_ID` is the journal's own private folder, never `GOOGLE_DRIVE_FOLDER_ID`.
   Its archives round-trip (pull before, push after). `--quiet` refuses to run without it.
 

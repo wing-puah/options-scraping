@@ -24,7 +24,7 @@ to the [2026-12-10 plan](#plan-20261210) and replaces none of it.
 | W0 | DONE 2026-12-24 — round 0 passed: the source check, and a power screen that read no outcome | nothing |
 | W1 | DONE 2026-12-24 — [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) prints `UNDERPOWERED`, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)) | nothing |
 | W2 | CLOSED 2026-12-24 — the option-cost registration does not open, because W1 printed no `CANDIDATE` | nothing |
-| W3 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its planted-effect power screen and is not registered ([item 27](#selloff-risk-budget)). A cap of three open positions at the $1,000 stop follows from `ruin_bound` by arithmetic | the operator's ruling on the cap |
+| W3 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its power screen and is not registered ([item 27](#selloff-risk-budget)). The operator adopted a cap of three open positions the same day ([rule](../docs/deployment-rules.md#position-cap)) | nothing |
 
 **What S6 would have stated.** It was dropped at its power screen on 2026-12-24, so nothing here
 is owed. The plan had asked its registration for three things:
@@ -781,9 +781,10 @@ Decisions owed. None of these is a study.
       On $13,000 that is $3,900. If every open position stops at the published mean stop loss of
       $1,160, three positions fit. At a $500 maximum loss, seven fit. No measurement is needed
       for either figure, and none could raise them.
-    - **Owed by the operator.** Whether the card takes a cap of three open positions at the
-      $1,000 stop. `ruin_bound` already printed `NO CELL MEETS THE BOUNDS` at that stop, so a
-      cap is necessary there and not sufficient.
+    - **Ruled 2026-12-24: adopted.** The card holds at most three open positions while the
+      stop is $1,000 ([rule](../docs/deployment-rules.md#position-cap)). It counts open tickers
+      and moves a pick with no free slot to the Reserve list. `ruin_bound` already printed
+      `NO CELL MEETS THE BOUNDS` at that stop, so the cap is necessary there and not sufficient.
     - **Do not propose it again** without a new power argument. A test of nine of nine sectors
       stopping together reached 78% power in the same screen, but only with the calm-state
       correlation assumed known.

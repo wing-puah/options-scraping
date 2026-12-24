@@ -25,6 +25,8 @@ rollback triggers behind them live in
   50-day SMA; the column is on every row and backfilled.
 - Budget: the analysis emits ~10 plays/day. **Deploy 1–3.** Size per
   [§ Sizing](#s2-sizing): heavier, staged in, only for Tier A on a dip date; otherwise $500.
+- **Hold at most 3 open positions** while the stop is $1,000
+  ([§ Sizing](#s2-sizing), open-position cap). With no free slot, deploy nothing.
 - Entry basis: the **next trading day's OPEN**. Same-day fills were never
   modeled and are not covered by any rule here.
 
@@ -103,6 +105,9 @@ Tier membership is **structure × model regime × entry geometry**. Nothing else
 Tie-break **within** a tier: higher `score_total`, a deterministic ordering that
 carries no signal (see §6).
 
+The [open-position cap](#position-cap) can shrink the three to two, one or
+none. Picks it holds back join the Reserve list, marked.
+
 Survivors past the third are printed as a **Reserve** list, one line each. A
 reserve REPLACES a budgeted pick that turns out to be untradeable at order
 entry; it is never a fourth position. Taking one as an addition puts the day
@@ -161,6 +166,40 @@ in-sample cell lost replication on 2026-11-26 (p 0.076).
 
 **Risk:** heavier size on dip days still concentrates size when markets fall.
 The §4 hedge sleeve stays at ≤ ½ a position.
+
+<a id="position-cap"></a>
+
+### Open-position cap (operator ruling 2026-12-24)
+
+**Hold at most 3 open positions while the per-position stop is $1,000.** The card
+counts the open book and holds back any pick it has no slot for.
+
+| Stop per position | Positions that fit a 30% drawdown on $13,000 |
+|---|---|
+| $1,000 (mean loss $1,160) | 3 |
+| $500 maximum loss | 7 |
+
+- **What counts.** Each ticker with an open option position counts once. A
+  diagonal is one position, not two. Hedges and unpriced positions count.
+- **A new pick takes one slot**, even on a ticker that is already open. A second
+  trade on an open ticker is a second stop.
+- **Held-back picks stay visible.** They move to the Reserve list, marked. Take
+  one only after a position closes and frees a slot.
+- **The count is as old as the broker pull.** The card prints the pull's date.
+  Check the count in IBKR before acting.
+- **No broker pull:** the card says the cap was not evaluated. Count by hand.
+- The §4 hedge sleeve is not held back. It is optional and half-size.
+
+**Arithmetic, not evidence.** `ruin_bound` bounds the 95th-percentile drawdown at
+30%. On a $13,000 account that is $3,900. Three positions stopping out together
+lose $3,480 at the $1,160 mean stop loss; a fourth passes the bound. The study
+that would have tested the cap, `selloff_risk_budget`, failed its power screen
+and was never registered ([`research/next-steps.md`](../research/next-steps.md),
+item 27). Recompute the cap when the stop or the account size changes.
+
+**Necessary, not shown sufficient.** `ruin_bound` found no cell inside its bounds
+at a $1,000 stop. The cap removes the worst joint loss; it does not put the
+$1,000 stop inside those bounds.
 
 The card shows the size class per candidate. It is an annotation: it never
 re-sorts, drops or re-tiers a play. It is not stored in the Recommendations tab.
