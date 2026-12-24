@@ -1,12 +1,12 @@
 ## position_cap_replay — does the three-position cap keep a $13,000 account inside the ruin bounds?
 
 <!-- outcome:start -->
-> Latest outcome: not yet run.
+> Latest outcome: `C3 ($13,000, $1,000 budget and stop, at most 3 open, one per ticker): >>> DOES NOT MEET THE BOUNDS <<<` and `>>> DRAWDOWN READING: RELIABLE; B2 not calibrated; B5 not calibrated <<<` — era v4, signal dates 2024-01-10 to 2026-08-11, first graded run 2026-12-24 from a clean tree at `95e180b`. `failing clauses: B1, B2, B3, B4, B5`, at every readable block length on both populations. Nothing ships; the card and the cap are unchanged.
 <!-- outcome:end -->
 
 _Registered 2026-12-24._
 
-**STATUS: REGISTERED 2026-12-24, accepted by default on the drafter's defaults; NOT YET RUN.** The
+**STATUS: REGISTERED 2026-12-24, accepted by default on the drafter's defaults; RUN 2026-12-24.** The
 operator asked for this replay on 2026-12-24 and approved one exception for it (see
 [Plan-time observations](#plan-time-observations-disclosed)).
 

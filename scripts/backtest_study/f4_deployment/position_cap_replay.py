@@ -905,6 +905,7 @@ def main(argv=None) -> int:  # noqa: C901 — one linear report, gate by gate
     g_out = {(pop, L): out[(pop, L, GRADED.label)] for pop in POPS for L in Ls}
     graded = decide(g_out, readable, Ls, L_primary, cal["false_fail"], cal["false_pass"])
     flags, fails = graded["flags"], graded["fails"]
+    print("  ok = the clause holds; -- = it fails.")
     print(f"  {'population':<10} {'L':>4}  " + "  ".join(CLAUSES))
     for pop in POPS:
         for L in Ls:

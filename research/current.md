@@ -42,6 +42,9 @@ archived entry links to its new home there. Studies and their last verdicts are 
 
 ---
 
+**2026-12-24: `position_cap_replay` prints `DOES NOT MEET THE BOUNDS`; three open positions at a $1,000 stop do not keep a $13,000 account inside the risk limits, and the card is unchanged**
+([entry](#2026-12-24--position_cap_replay-the-three-position-cap-is-not-enough-at-a-1000-stop)).
+
 ## 2026-12-10 — calendar_drift: neither calendar window still pays on SPY
 
 Neither the pre-FOMC day nor the turn of the month beat SPY's other days after
@@ -233,3 +236,73 @@ the same day and is not registered ([item 27](next-steps.md#selloff-risk-budget)
 ruled the same day that the card caps open positions at three while the stop is $1,000
 ([rule](../docs/deployment-rules.md#position-cap)). The cap is arithmetic on `ruin_bound`, not a
 tested result.
+
+## 2026-12-24 — position_cap_replay: the three-position cap is not enough at a $1,000 stop
+
+**Conclusion.** The cap of three open positions does not keep a $13,000 account inside the five
+risk limits at a $1,000 budget and stop. `position_cap_replay` prints `DOES NOT MEET THE BOUNDS`,
+and all five limits fail. The cap cuts the risk a great deal, and it is still not enough alone.
+
+_Era v4 · signal dates 2024-01-10 to 2026-08-11 · first graded run 2026-12-24 from a clean tree at
+`95e180b` · report: `backtests/study_output/position_cap_replay-latest.txt` · recorded in
+[study-results](study-results/f4_deployment/position_cap_replay.md) ·
+[pre-registration](pre-registrations/f4_deployment/position_cap_replay.md)._
+
+**In production.** Nothing changes. The [cap](../docs/deployment-rules.md#position-cap) stays at
+three. The card already calls it "necessary, not shown sufficient", and this run agrees. A smaller
+stop, a refusal of oversized contracts or a lower cap is each a separate operator ruling.
+
+**Evidence.** The graded line `C3` is the cap as the card applies it: at most three open, one per
+ticker, the day's first three picks, one contract taken even when its max loss is over $1,000.
+The history was reshuffled 5,000 times in blocks of 80 sessions.
+
+| Limit | Bound | PRIMARY | SECONDARY |
+|---|---|---|---|
+| B1: chance the account halves | at most 1% | 4.6% | 9.7% |
+| B2: the same after a 10% gap | at most 5% | 7.9% | 17.0% |
+| B3: drawdown in 1 path of 20 | at most 30% | 67.0% | 82.3% |
+| B4: drawdown in 1 path of 100 | at most 45% | 88.3% | 101.6% |
+| B5: every open position at max loss | at most 60% of equity | 80.0% | 90.1% |
+
+- **The history in its real order already breaks the 30% line.** The capped account's marked
+  drawdown was 35.7% on PRIMARY and 36.2% on SECONDARY. It still ended ahead on both, by
+  $13,298 and by $9,960.
+- **The failure is not a close call.** Every limit fails on both date sets, at blocks of 80 and of
+  40 sessions.
+- **The test can be trusted to fail.** On simulated books with a safe true drawdown it failed
+  wrongly 15.0% of the time. The limit for that rate was 20%. The report's second line reads
+  `DRAWDOWN READING: RELIABLE; B2 not calibrated; B5 not calibrated`.
+- **A pass would not have been trusted.** The same test passed a breaching simulated book 34.0%
+  of the time.
+
+**Printed only, never graded.** The same reshuffles at blocks of 80. No line here may be adopted
+on this print.
+
+| Line | Chance of halving, PRIMARY / SECONDARY | Drawdown in 1 path of 20 | Median dollars |
+|---|---|---|---|
+| `NOCAP`, the first three picks a day with no cap | 25.7% / 38.8% | 233.0% / 301.6% | $30,454 / $24,544 |
+| `C3`, the cap as ruled | 4.6% / 9.7% | 67.0% / 82.3% | $9,460 / $6,768 |
+| `C2`, a cap of two | 1.9% / 6.7% | 52.5% / 71.9% | $6,807 / $4,330 |
+| `C1`, a cap of one | 0.2% / 1.4% | 37.0% / 50.5% | $3,807 / $2,282 |
+| `C3-TIGHT`, the cap plus refusing contracts over $1,000 | 0.5% / 1.1% | 38.4% / 44.8% | $3,379 / $2,482 |
+
+- **The cap does most of the work.** Without it the account halves on a quarter to two fifths of
+  paths. No difference between lines was tested.
+- **No printed line meets the 30% line either.** `C3-TIGHT` and `C1` come closest, at 37% to 50%.
+- **Refusing oversized contracts matters about as much as the cap's size.** `C3-TIGHT` reads close
+  to a cap of one, with twice the positions. It also applies the two delta caps as refusals.
+
+**Caveats.**
+
+- A reshuffle recombines one history. It cannot show a market this history did not hold.
+- The sample stops at 2026-08-11, because later eligible plays are still open. The sell-off of
+  late 2026 is not in it.
+- The replay's book holds card picks only. It has no hedge and no hand-opened trade.
+- The edge test A1 is not met on the capped line (meanR +0.308, CI [-0.027, +0.576] on PRIMARY).
+  The median dollars above are not evidence of an edge.
+- The calibration describes simulated books whose stops cluster less than a real sell-off might.
+- `NOCAP` opens a few more positions net of cost than in the gross identity check: 427 against
+  425 on SECONDARY. That line is short of cash, so a cost changes which picks fit. The capped
+  lines open the same positions on both bases.
+- This was a one-off fourth arm on this era, by operator ruling. About 100 configurations have now
+  read this history.

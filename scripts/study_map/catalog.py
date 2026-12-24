@@ -1513,7 +1513,15 @@ STUDIES: dict[str, Study] = {
                  "Replayed as the card applies it, on a $13,000 account with a $1,000 budget "
                  "and stop, does that account stay inside ruin_bound's five risk limits, on "
                  "signal dates before 2026-08-12?",
-        verdict="REGISTERED, not yet run. Nothing ships.",
+        verdict="Registered 2026-12-24. First graded run 2026-12-24 (v4, exports 2026-12-10, "
+                "5,000 paths, clean tree at `95e180b`): `C3 ($13,000, $1,000 budget and stop, at "
+                "most 3 open, one per ticker): >>> DOES NOT MEET THE BOUNDS <<<` and `>>> DRAWDOWN "
+                "READING: RELIABLE; B2 not calibrated; B5 not calibrated <<<`. The report prints "
+                "`failing clauses: B1, B2, B3, B4, B5`. At blocks of 80 sessions the chance of "
+                "halving is 4.6% on PRIMARY and 9.7% on SECONDARY, and the p95 marked drawdown is "
+                "67.0% and 82.3%. Calibration: `false-fail 15.0% (95% interval 11% to 21%); "
+                "false-pass 34.0% (95% interval 28% to 41%)`. A reading only; the card and the "
+                "cap are unchanged.",
     ),
     "pbo_ledger": Study(
         family="deployment", state="reference",
