@@ -35,6 +35,20 @@ Entry decisions read only static per-candidate fields (reserved, delta-notional,
 the cap and floor flags) and the marks of positions already held through the
 previous close. `ruin_bound`'s R4 truncation check scrambles every outcome
 after a cut session and requires every decision up to it to be unchanged.
+
+--- The open-position cap (added 2026-12-24 for `position_cap_replay`) -------
+Three `WalkCfg` fields, all OFF by default, so every `ruin_bound` walk is
+unchanged: `card_cut` (only the session's first `max_per_day` picks are card
+picks, and nothing below them is ever promoted), `one_per_ticker` and
+`max_open`. With them on, step 1 above first asks the CARD, as
+`scripts/journal/s06_recommend.py::apply_position_cap` does: a pick whose
+ticker is open, or was kept above it that session, is held back and takes no
+slot; any other pick is kept while the picks kept that session number fewer
+than `max_open` minus the positions open at the start of the session. Only a
+kept pick then meets the account, and a kept pick the account refuses still
+holds its slot and its ticker for that session. A position entered at `t`
+with exit offset `k` is open for the entries of sessions `t + 1 .. t + k` and
+gone at `t + k + 1`, the same clock the reserve is released on.
 """
 from __future__ import annotations
 
@@ -76,6 +90,7 @@ class Table:
     marks: np.ndarray           # [C + 1, W] float
     capital: float
     max_per_day: int
+    ticker: np.ndarray | None = None    # [C] int ticker id; the cap fields need it
 
     @property
     def n_cand(self) -> int:
@@ -98,10 +113,16 @@ class WalkCfg:
     c: float = 0.05
     b: int = 5
     ruin_frac: float = 0.50
+    # The open-position cap. All off by default; see the module docstring.
+    card_cut: bool = False
+    one_per_ticker: bool = False
+    max_open: int | None = None
 
     def __post_init__(self):
         if self.guard not in GUARDS:
             raise ValueError(f"guard must be one of {GUARDS}, got {self.guard!r}")
+        if self.max_open is not None and self.max_open < 0:
+            raise ValueError(f"max_open must be >= 0, got {self.max_open!r}")
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -168,6 +189,9 @@ class Result:
     decisions: list = field(default_factory=list)   # (path, t, cand) if recorded
     equity: np.ndarray | None = None                # [H] marked, path 0, if recorded
     reserved: np.ndarray | None = None              # [H] after entries, path 0, if recorded
+    peak_open: np.ndarray | None = None             # most positions open at once, per path
+    dup_ticker: int = 0                             # opens on a ticker already open
+    card_kept: list = field(default_factory=list)   # (path, t, cand) the card kept, if recorded
 
 
 def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
@@ -215,6 +239,25 @@ def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
     x_net = np.zeros((P, T))        # scheduled delta-notional off
     shock_loss = np.zeros(P)        # what the shock takes, at the shock session
 
+    # The open-position cap (off unless a cap field is set).
+    card = cfg.card_cut
+    per_tk = cfg.one_per_ticker
+    capped = cfg.max_open is not None
+    track = card or per_tk or capped
+    K_eff = min(K, tab.max_per_day) if card else K
+    if per_tk:
+        if tab.ticker is None:
+            raise ValueError("one_per_ticker needs Table.ticker")
+        tk_c = np.append(tab.ticker, 0).astype(np.int64)
+        n_tk = int(tk_c.max()) + 1
+        tk_until = np.full((P, n_tk), -1, dtype=np.int64)   # last session it is open
+        tk_card = np.full((P, n_tk), -1, dtype=np.int64)    # last session a card kept it
+    x_open = np.zeros((P, T), dtype=np.int64) if track else None
+    n_open = np.zeros(P, dtype=np.int64)
+    max_open_seen = np.zeros(P, dtype=np.int64)
+    dup_ticker = 0
+    card_kept: list = []
+
     cash = np.full(P, cap)
     resv = np.zeros(P)
     realized = np.zeros(P)
@@ -249,15 +292,33 @@ def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
         elif cfg.guard == "C":
             allowed &= t >= pause_until
         n_today = np.zeros(P, dtype=np.int64)
+        n_open0 = n_open.copy()         # the book the card reads
+        n_kept = np.zeros(P, dtype=np.int64)
 
         # 1. entries — only the paths whose source session lists a j-th pick
         cand_t = tab.cand[src]
-        for j in range(K):
+        for j in range(K_eff):
             rows = np.nonzero(cand_t[:, j] >= 0)[0]
             if rows.size == 0:
                 break
             cc = cand_t[rows, j]
-            act = allowed[rows] & (n_today[rows] < tab.max_per_day)
+            if card:
+                act = allowed[rows].copy()
+            else:
+                act = allowed[rows] & (n_today[rows] < tab.max_per_day)
+            if per_tk or capped:
+                # The card decides first, on the book as the session opened.
+                if per_tk:
+                    tk = tk_c[cc]
+                    act &= ~((tk_until[rows, tk] >= t) | (tk_card[rows, tk] == t))
+                if capped:
+                    act &= n_kept[rows] < cfg.max_open - n_open0[rows]
+                n_kept[rows] += act
+                if per_tk:
+                    tk_card[rows[act], tk[act]] = t
+                if record:
+                    card_kept.extend((int(p), t, int(c))
+                                     for p, c in zip(rows[act], cc[act]))
             uns = act & uns_c[cc]
             n_today[rows] += uns
             act &= ~uns
@@ -293,11 +354,20 @@ def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
             net_open[rows] += dr
             n_today[rows] += 1
             taken[rows] += 1
+            if track:
+                x_open[rows, ex] -= 1
+                n_open[rows] += 1
+            if per_tk:
+                tr = tk_c[cr]
+                dup_ticker += int((tk_until[rows, tr] >= t).sum())
+                tk_until[rows, tr] = ex
             if record:
                 decisions.extend((int(p), t, int(c)) for p, c in zip(rows, cr))
 
         if record:
             resv_rec[t] = resv[0]
+        if track:
+            max_open_seen = np.maximum(max_open_seen, n_open)
         upd = resv > max_resv + EPS
         max_resv = np.where(upd, resv, max_resv)
         peak_resv_t = np.where(upd, t, peak_resv_t)
@@ -336,6 +406,8 @@ def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
         resv += rel
         realized += bk
         net_open += x_net[:, t]
+        if track:
+            n_open += x_open[:, t]
 
         er = cap + realized
         rpeak = np.maximum(rpeak, er)
@@ -349,7 +421,9 @@ def walk(tab: Table, paths: np.ndarray, cfg: WalkCfg, overlay: str = "O0",
                   eq_shock=eq_shock,
                   peak_resv_t=np.where(max_resv > 0, peak_resv_t, -1),
                   resv_over_mtm=over, ledger_err=ledger_err, neg_cash=neg_cash,
-                  decisions=decisions, equity=eq_rec, reserved=resv_rec)
+                  decisions=decisions, equity=eq_rec, reserved=resv_rec,
+                  peak_open=max_open_seen if track else None, dup_ticker=dup_ticker,
+                  card_kept=card_kept)
 
 
 def _shock(m, book, res, dn, k, o_s, offs, overlay, g, shock_loss, rows, raw):
@@ -412,7 +486,9 @@ def summarize(res: Result, guard: str) -> dict:
         o2_99=_pct(res.o2_loss, 99),
         n_shocked=int(np.isfinite(res.o2_loss).sum()),
         over_share=float((res.resv_over_mtm > 0).mean()) if n else float("nan"),
-        ledger_err=res.ledger_err, neg_cash=res.neg_cash)
+        ledger_err=res.ledger_err, neg_cash=res.neg_cash,
+        peak_open=(int(res.peak_open.max()) if res.peak_open is not None and n else None),
+        dup_ticker=res.dup_ticker)
 
 
 def resample_paths(tab: Table, L: float, n_paths: int, seed: int, key: tuple,
