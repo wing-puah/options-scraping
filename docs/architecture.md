@@ -1754,6 +1754,9 @@ position full-width beneath. A Recent recommendations panel follows. It shows th
 `recwriter.recent_rows()`. They are filtered to `session_date <=` the page's own session, so a
 rebuilt historical page never shows a recommendation that did not exist yet.
 
+"Current" is judged per play, not per ticker. Two plays on one ticker and structure share a
+generation counter, so the read-back also keys on the play text and shows both.
+
 That panel is DELIBERATELY OUTSIDE the reconciled set `compute_figures()`/`reconcile()` cover.
 It reads back a different artefact (`journal/recommendations.csv`) answering a different
 question, and has no counterpart in the markdown report. It is rendered only after the

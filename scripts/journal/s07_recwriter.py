@@ -62,6 +62,14 @@ log = logging.getLogger(__name__)
 # The grouping a `generation` counts within: the same play, recommended again.
 _GEN_KEY = ("session_date", "role", "ticker", "structure")
 
+# What the page collapses on. `_GEN_KEY` alone is too coarse to read back by:
+# a card can carry two different plays on one ticker and structure, and they
+# share that key. The play text tells them apart and is the same on every
+# re-run, because an analysis is written once per date. `rank` would not do:
+# it moves between re-runs, which would show a withdrawn DEPLOY beside the row
+# that replaced it.
+_PAGE_KEY = _GEN_KEY + ("play",)
+
 
 # --------------------------------------------------------------------------
 # Row building
@@ -336,6 +344,16 @@ def recent_rows(rows: list[dict], *, on_or_before: str | None = None,
 
     Within a session only the CURRENT generation of each play survives, so a
     session re-run does not show the same play three times.
+
+    TWO PLAYS CAN SHARE `_GEN_KEY`. `generation` counts within (session, role,
+    ticker, structure), so two picks on one ticker and structure are numbered
+    n and n+1 by ONE card. Collapsing on that key kept only the later row. Since
+    the open-position cap (2026-12-24) the later row is the held-back one, so
+    the page hid the pick the card deployed. The collapse is therefore on
+    `_PAGE_KEY`, which adds the play text.
+
+    Two rows with the SAME play text written by ONE run are still two rows of
+    one card (`generated_at_utc` is stamped once per run), so both are kept.
     """
     rows = [r for r in rows if r.get("session_date")]
     if on_or_before:
@@ -348,12 +366,20 @@ def recent_rows(rows: list[dict], *, on_or_before: str | None = None,
 
     current: dict[tuple, dict] = {}
     for r in rows:
-        key = tuple(str(r.get(k, "")) for k in _GEN_KEY)
+        key = tuple(str(r.get(k, "")) for k in _PAGE_KEY)
         prev = current.get(key)
         if prev is None or _as_int(r.get("generation")) >= _as_int(prev.get("generation")):
             current[key] = r
 
-    return sorted(current.values(),
+    # The current row of each play, plus any twin the same run wrote beside it.
+    kept = []
+    for r in rows:
+        latest = current[tuple(str(r.get(k, "")) for k in _PAGE_KEY)]
+        stamp = str(r.get("generated_at_utc") or "")
+        if r is latest or (stamp and stamp == str(latest.get("generated_at_utc") or "")):
+            kept.append(r)
+
+    return sorted(kept,
                   key=lambda r: (r["session_date"], r.get("role", ""),
                                  _as_int(r.get("rank"))),
                   reverse=False)

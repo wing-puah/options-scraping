@@ -429,6 +429,63 @@ def test_recent_rows_keeps_only_the_current_generation():
     assert [r["generation"] for r in out] == ["2"]
 
 
+def _play_row(ticker, generation, play, deploy, stamp, rank="1"):
+    return {**_row("2026-08-12", ticker, generation, rank=rank), "play": play,
+            "deploy": deploy, "generated_at_utc": stamp}
+
+
+def test_recent_rows_keeps_two_plays_that_share_a_ticker_and_structure():
+    """One card, two picks on one ticker and structure: `generation` numbers them
+    1 and 2. The page must show both, not only the later (held-back) one."""
+    rows = [_play_row("NEW", "1", "Bull call 100/110", "True", "t1", rank="1"),
+            _play_row("NEW", "2", "Bull call 120/130", "False", "t1", rank="2")]
+    out = rw.recent_rows(rows, on_or_before="2026-08-14")
+    assert [(r["play"], r["deploy"]) for r in out] == [
+        ("Bull call 100/110", "True"), ("Bull call 120/130", "False")]
+
+
+def test_recent_rows_keeps_the_deployed_play_when_a_rerun_changes_only_its_twin():
+    """Run 1 writes both plays. Run 2 changes only the second, so the first is
+    skipped as a duplicate and keeps its old stamp. It is still current."""
+    rows = [_play_row("NEW", "1", "Bull call 100/110", "True", "t1", rank="1"),
+            _play_row("NEW", "2", "Bull call 120/130", "True", "t1", rank="2"),
+            _play_row("NEW", "3", "Bull call 120/130", "False", "t2", rank="2")]
+    out = rw.recent_rows(rows, on_or_before="2026-08-14")
+    assert [(r["play"], r["deploy"], r["generation"]) for r in out] == [
+        ("Bull call 100/110", "True", "1"), ("Bull call 120/130", "False", "3")]
+
+
+def test_recent_rows_still_drops_a_withdrawn_deploy_of_the_same_play():
+    """07:00 says DEPLOY, 15:00 says RESERVE, for ONE play. Only the later row
+    is current, even though its rank moved. A stale DEPLOY must not come back."""
+    rows = [_play_row("AAA", "1", "Bull call 100/110", "True", "t1", rank="1"),
+            _play_row("AAA", "2", "Bull call 100/110", "False", "t2", rank="4")]
+    out = rw.recent_rows(rows, on_or_before="2026-08-14")
+    assert [(r["deploy"], r["generation"]) for r in out] == [("False", "2")]
+
+
+def test_recent_rows_keeps_same_text_twins_written_by_one_run():
+    rows = [_play_row("NEW", "1", "Bull call 100/110", "True", "t1", rank="1"),
+            _play_row("NEW", "2", "Bull call 100/110", "False", "t1", rank="2")]
+    out = rw.recent_rows(rows, on_or_before="2026-08-14")
+    assert [r["deploy"] for r in out] == ["True", "False"]
+
+
+def test_recent_rows_without_a_run_stamp_never_pairs_rows_as_twins():
+    rows = [_play_row("AAA", "1", "p", "True", ""), _play_row("AAA", "2", "p", "False", "")]
+    out = rw.recent_rows(rows, on_or_before="2026-08-14")
+    assert [r["generation"] for r in out] == ["2"]
+
+
+def test_a_card_with_two_picks_on_one_ticker_reads_back_with_the_deployed_one(tmp_path):
+    p = tmp_path / "rec.csv"
+    first, second = _cand("NEW"), _cand("NEW", deploy=False)
+    second.play = first.play + " (second strikes)"
+    _write([first, second], [], _ctx(), p)
+    out = rw.recent_rows(rw.read_csv_rows(p), on_or_before=AS_OF)
+    assert sorted(str(r["deploy"]) for r in out if r["ticker"] == "NEW") == ["False", "True"]
+
+
 def test_recent_rows_limits_to_the_requested_session_count():
     rows = [_row(d, "AAA", "1") for d in
             ("2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13")]
