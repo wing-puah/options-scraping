@@ -22,7 +22,7 @@ to the [2026-12-10 plan](#plan-20261210) and replaces none of it.
 | Step | What | Waits on |
 |---|---|---|
 | W0 | DONE 2026-12-24 — round 0 passed: the source check, and a power screen that read no outcome | nothing |
-| W1 | DONE 2026-12-24 — [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) prints `UNDERPOWERED`, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)) | nothing |
+| W1 | DONE 2026-12-24 — [`weak_close_reversal`](pre-registrations/f1_selection/signal/weak_close_reversal.md) prints `UNDERPOWERED`, forward `STILL-OPEN`; recorded and graded ([entry](archive/30-focus-structures-and-weak-close-reversal.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)) | nothing |
 | W2 | CLOSED 2026-12-24 — the option-cost registration does not open, because W1 printed no `CANDIDATE` | nothing |
 | W3 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its power screen and is not registered ([item 27](#selloff-risk-budget)). The operator adopted a cap of three open positions the same day ([rule](../docs/deployment-rules.md#position-cap)) | nothing |
 | W4 | DONE 2026-12-24 — [`position_cap_replay`](pre-registrations/f4_deployment/position_cap_replay.md) prints `DOES NOT MEET THE BOUNDS`: the cap of three is not enough at a $1,000 stop on $13,000 ([entry](current.md#2026-12-24--position_cap_replay-the-three-position-cap-is-not-enough-at-a-1000-stop)). The operator ruled the same day: no card change | nothing |
@@ -827,6 +827,24 @@ Decisions owed. None of these is a study.
     - **ANT** joins the forward print from its 60th session. It is never pooled with the five.
     - **The daily market briefing page** for the focus names is built (2026-12-23): `make briefing`.
       It is context only and grades nothing.
+
+<a id="suite-20261226"></a>
+30. **OPEN 2026-12-26 — the suite re-run leaves three rulings and four defects.** The record
+    is in
+    [`current.md`](current.md#2026-12-26--suite-re-run-on-the-exports-to-2026-12-24-one-forward-read-fires-and-does-not-confirm).
+    Nothing ships and the card is unchanged.
+    - **Staged dip-date size.** `regime_map`'s forward read on Tier A, falling-market dates,
+      printed `NOT-CONFIRMED`. The card still stages dip-date size (ruling of 2026-11-26).
+      Current default: leave it. Recommended: the operator decides whether it stays.
+    - **`ticker_pattern` step 3.** A later look printed `TICKER-EFFECT` with no name flagged.
+      The read of record is the 2026-10-26 `NULL`, which closed step 3. Current default: the
+      "to be tested" line is not filed. Recommended: keep it closed, since this is a repeat
+      look on the same hypothesis.
+    - **The GN3 scope** in [§2.40](#s2-40). Until it is ruled, `narrow_to_fit` exits non-zero.
+    - **The four defects** are [§2.37](#s2-37) to [§2.40](#s2-40). Each fix changes stored rows
+      or a registered gate.
+    - **Leg fetches not run:** `mechanical_benchmark`, `spy_benchmark`, the rest of
+      `mechanical_baseline`, and the lagging AMZN and AMD legs in [§2.39](#s2-39).
 
 <a id="s0c"></a>
 ## 0c. Study suite — historical, resolved 2026-08-14
@@ -2362,7 +2380,9 @@ The gate failed on the 2026-12-25 suite run and again after the re-price, on fiv
 - **This needs a ruling.** The registration says "daily marks" with no limit, so the change is
   a dated `Resolved at build` note in
   [`narrow_to_fit.md`](pre-registrations/f4_deployment/narrow_to_fit.md), not a silent edit.
-- Until then `narrow_to_fit` exits non-zero and its report is not promoted.
+- Until then `narrow_to_fit` exits non-zero. A failed run deletes `narrow_to_fit-latest.txt`,
+  so the dashboard shows the study as never run. The 2026-11-28 report is kept in
+  `backtests/run_logs/suite-20261225/before/`.
 
 ## 3. Standing rules — settled, do not re-open
 

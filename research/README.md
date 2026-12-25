@@ -33,7 +33,7 @@ produced it lives in `scripts/backtest_study/`. The rules it produced live in
 | [`pre-registrations/`](pre-registrations/) | One file per study: the plan written before the run. Foldered `f1_selection/` to `f5_hedging/`. | agent, then frozen |
 | [`study-results/`](study-results/) | One append-only file per study: what it last printed, per export era, quoted verbatim. | `make study-review` |
 | [`lessons.md`](lessons.md) | The core-lesson register: one line per lesson, citing the volume that learned it. Rewritten whole whenever the dream is run (`../DREAM.md`; by hand since 2026-12-08), never appended; proposals for other files land in `../dreams/`. | dream |
-| [`archive/`](archive/) | The tuning log by period, 19 volumes. Old entries move here when `current.md` passes about 400 lines. | agent, status lines only |
+| [`archive/`](archive/) | The tuning log by period, 31 volumes (00 to 30). Old entries move here when `current.md` passes about 400 lines. | agent, status lines only |
 
 An agent writes everything in this folder, under
 [`writing-guide.md`](writing-guide.md); the operator directs and corrects it.
@@ -48,7 +48,7 @@ When the two disagree, the log wins.
 
 Every archive volume carries a status line, and that line is the only thing in
 `archive/` meant to change. [`archive/README.md`](archive/README.md) states the
-rule, indexes the 19 volumes, and holds the full section index of what is in
+rule, indexes the 31 volumes, and holds the full section index of what is in
 each one.
 
 ## Running a study

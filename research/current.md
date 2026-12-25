@@ -38,7 +38,7 @@ archived entry links to its new home there. Studies and their last verdicts are 
 [study map](study-map.md); the open queue is [`next-steps.md`](next-steps.md) §2.
 
 **2026-12-24: `weak_close_reversal` prints `UNDERPOWERED`; the bounce after a weak close is smaller since its 2013 publication and is not shown, and its forward read is `STILL-OPEN`**
-([entry](#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)).
+([entry](archive/30-focus-structures-and-weak-close-reversal.md#2026-12-24--weak_close_reversal-the-weak-close-bounce-is-smaller-since-publication-and-not-shown)).
 
 ---
 
@@ -48,137 +48,8 @@ archived entry links to its new home there. Studies and their last verdicts are 
 **2026-12-25: `selloff_put_diagonal` is built again and still prints `NO-EDGE (PROVISIONAL)`; the seven calm weeks left out by the freeze agree in sign**
 ([entry](#2026-12-25--selloff_put_diagonal-re-built-the-left-out-calm-weeks-agree)).
 
-## 2026-12-23 — focus_structures: no option structure beats shares on the five focus names
-
-**Conclusion.** On NVDA, GOOGL, SMH, TSM and GLD, none of six weekly option
-structures beat shares matched to its delta. The structures that made money made
-it from the names rising. Nothing ships, and the forward read stays open.
-
-The study is [`focus_structures`](pre-registrations/f3_structure/focus_structures.md),
-registered 2026-12-23. Signal weeks run from 2024-01-08 to 2026-09-22. R is net
-dollars over $1,000. Hedged R is the trade less its delta-matched shares.
-
-| Arm | Trades | Hedged R | CI95 | MDE | Raw R | Verdict |
-|---|---|---|---|---|---|---|
-| A, bull call spread | 610 | -0.004 | [-0.033, +0.026] | 0.054 | +0.137 | `NULL` |
-| B, bull put spread, sold | 617 | -0.002 | [-0.008, +0.004] | 0.011 | +0.050 | `NULL` |
-| C, PMCC | 447 | +0.036 | [-0.009, +0.081] | 0.080 | +0.320 | `NULL` |
-| D, bear put spread | 590 | -0.006 | [-0.028, +0.016] | 0.040 | -0.127 | `NULL` |
-| E, long call + bear put spread | 589 | +0.012 | [-0.069, +0.093] | 0.145 | +0.173 | `UNDERPOWERED` |
-| F, long put + bull call spread | 585 | +0.036 | [-0.070, +0.143] | 0.192 | -0.067 | `UNDERPOWERED` |
-
-PBO is 0.410. Every Holm p is 0.66 or higher.
-
-**Direction, on shares from 2000-06 to 2026-09.** The rule is long above the
-50-day average and short below it.
-
-- **Switching** (`T1`) returned -2.1% a year against a constant position, CI95
-  [-13.3%, +9.0%].
-- **The short side alone** (`T2`) returned -9.0% a year, CI95 [-17.4%, -0.7%]. It
-  lost on all five names. Holm p is 0.068.
-- Both print `UNDERPOWERED-BY-DESIGN`. The names were picked after they rose,
-  which counts against any short.
-
-**What the exits did.** The bull call spread's average best excursion was about
-+0.44 R, and its raw result was +0.137 R. The bear put spread closed at its stop on
-302 of 590 trades.
-
-**Caveats.**
-
-- **The PMCC sample is thin.** 221 of 668 entries had no usable quote, because the
-  long call's closing quote was too wide. Its open risk also peaked at $160,272,
-  against a $13,000 account.
-- **The sold put spread cannot be a candidate in this window.** Its skew
-  calibration fails: 0.093 against a limit of 0.035.
-- **The window mostly rose.** Raw R says little about a flat or falling market.
-- **"Naked" was read as a bought option.** Selling a naked option is not tested.
-- NVDA, SMH and TSM move together, so five names are fewer than five bets.
-
-**Grading.** Two graders and a validator matched every printed number. They
-noted that the first report hid the signal-week count and the `GS` check. The
-report now prints both. Every arm covers at least 134 weeks, against a floor of
-80. No strike moved in the `GS` check. No other number changed.
-
-**Checks.** An independent agent rebuilt one trade per arm from the registration
-and the raw quotes. Legs, exits, raw and hedged P&L all matched. Three rulings
-went into the registration before any Part 2 outcome: strike rounding, the June
-2027 expiry and three strikes that never quoted.
-
-**Next.** One forward read covers the first 52 signal weeks from 2026-12-28.
-Listed in the [forward-reads table](pre-registrations/README.md#open-forward-reads).
-
-## 2026-12-24 — weak_close_reversal: the weak-close bounce is smaller since publication and not shown
-
-**Conclusion.** After SPY, QQQ or IWM closes in the bottom fifth of its day's range, the next
-session's extra return is not shown since 2013. The estimate is positive and its interval spans
-zero. `weak_close_reversal` prints `UNDERPOWERED`, and nothing ships.
-
-_Era none (daily market bars only) · signal sessions 2013-05-13 to 2026-12-22 · first graded
-run 2026-12-24 from a clean tree at `b3cac1f` · report:
-`backtests/study_output/weak_close_reversal-latest.txt` · recorded in
-[study-results](study-results/f1_selection/signal/weak_close_reversal.md) ·
-[pre-registration](pre-registrations/f1_selection/signal/weak_close_reversal.md)._
-
-**In production.** Nothing changes. No rule on the operator card uses a weak close.
-
-**Evidence.** Delta is the mean next-session return after a weak close minus the mean on the
-ETF's other sessions. It is net of 2 bps a side and equal-weighted over the three ETFs.
-
-| Object | Population | Events | Delta, bps | CI95 | p | Verdict |
-|---|---|---|---|---|---|---|
-| `weak_close_reversal` C | graded, 2013-05 on | 1,891 | +8.49 | [-2.39, +20.06] | 0.1288 | `UNDERPOWERED` |
-| `weak_close_reversal` C | published years, to 2013-05, printed only | 2,571 | +20.46 | [+10.17, +31.09] | 0.0000 | none |
-
-- **The effect was there before publication and is smaller after.** The published years
-  reproduce the 2013 paper's bucket table to within a few basis points.
-- **The verdict is "could not see one", not "no effect".** The interval's upper bound, 20.06 bps,
-  sits just above the published size of 18.80 bps net. So the published size is not ruled out.
-- **The test could see the published size.** On scrambled pairings it detected 18.80 bps in
-  97.60% and 91.65% of runs. Its false-positive rates were 3.30% and 2.65%, under the 3.75% limit.
-- **The vol-scaled line spans zero.** It reads +0.0509 sigma, CI95 [-0.0353, +0.1381].
-
-**Printed only, never graded.** These lines cannot move the verdict, and they were not picked in
-advance.
-
-| Line, graded window | Delta, bps | CI95 |
-|---|---|---|
-| Entry at the next open, exit at that close | +1.83 | [-6.23, +9.97] |
-| QQQ alone | +16.58 | [+1.83, +32.06] |
-| SPY alone | +4.33 | [-7.62, +16.93] |
-| IWM alone | +4.58 | [-6.76, +16.26] |
-| Hold two sessions | +19.36 | [+6.11, +32.54] |
-| IBS below 0.10 | +15.30 | [+0.03, +31.52] |
-| SMH, not in the paper | +30.48 | [+11.87, +49.90] |
-
-- **Nothing is left at the next open.** A rule that cannot trade the closing minutes earned about
-  nothing. In the published years the same entry earned +15.28 bps.
-- **Four lines clear zero, and none is evidence.** They are four of about a dozen printed cuts on
-  a window a public audit has already read. PBO over the nine threshold-by-hold cells is 0.189.
-
-**Caveats.**
-
-- Clock `C` trades at the close its signal needs. It is not shown to be executable.
-- The reference size is the paper's in-sample size. A real but smaller effect was always likely
-  to miss it.
-- Delta was above zero in 8 of 14 years. About half is expected under no effect.
-
-**Grading.** Two graders and a validator matched every printed number and both verdict words.
-One row stayed unresolved: whether the risk-premium qualifier is graded when no `CANDIDATE`
-prints. Ruling: it is not, because the registration ties the qualifier to the `CANDIDATE` banner.
-
-**Checks before the run.** A second reader passed the registration with seven blockers and twelve
-fixes, all folded in. A pre-run code review rebuilt the statistic on synthetic data and found no
-blocker. All 14 registered mutations fail a test.
-
-**Forward.** `STILL-OPEN`, with no event date yet against a floor of 120. The registration expects
-the floor around the third quarter of 2028. The read lapses on 2031-12-31.
-
-**Next.** The option-cost registration does not open, because no `CANDIDATE` printed. Step W3 of
-the [2026-12-24 plan](next-steps.md#plan-20261224), `selloff_risk_budget`, failed its power screen
-the same day and is not registered ([item 27](next-steps.md#selloff-risk-budget)). The operator
-ruled the same day that the card caps open positions at three while the stop is $1,000
-([rule](../docs/deployment-rules.md#position-cap)). The cap is arithmetic on `ruin_bound`, not a
-tested result.
+**2026-12-26: the suite re-run on exports to 2026-12-24 shows no edge; `regime_map`'s forward read on Tier A, falling-market dates, printed `NOT-CONFIRMED`, and four re-price defects are filed**
+([entry](#2026-12-26--suite-re-run-on-the-exports-to-2026-12-24-one-forward-read-fires-and-does-not-confirm)).
 
 ## 2026-12-24 — position_cap_replay: the three-position cap is not enough at a $1,000 stop
 
@@ -299,3 +170,176 @@ check was also due after 2026-12-18 ([§2.23](next-steps.md#s2-23)). Nine fetch 
 
 **Next.** [§2.23](next-steps.md#s2-23) records the check as done and files the two defects. The
 forward read stays open.
+
+---
+
+## 2026-12-26 — suite re-run on the exports to 2026-12-24: one forward read fires and does not confirm
+
+**The suite ran twice on the refreshed book, and the picks still show no edge.** Nothing
+ships and the card is unchanged. One forward read fired for good: `regime_map`'s Tier A cell
+on falling-market dates printed `NOT-CONFIRMED`. The one in-sample candidate from 2026-11-27,
+`selection_order` O3, went away. One self-check fails, `narrow_to_fit` GN3, and its causes are
+filed as four defects.
+
+Provenance: era v4, exports of 2026-12-26 00:25, signal dates to 2026-12-24.
+
+| Export | Rows |
+|---|---|
+| BacktestResults | 1,337 |
+| BacktestProxy | 2,356 |
+| AnalysisClaude | 4,038 |
+| Pooled study book | 2,203 |
+
+### What ran
+
+The operator approved the run on 2026-12-25, knowing that one-shot forward reads could fire.
+
+| Pass | When | Studies run | Exit 0 | Exit non-zero |
+|---|---|---|---|---|
+| First | 2026-12-25, 20:25 to 23:49 | 77 | 75 | `narrow_to_fit`, `hedge_structure` |
+| Second | 2026-12-26, 00:28 to 02:11 | 77 | 76 | `narrow_to_fit` |
+
+`prompt_eval` and the retired studies were not run. `macro_event_study` exits 0 at the
+runner and prints its designed refusal ([§2.36](next-steps.md#236-the-fomc-minutes-calendar-needs-a-top-up-every-six-weeks--standing-filed-2026-11-27)): the book now reaches
+2026-12-22 and the December FOMC minutes are not out.
+
+Three things happened between the passes:
+
+- **Leg fetches for three SPY studies.** An earlier SPY fetch in the same session had exposed
+  nearer strikes, so `signal_call_calendar` and `state_map` fell back to `AWAITING SCRAPE` on
+  the first pass. Their fetchers and `mechanical_baseline`'s were re-run until none awaited.
+- **A cache-only re-price of both tabs from 2026-01-01.** This is the documented remedy when a
+  pricing mirror fails after a cache refresh.
+- **A cache push.** `research-caches-20261226-0029.tar.gz` is on Drive.
+
+| Re-price | Rows checked | Rows replaced |
+|---|---|---|
+| BacktestResults | 216 | 7 |
+| BacktestProxy | 90 | 4 |
+
+The first pass is in `research/study-results/` (commit 5c68114). The second pass is the one
+quoted below. The two passes agree on every verdict in the table below. They differ on the
+three re-built studies, on `hedge_structure`, and on one `account_sim` compounding cell.
+
+### Self-checks
+
+No gate was loosened.
+
+| Gate | First pass | Second pass |
+|---|---|---|
+| `narrow_to_fit` GN3 | 623 of 630, `FAIL` | 626 of 631, `FAIL` |
+| `hedge_structure` R2 | 1 `mark_mismatch`, `FAIL` | 2,203 of 2,203, `PASS` |
+| `exit_mechanism_study` calibration, debit | | 0 HARD of 1,043 |
+| `exit_mechanism_study` calibration, credit | | 0 HARD of 294 |
+| `exit_mark_clock` G-REPRO | | 263 of 263 and 24 of 24 |
+
+GN3 still fails on five rows after the re-price. A failed run deletes the study's current
+report, so the dashboard shows `narrow_to_fit` as never run. Its 2026-11-28 report is kept in
+`backtests/run_logs/suite-20261225/before/`. The five rows have three causes, and a fourth
+defect was found beside them:
+
+| Defect | Filed as |
+|---|---|
+| The stale-cache watcher cannot read a one-digit hour | [§2.37](next-steps.md#s2-37) |
+| An open row is re-priced on today's nearest expiry | [§2.38](next-steps.md#s2-38) |
+| The daily loop stops re-pricing an open row after 45 days | [§2.39](next-steps.md#s2-39) |
+| GN3 compares marks past the data end | [§2.40](next-steps.md#s2-40) |
+
+None is fixed. Each fix changes stored rows or a registered gate, so each is the operator's call.
+
+### Verdicts that moved
+
+"Before" is each study's last report on the earlier exports. Causes: F is forward data and a
+larger book; L is a leg fetch.
+
+| Study | Before | Now | Cause |
+|---|---|---|---|
+| `regime_map` forward, A x BEAR | `STILL-OPEN` | `NOT-CONFIRMED`, of record | F |
+| `selection_order` | `ORDERING-MATTERS — O3 clears all seven` | `ORDERING-IS-NOISE` | F |
+| `ticker_pattern` P1 | `NULL` | `TICKER-EFFECT`, no name flagged | F |
+| `adaptive_ladder` forward | `NULL`, of record | `HURTS`, descriptive | F |
+| `hedge_sizing` D1 | `NOT MET` | `candidate(s) found — 1` | F |
+| `hedge_timing` H3-CHOP | `NULL` | `UNSTABLE` | F |
+| `hedge_timing` H1-DECLINE | `UNSTABLE` | `NULL` | F |
+| `ruin_bound`, $500 | `N250-F2 G-C` | `N250-F2 G-none` | F |
+| `bear_position_study` | `NO ACTION`, 1 of 3 clauses | `NO ACTION`, 2 of 3 clauses | F |
+| `mechanical_baseline` | 18 primary trades await | `ARM X NULL`, `ARM H NEGATIVE-ALPHA` | L |
+| `macro_event_study` | graded | `G0 REFUSAL` | calendar |
+
+Every other study kept its verdict tokens. Notes on the table:
+
+- **`regime_map`.** The first run printing a token other than `STILL-OPEN` is of record, and
+  that was the first pass. The B x C-VOL cell is still open at 7 positions on 1 date.
+- **`selection_order`.** O3 now sits inside the random band, so the 2026-11-27 candidate did
+  not hold. The study's own text says to record it and close the thread.
+- **`ticker_pattern`.** The registration names the 2026-10-26 run as the read of record, and
+  that read is `NULL`. This is a later look on a longer book. No name is flagged, and MU prints
+  `NOT REPLICABLE`. I did not file the "to be tested" line that step 3 names. Whether a later
+  look can reopen step 3 is a ruling the operator owes.
+- **`adaptive_ladder`.** The forward verdict of record stays `NULL`.
+- **`hedge_sizing`.** The D1 candidate is in-sample and one of a grid. D2 and D3 are still
+  `NOT MET`, so nothing ships.
+- **`mechanical_baseline`.** The study token is still `NOT BUILT — AWAITING SCRAPE`. Ten of its
+  twelve cells and `ARM BK` wait on legs.
+
+| Figure | Value |
+|---|---|
+| `regime_map` A x BEAR, forward mean R | -0.305 [-0.486, -0.087], n=44 on 24 dates |
+| `selection_order` O3, paired gain | +0.0611, at the 92nd percentile of the band |
+| `selection_order` band 95th percentile | +0.0660 |
+| `ticker_pattern` P1, p | 0.0411, where it read 0.0938 |
+| `ticker_pattern` PBO | 0.328, "selection fragile" |
+| `adaptive_ladder` forward, adapter minus M0 | -0.0384 [-0.1052, -0.0041], 60 dates |
+
+### The dip-date cell
+
+This continues the table in the
+[2026-11-27 entry](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md#2026-11-27--re-price-partial-bar-strip-and-the-full-suite-on-the-unsealed-dates).
+
+| Read | A x below-SMA, in-sample | A x BEAR, forward |
+|---|---|---|
+| 2026-11-27 | +0.270 [+0.054, +0.498], `NULL` | n=20 on 12 dates, -0.603, `STILL-OPEN` |
+| 2026-12-26 | unchanged, the in-sample dates are fixed | n=44 on 24 dates, -0.305, `NOT-CONFIRMED` |
+
+Tier A picks on falling-market dates lost money forward. The card stages dip-date size
+(operator ruling 2026-11-26). I did not change it. Whether staged dip-date size stays is the
+operator's call.
+
+### Forward reads still open
+
+Every count below is the study's own census line.
+
+| Study | Count now | Floor |
+|---|---|---|
+| `dip_buy`, below arm | 26 dates, 55 positions | 30 dates, 60 positions |
+| `dip_buy`, above arm | 19 dates, 61 positions | 30 dates, 60 positions |
+| `direction_hit` | 88 positions on 42 dates | 100 positions |
+| `baseline_read` | 44 dates in 3 blocks | 20 dates and 6 blocks per arm |
+| `market_read` | 21 dates in 2 blocks | 60 dates in 8 blocks |
+| `ticker_class` | 26 and 44 dates | 30 dates per side |
+| `exit_mark_clock` | 21 affected dates | 25 |
+| `tier_contrast_forward` | 1 closed position on 1 date | 377 positions on 120 dates |
+| `refuse_floor_forward` F2 | 3 positions, t=2 | 30 dates, 60 positions |
+| `mechanical_baseline` | 0 dates with a closed trade | 30 |
+| `focus_list` | 0 forward dates | 30 dates, 60 closed positions |
+
+`dip_buy` is the nearest to firing, and `programme_gate` reads it. `focus_list`'s single read
+is not spent: no `focus_list-forward-read.json` exists. The looks are recorded in the
+[forward-reads table](pre-registrations/README.md#open-forward-reads).
+
+### Still waiting on legs
+
+None of these was fetched. Each needs the operator's go-ahead.
+
+| Study | Verdict | Waiting |
+|---|---|---|
+| `mechanical_baseline` | `NOT BUILT — AWAITING SCRAPE` | 10 of 12 cells and `ARM BK` |
+| `mechanical_benchmark` | `NOT BUILT — AWAITING SCRAPE` | v4 M1 17, M2 34, M2L 13 |
+| `spy_benchmark` | `NOT BUILT — AWAITING SCRAPE` | 31 pairs, 28 contracts |
+| `narrow_to_fit` F3 | no current report | unpriced 25%, bar 10% |
+| `refuse_floor_forward` F3 | `AWAITING SCRAPE` | unpriced 65%, bar 10% |
+
+**Next.** [§2.37](next-steps.md#s2-37) to [§2.40](next-steps.md#s2-40) hold the four defects.
+The operator owes three rulings: the GN3 scope in §2.40, the `ticker_pattern` step 3 question,
+and whether staged dip-date size stays. `macro_event_study` runs again once the December
+minutes are added, about 2026-12-30.
