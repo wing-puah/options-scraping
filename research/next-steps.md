@@ -81,7 +81,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | S4 | DONE 2026-12-10 — both owed parts of `tier_contrast_forward` are built and reviewed, and suite looks are logged by hand ([item 25](#tier-contrast-forward)) | nothing |
 | S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only and built; first run `STILL-OPEN` ([§2.5](#s2-5)) | forward dates |
 | S6 | DROPPED 2026-12-24 — `selloff_risk_budget` failed its planted-effect power check ([item 27](#selloff-risk-budget)) | nothing |
-| S7 | Dated items: the `selloff_put_diagonal` calm weeks after 2026-12-18 (§2.23), and the FOMC minutes top-up near 2026-12-30 (§2.36) | the dates |
+| S7 | Dated items. DONE 2026-12-25: the `selloff_put_diagonal` calm weeks ([§2.23](#s2-23)). Still due: the FOMC minutes top-up near 2026-12-30 (§2.36) | the date |
 
 **Why this order.**
 
@@ -1834,7 +1834,21 @@ What to do: return `None`, exclude the position from the net totals, and print h
 excluded, as production's `s03_risk.py` does. That changes `account_sim` output, so it needs a
 test and a re-run recorded in `current.md`.
 
+<a id="s2-23"></a>
 ### 2.23 `selloff_put_diagonal` — RUN 2026-11-13, `NO-EDGE (PROVISIONAL)`; forward read `STILL-OPEN`
+
+**Re-built 2026-12-25** ([entry](current.md#2026-12-25--selloff_put_diagonal-re-built-the-left-out-calm-weeks-agree)).
+The study had printed `NOT BUILT — AWAITING SCRAPE` since 2026-11-26. Nine fetch rounds cleared it,
+and the verdict holds. The calm-week check below is done: all 154 weeks agree in sign with the
+graded comparison. Only the forward read is left.
+
+Two defects are filed here. Neither is fixed, and neither changes a graded number.
+
+- **The calm-week check hides weeks that fail at pricing.** It printed `all calm weeks: 147` while
+  pricing none of the seven left-out weeks. It should print how many priced and each drop reason.
+- **The fetch plan cannot see a stale cache file.** It names only contracts with no file. A file
+  that stops before a roll day stays as it is, and the trade drops with `roll_unfilled`. The
+  forward trigger's legs will need the same refresh before the forward read is priced.
 
 **Run 2026-11-13** ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-13--selloff_put_diagonal-a-sell-off-entry-pays-but-no-more-than-calm-weeks)). The primary fetch is done. Graded by `study_review` on 2026-11-16, and the verdict agrees. **2026-11-16: every cell built** after seven every-cell fetch rounds; the verdict holds and PBO over all ten cells is 0.053 ([entry](archive/26-profit-factor-review-and-the-tail-studies.md#2026-11-16--selloff_put_diagonal-every-cell-built-the-verdict-holds)). Graded by `study_review` the same day, and the verdict agrees.
 

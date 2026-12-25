@@ -513,7 +513,7 @@ STUDIES: dict[str, Study] = {
                  "close back above -2%), does a near ATM put plus a long-dated call diagonal, "
                  "rolled three times, pay net of commission? Graded against zero, against the "
                  "same package on calm weeks (ARM C), and for the put's own contribution.",
-        verdict="2026-11-27 run: `VERDICT: NOT BUILT — AWAITING SCRAPE`, with `PRIMARY: NOT BUILT — AWAITING SCRAPE — 110 primary trades await a fetch.` and `No outcome was computed for any arm: no R, no P&L, no CI.` The NO-EDGE (PROVISIONAL) read below is the last graded one and is not re-confirmed. Earlier reads follow. Accepted by default 2026-11-01; module built the same day. First graded "
+        verdict="2026-12-25 re-build, after the awaited legs were fetched: `STUDY                  NO-EDGE (PROVISIONAL)`, from `ARM K vs zero          PAYS (PROVISIONAL)`, `ARM K vs ARM C         NULL (PROVISIONAL)` and `put contribution       NULL (PROVISIONAL)`. The check on the seven calm weeks the freeze leaves out printed `all calm weeks: 154  ARM K - ARM C +0.136  graded +0.120  same sign`. Forward `STILL-OPEN`. The 2026-11-27 run had printed `VERDICT: NOT BUILT — AWAITING SCRAPE`. Earlier reads follow. Accepted by default 2026-11-01; module built the same day. First graded "
                 "on 2026-11-13; the 2026-11-16 re-run (the report of record) holds the verdict: "
                 "`STUDY                  NO-EDGE (PROVISIONAL)`, from `ARM K vs zero          PAYS "
                 "(PROVISIONAL)`, `ARM K vs ARM C         NULL (PROVISIONAL)` and `put "

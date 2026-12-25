@@ -94,3 +94,23 @@ VERDICT: NOT BUILT — AWAITING SCRAPE
   It does not run beside another option-cache writer: one writer.
 ```
 
+
+## era v4 · inputs ddb5afc · sha 1d49254 — recorded 2026-12-25
+<!-- key era=v4 sha=1d49254 inputs=ddb5afc -->
+
+population  1,254 results · 2,315 proxy · 3,902 analysis · 898 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-10 13:03 … 2026-12-25 07:17)
+run         2026-12-25 15:45:19 · git 1d49254 (main, working tree clean) · exit 0 · 34.4s
+command     python -m scripts.backtest_study.f1_selection.regime.selloff_put_diagonal
+excerpt     verdict
+
+```
+VERDICT
+  ARM K vs zero          PAYS (PROVISIONAL)
+  ARM K vs ARM C         NULL (PROVISIONAL)
+  put contribution       NULL (PROVISIONAL)
+  STUDY                  NO-EDGE (PROVISIONAL)
+  FORWARD                STILL-OPEN  (1 forward triggers, 0 closed and priced; confirmation needs 3)
+  Nothing ships from this study.
+  trades -> backtests/study_output/selloff_put_diagonal-trades.csv
+```
+

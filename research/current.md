@@ -45,6 +45,9 @@ archived entry links to its new home there. Studies and their last verdicts are 
 **2026-12-24: `position_cap_replay` prints `DOES NOT MEET THE BOUNDS`; three open positions at a $1,000 stop do not keep a $13,000 account inside the risk limits, and the card is unchanged**
 ([entry](#2026-12-24--position_cap_replay-the-three-position-cap-is-not-enough-at-a-1000-stop)).
 
+**2026-12-25: `selloff_put_diagonal` is built again and still prints `NO-EDGE (PROVISIONAL)`; the seven calm weeks left out by the freeze agree in sign**
+([entry](#2026-12-25--selloff_put_diagonal-re-built-the-left-out-calm-weeks-agree)).
+
 ## 2026-12-10 — calendar_drift: neither calendar window still pays on SPY
 
 Neither the pre-FOMC day nor the turn of the month beat SPY's other days after
@@ -309,3 +312,50 @@ on this print.
   lines open the same positions on both bases.
 - This was a one-off fourth arm on this era, by operator ruling. About 100 configurations have now
   read this history.
+
+## 2026-12-25 — selloff_put_diagonal: re-built, the left-out calm weeks agree
+
+**Conclusion.** `selloff_put_diagonal` is built again and prints `NO-EDGE (PROVISIONAL)`, the same
+verdict as on 2026-11-16. The check on the seven calm weeks that the freeze leaves out now runs on
+all 154 weeks, and it agrees in sign with the graded comparison.
+
+_Era v4 · in-sample 2022-03-01 to 2026-09-22 · run 2026-12-25 from a clean tree at `1d49254` ·
+report: `backtests/study_output/selloff_put_diagonal-latest.txt` · recorded in
+[study-results](study-results/f1_selection/regime/selloff_put_diagonal.md) ·
+[pre-registration](pre-registrations/f1_selection/regime/selloff_put_diagonal.md)._
+
+**In production.** Nothing changes. Nothing ships from this study.
+
+**Why it ran.** The study had printed `NOT BUILT — AWAITING SCRAPE` since 2026-11-26
+([archive/27](archive/27-trend-overlay-state-map-and-the-mechanical-rules.md)). The calm-week
+check was also due after 2026-12-18 ([§2.23](next-steps.md#s2-23)). Nine fetch rounds at
+`--scope all` cleared 282 awaiting contracts, and every cell now builds.
+
+**Evidence.** Net [meanR](glossary.md#meanr) on the primary cell. Arms are defined under
+[`selloff_put_diagonal`](arm-index.md#selloff_put_diagonal).
+
+| Object | n | meanR or gap | CI95 | Token |
+|---|---|---|---|---|
+| `ARM K` vs zero | 9 | +0.188 | [+0.068, +0.293] | `PAYS` |
+| `ARM K` minus `ARM C`, graded | 9 / 147 | +0.120 | [-0.004, +0.233] | `NULL` |
+| Put contribution, `ARM K` minus `ARM K-diag` | 9 | -0.050 | [-0.195, +0.135] | `NULL` |
+| `ARM K` minus `ARM C`, all calm weeks (printed only) | 9 / 154 | +0.136 | not printed | same sign |
+
+- **The numbers moved in the third decimal only.** The 2026-11-16 gap against calm weeks was
+  +0.119. PBO over the ten cells is 0.058.
+- **The one secondary candidate is unchanged.** The six-cycle horizon still prints
+  `CANDIDATE (SECONDARY)`. It needs a forward confirmation and a new registration.
+- **Forward.** The run counts one forward trigger, with none closed and priced. It prints
+  `STILL-OPEN`, and the rule is armed at 2026-12-23.
+
+**Two defects found on the way.** Neither changes a graded number.
+
+- **The first print of the check was empty.** It read `all calm weeks: 147`, because all seven
+  left-out weeks failed at pricing with `roll_unfilled`. The check drops such weeks without
+  saying so.
+- **The cause was four stale cache files.** The fetch plan names only contracts with no cache
+  file. A file that exists but stops before the roll day is never fetched again. I refreshed the
+  four files by hand with the shared forward-stale test, and the check then priced all seven.
+
+**Next.** [§2.23](next-steps.md#s2-23) records the check as done and files the two defects. The
+forward read stays open.
