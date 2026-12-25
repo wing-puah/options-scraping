@@ -171,3 +171,19 @@ VERDICT (PRIMARY dense episodes — grammar worded in the pre-registration)
   VERDICT: ORDERING-MATTERS — O3 clears all seven. CANDIDATE, NOT a ship: queues an independent-window confirmation, after which the ordering may be …
 ```
 
+
+## era v4 · inputs 2f409ba · sha 78dbb6d — recorded 2026-12-25
+<!-- key era=v4 sha=78dbb6d inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:43:22 · git 78dbb6d (main, working tree clean) · exit 0 · 11.1s
+command     python -m scripts.backtest_study.f4_deployment.selection_order
+excerpt     verdict
+
+```
+VERDICT (PRIMARY dense episodes — grammar worded in the pre-registration)
+  arms powered (G0):  O1, O2, O3, O1b
+  arms clearing all seven: none
+  VERDICT: ORDERING-IS-NOISE — no arm separates from the O4 band. The adverse-ordering read from account_sim was an ARTIFACT of which picks the cap h…
+```
+

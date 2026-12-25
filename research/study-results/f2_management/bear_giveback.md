@@ -203,3 +203,23 @@ excerpt     tail
   BEAR + E-VOL                   n=  10  win   70%  PF  2.79  meanR +0.440  $     5,313  MFE  +0.84  MAE  -0.50  gb  0.60  cap  +0.53
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:13:09 · git e8626ed (main, working tree clean) · exit 0 · 11.4s
+command     python -m scripts.backtest_study.f2_management.bear_giveback
+excerpt     tail
+
+```
+--- the deploy-time cell: bull_call_spread by model regime x vol ------------
+  RANGE + E-VOL                  n=  99  win   35%  PF  0.62  meanR -0.073  $   -24,196  MFE  +0.67  MAE  -0.63  gb  0.94  cap  -0.11
+  RANGE + L-VOL                  n= 134  win   36%  PF  0.72  meanR -0.078  $   -21,926  MFE  +0.85  MAE  -0.66  gb  0.78  cap  -0.09
+  RANGE + C-VOL                  n=  16  win   50%  PF  0.97  meanR +0.067  $      -216  MFE  +0.74  MAE  -0.65  gb  0.88  cap  +0.09
+  BULL + E-VOL                   n=   9  win   11%  PF  0.22  meanR -0.431  $    -4,836  MFE  +0.34  MAE  -0.78  gb  2.32  cap  -1.29
+  BULL + L-VOL                   n= 395  win   41%  PF  0.82  meanR -0.022  $   -37,961  MFE  +0.74  MAE  -0.66  gb  0.88  cap  -0.03
+  BULL + C-VOL                   n=  63  win   59%  PF  2.28  meanR +0.325  $    26,383  MFE  +1.18  MAE  -0.56  gb  0.47  cap  +0.28
+  BEAR + E-VOL                   n=  15  win   67%  PF  2.47  meanR +0.419  $     6,816  MFE  +0.80  MAE  -0.48  gb  0.59  cap  +0.52
+```
+

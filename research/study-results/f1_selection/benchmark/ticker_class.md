@@ -209,3 +209,23 @@ VERDICTS
   Nothing ships from this study. INDEX-MORE-RELIABLE or CONTRARY files a 'to be tested' entry in research/deployment-evidence.md.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:55:55 · git e8626ed (main, working tree clean) · exit 0 · 13.2s
+command     python -m scripts.backtest_study.f1_selection.benchmark.ticker_class
+excerpt     verdict
+
+```
+VERDICTS
+  P1  NULL (PBO 0.820 > 0.50: no group-level verdict ships)
+  S1  NULL vs G5 (PBO 0.820 > 0.50: no group-level verdict ships)
+  S2  NULL vs G6 (PBO 0.820 > 0.50: no group-level verdict ships)
+  S3  NULL vs G7 (PBO 0.820 > 0.50: no group-level verdict ships)
+  S4  UNDERPOWERED vs G2
+  PBO 0.820 (graded N=5)  |  bear-stratum diagnostic PBO 0.569
+  Nothing ships from this study. INDEX-MORE-RELIABLE or CONTRARY files a 'to be tested' entry in research/deployment-evidence.md.
+```
+

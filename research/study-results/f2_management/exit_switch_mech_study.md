@@ -149,3 +149,18 @@ excerpt     matched
     VERDICT: LVOL (tef null) STAYS GATED.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:18:04 · git e8626ed (main, working tree clean) · exit 0 · 4.7s
+command     python -m scripts.backtest_study.f2_management.exit_switch_mech_study
+excerpt     matched
+
+```
+    NOT EVALUABLE on this book: 17 of 25 affected dates — the census above IS the recorded result (pre-registration §Census-first rule: 'a trigger wh…
+    VERDICT: mech-keyed per-regime exit switch STAYS GATED.
+    VERDICT: LVOL (tef null) STAYS GATED.
+```
+

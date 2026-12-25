@@ -246,3 +246,30 @@ VERDICTS
   CANDIDATE is not a ship. Nothing ships from a research-tier study.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:36:16 · git e8626ed (main, working tree clean) · exit 0 · 3266.2s
+command     python -m scripts.backtest_study.f3_structure.financed_spread
+excerpt     verdict
+
+```
+VERDICTS
+  F0 own           NULL
+  F1 off1          NULL
+  F1 off2          NULL
+  F2 off1          NULL
+  F2 off2          NULL
+  F3 off1          NULL
+  F3 off2          NULL
+  F4-d10 pt50      NULL
+  F4-d10 $100      NULL
+  F4-d10 hold      NULL
+  F4-d20 pt50      NULL
+  F4-d20 $100      NULL
+  F4-d20 hold      NULL
+  CANDIDATE is not a ship. Nothing ships from a research-tier study.
+```
+

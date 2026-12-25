@@ -133,3 +133,16 @@ excerpt     matched
     VERDICT: structure-keyed bear_put trail STAYS GATED.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:18:12 · git e8626ed (main, working tree clean) · exit 0 · 3.5s
+command     python -m scripts.backtest_study.f2_management.exit_switch_structure_study
+excerpt     matched
+
+```
+    VERDICT: structure-keyed bear_put trail STAYS GATED.
+```
+

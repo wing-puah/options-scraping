@@ -141,3 +141,45 @@ VERDICT
   trades -> backtests/study_output/daily_vol_structure-trades.csv
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:31:26 · git e8626ed (main, working tree clean) · exit 0 · 220.9s
+command     python -m scripts.backtest_study.f3_structure.daily_vol_structure
+excerpt     verdict
+
+```
+VERDICT
+  Pays every day: none
+  Moves with a known feature: none
+  LIVE read, its own forward test: none
+  cells (144): CANDIDATE 0  CONTRARY 0  NULL 144  UNDERPOWERED 0
+  unconditional (20 sides): CANDIDATE 0  CONTRARY 1  NULL 19  UNDERPOWERED 0
+  analysis cells (108): RETRO-ONLY, not tallied
+>>> daily_vol_structure UNCONDITIONAL QQQ T30 S long: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T30 RC back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T30 RC front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T30 RP back: CONTRARY <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T30 RP front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T7 S long: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T7 RC back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T7 RC front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T7 RP back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL QQQ T7 RP front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T30 S long: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T30 RC back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T30 RC front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T30 RP back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T30 RP front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T7 S long: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T7 RC back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T7 RC front: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T7 RP back: NULL <<<
+>>> daily_vol_structure UNCONDITIONAL SMH T7 RP front: NULL <<<
+  FORWARD  no CANDIDATE, so nothing to grade
+  Nothing ships from this study. A CANDIDATE earns only a forward grade.
+  trades -> backtests/study_output/daily_vol_structure-trades.csv
+```
+

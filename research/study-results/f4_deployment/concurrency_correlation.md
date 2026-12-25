@@ -184,3 +184,31 @@ VERDICT
 >>> NOISE — all 13 powered arms sit inside ARM N's band. Neither the SIZE of the open book nor its internal similarity degrades per-position outcome …
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:09:56 · git e8626ed (main, working tree clean) · exit 0 · 30.4s
+command     python -m scripts.backtest_study.f4_deployment.concurrency_correlation
+excerpt     verdict
+
+```
+VERDICT
+  arms run (PRIMARY): 13   powered past X1: 13   clearing X2/X3/X6/X7: 0
+    C ceiling 5                  gain +0.0427 R   criteria met --6-
+    C ceiling 8                  gain -0.0066 R   criteria met ----
+    C ceiling 12                 gain -0.0173 R   criteria met ----
+    C ceiling 20                 gain -0.0053 R   criteria met ----
+    K 2 / same-direction         gain +0.0277 R   criteria met ----
+    K 3 / same-direction         gain +0.0284 R   criteria met ----
+    K 5 / same-direction         gain +0.0311 R   criteria met --6-
+    K 2 / same-direction-and-sector gain -0.0395 R   criteria met ----
+    K 3 / same-direction-and-sector gain -0.0367 R   criteria met ----
+    K 5 / same-direction-and-sector gain -0.0116 R   criteria met ----
+    K 2 / same-underlying        gain -0.0120 R   criteria met ----
+    K 3 / same-underlying        gain -0.0144 R   criteria met ----
+    K 5 / same-underlying        gain +0.0119 R   criteria met --6-
+>>> NOISE — all 13 powered arms sit inside ARM N's band. Neither the SIZE of the open book nor its internal similarity degrades per-position outcome …
+```
+

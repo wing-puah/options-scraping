@@ -51,3 +51,23 @@ C4 PBO 0.829  ·  C0a PASS  ·  FORWARD STILL-OPEN
 **The sample misses a sell-off.** The October and November 2026 expiries hold too few cached strikes, so their nine signal weeks are `UNCACHED`. The selection print shows the unbuilt 2026 weeks lost. On them SPY fell 2.4% on average from fill to expiry. On the built 2026 weeks it rose 1.1%. The holes sit on losing weeks, so the graded mean leans favourable.
 
 Six build rulings, each made before any number was priced, sit beside their rules in the [registration](../../pre-registrations/f3_structure/spy_put_write.md) as `Resolved at build (2026-11-27)`.
+
+## era none · inputs 7808e86 · sha e8626ed — recorded 2026-12-25
+<!-- key era=none sha=e8626ed inputs=7808e86 -->
+
+population  8,471 spy_base_rate_daily · 899 spy_vix_daily_full · 484 backtest · 91,713 _unlisted  (inputs dated 2026-10-09 23:05 … 2026-12-25 16:41)
+run         2026-12-25 23:07:33 · git e8626ed (main, working tree clean) · exit 0 · 26.1s
+command     python -m scripts.backtest_study.f3_structure.spy_put_write
+excerpt     verdict
+
+```
+VERDICT: NULL
+  window   signal weeks 2022-01-31 -> 2026-11-23; era none (option cache only)
+  >>> spy_put_write PRIMARY (at spot   w10% hold): NULL <<<  (first failed criterion C1 (ARM Z); ARM H NO-ALPHA)
+  ARM Z NULL: cycle-mean R +0.019 CI95 [-0.070, +0.094] on 232 trades, 55 cycles
+  ARM H NO-ALPHA: alpha/month -0.03410 CI95 [-0.06864, +0.00043], beta +4.4910 CI95 [+3.7564, +5.4183], 54 months
+  C4 PBO 0.817  ·  C0a PASS  ·  FORWARD STILL-OPEN
+  Descriptive cells (no verdict): [at spot   w 5% hold: Z NULL H NEGATIVE-ALPHA]  [at spot   w 5% target: Z NULL H NO-ALPHA]  [at spot   w10% target:…
+  Nothing ships from the retrospective.
+```
+

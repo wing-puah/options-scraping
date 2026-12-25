@@ -102,3 +102,22 @@ VERDICT
   Nothing ships from this study. A forward SUPPORTED lets the operator consider a deployment-rules change.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:57:19 · git e8626ed (main, working tree clean) · exit 0 · 2.7s
+command     python -m scripts.backtest_study.f1_selection.regime.dip_buy
+excerpt     verdict
+
+```
+VERDICT
+  In-sample v4 and v3: post hoc context only. They carry no verdict.
+  forward below arm: 26 of 30 dates, 55 of 60 positions
+  forward above arm: 19 of 30 dates, 60 of 60 positions
+  >>> dip_buy PRIMARY (forward, Tier A+B, below - above): STILL-OPEN <<<
+  The verdict of record is the first run printing a token other than STILL-OPEN; later runs are descriptive (dip_buy.md).
+  Nothing ships from this study. A forward SUPPORTED lets the operator consider a deployment-rules change.
+```
+

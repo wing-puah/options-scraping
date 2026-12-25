@@ -82,3 +82,24 @@ VERDICT
   Nothing ships from this study (multi_asset_trend.md).
 ```
 
+
+## era none · inputs dcf5d70 · sha e8626ed — recorded 2026-12-25
+<!-- key era=none sha=e8626ed inputs=dcf5d70 -->
+
+population  5,235 DBC · 9 DBC_dividends · 5,944 EEM · 47 EEM_dividends · 6,350 EFA · 47 EFA_dividends · 5,540 GLD · 0 GLD_dividends · 6,122 IEF · 292 IEF_dividends · 16,711 IRX · 6,665 IWM · 107 IWM_dividends · 6,973 QQQ · 90 QQQ_dividends · 8,515 SPY · 136 SPY_dividends · 6,122 TLT · 290 TLT_dividends · 16,708 IRX · 484 backtest  (inputs dated 2026-10-23 00:50 … 2026-11-27 19:34)
+run         2026-12-25 23:10:29 · git e8626ed (main, working tree clean) · exit 0 · 4.6s
+command     python -m scripts.backtest_study.f4_deployment.multi_asset_trend
+excerpt     verdict
+
+```
+VERDICT
+>>> multi_asset_trend HEADLINE (TB-12-EW vs EW-9, holdout 2017-01 to 2026-08, 5 bp): PBO-VETO <<<
+>>> multi_asset_trend DISCOVERY (2007-03 to 2016-12): dSharpe +0.154 [-0.396, +0.619] dMDD +0.231 [-0.009, +0.408] dCAGR -0.76 points alpha +0.019 be…
+>>> multi_asset_trend HOLDOUT (2017-01 to 2026-08): dSharpe +0.187 [-0.165, +0.491] dMDD +0.131 [+0.021, +0.235] dCAGR -2.04 points alpha +0.022 beta…
+>>> multi_asset_trend PBO (12 cells, S=16, in-sample): 0.746 <<<
+>>> multi_asset_trend OPTIONS ARM (descriptive, not graded): 36/191 trades priced <<<
+>>> multi_asset_trend FORWARD (TB-12-EW vs EW-9 from 2026-12, 36-month minimum): STILL-OPEN (0 forward months of 36) <<<
+  A statistic counts when its holdout CI lower bound is above 0 and its discovery point estimate is above 0.
+  Nothing ships from this study (multi_asset_trend.md).
+```
+

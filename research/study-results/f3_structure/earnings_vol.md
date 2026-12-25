@@ -108,3 +108,29 @@ VERDICT
   Nothing ships.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:35:13 · git e8626ed (main, working tree clean) · exit 0 · 57.1s
+command     python -m scripts.backtest_study.f3_structure.earnings_vol
+excerpt     verdict
+
+```
+VERDICT
+  ARM S (mid, exit E, in-sample): n 271  mean +0.019  CI95 [-0.085, +0.123] over 11 seasons;  H1 +0.064  H2 -0.036;  G1 corr -0.086 -> PASS
+  ARM K (mid, exit E, in-sample): n 161  mean +0.073  CI95 [-0.024, +0.170] over 11 seasons;  H1 +0.079  H2 +0.067;  G1 corr -0.013 -> PASS
+  >>> earnings_vol ARM S NULL / ARM K NULL <<<
+  secondary, ARM S natural fill: NULL
+  secondary, ARM S run-up exit (close of E-1): NULL
+  secondary, ARM S with unknown-as-amc events: NULL
+  secondary, ARM S at the 0.10 gate: NULL
+  secondary, ARM K natural fill: CONTRARY
+  secondary, ARM K run-up exit (close of E-1): NULL
+  secondary, ARM K with unknown-as-amc events: NULL
+  secondary, ARM K at the 0.10 gate: NULL
+  forward (2 sealed events): STILL-OPEN
+  Nothing ships.
+```
+

@@ -62,3 +62,18 @@ excerpt     matched
   VERDICT — Stage 2 (ARM C, the mechanism): NOT RUN (Stage 1 PRECONDITION-NULL)
 ```
 
+
+## era v4 · inputs 2f409ba · sha 78dbb6d — recorded 2026-12-25
+<!-- key era=v4 sha=78dbb6d inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:46:50 · git 78dbb6d (main, working tree clean) · exit 0 · 39.0s
+command     python -m scripts.backtest_study.f5_hedging.hedge_portfolio --admitted
+excerpt     matched
+
+```
+  VERDICT — Stage 1 (ARM K, the precondition): PRECONDITION-NULL
+  VERDICT — Stage 1 (ARM K, the precondition): PRECONDITION-NULL
+  VERDICT — Stage 2 (ARM C, the mechanism): NOT RUN (Stage 1 PRECONDITION-NULL)
+```
+

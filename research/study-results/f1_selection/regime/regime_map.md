@@ -76,3 +76,21 @@ VERDICT
   A descriptive map, not a selection rule. Nothing ships from this study.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:58:09 · git e8626ed (main, working tree clean) · exit 0 · 3.5s
+command     python -m scripts.backtest_study.f1_selection.regime.regime_map
+excerpt     verdict
+
+```
+VERDICT
+  v4 net, graded cells: POSITIVE 2, NEGATIVE 8, NULL 37, THIN 29
+  v3 gross, graded cells: POSITIVE 17, NEGATIVE 8, NULL 19, THIN 32
+  >>> regime_map REPLICATED cells (v4 net vs v3 gross): 2: A x RM-MDIR=BEAR POSITIVE, B x RM-RVOL=C-VOL POSITIVE <<<
+  forward: {'NOT-CONFIRMED': 1, 'STILL-OPEN': 1}
+  A descriptive map, not a selection rule. Nothing ships from this study.
+```
+

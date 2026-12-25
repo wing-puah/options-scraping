@@ -26,3 +26,25 @@ VERDICT
   run time 169s
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:17:03 · git e8626ed (main, working tree clean) · exit 0 · 127.8s
+command     python -m scripts.backtest_study.f4_deployment.position_cap_replay
+excerpt     verdict
+
+```
+VERDICT
+  C3 ($13,000, $1,000 budget and stop, at most 3 open, one per ticker): >>> DOES NOT MEET THE BOUNDS <<<
+  >>> DRAWDOWN READING: RELIABLE; B2 not calibrated; B5 not calibrated <<<
+  The second line says how far the drawdown and ruin clauses (B1, B3, B4)
+  can be trusted on simulated books. Cite the two lines together.
+  Each rate comes from 200 simulated histories on PRIMARY alone:
+  false-fail 15.0% (95% interval 11% to 21%); false-pass 34.0% (95% interval 28% to 41%).
+  One history, resampled. It is not a statement about future markets.
+  A reading for the operator: the card and the cap are unchanged.
+  run time 127s
+```
+

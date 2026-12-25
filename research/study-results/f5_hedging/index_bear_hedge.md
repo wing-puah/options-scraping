@@ -66,3 +66,19 @@ VERDICT — forward episodes only (OD4)
   FORWARD EARLY READ (declared secondary, floor 2 episodes): STILL-OPEN — 0 forward episodes graded
 ```
 
+
+## era v4 · inputs 2f409ba · sha 78dbb6d — recorded 2026-12-25
+<!-- key era=v4 sha=78dbb6d inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:49:26 · git 78dbb6d (main, working tree clean) · exit 0 · 2.1s
+command     python -m scripts.backtest_study.f5_hedging.index_bear_hedge
+excerpt     verdict
+
+```
+VERDICT — forward episodes only (OD4)
+  forward E-DD5 episodes with peak after 2026-10-09: 0; buffer closed: 0; SPY data to 2026-12-24
+  FORWARD VERDICT (headline, floor 5 episodes): STILL-OPEN — 0 forward episodes graded; no forward episode has closed its buffer
+  FORWARD EARLY READ (declared secondary, floor 2 episodes): STILL-OPEN — 0 forward episodes graded
+```
+

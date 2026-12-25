@@ -161,3 +161,29 @@ VERDICTS
 per-row per-cell results: 2886 rows -> backtests/study_output/ladder_overlay-rows.csv
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 22:32:02 · git e8626ed (main, working tree clean) · exit 0 · 2128.7s
+command     python -m scripts.backtest_study.f3_structure.ladder_overlay
+excerpt     verdict
+
+```
+VERDICTS
+  L-BASE          NULL
+  L-F4            NULL
+  L-T0            NULL
+  L-GAP           NULL
+  L-RUN           NULL
+  L-T0-TEF        NULL
+  L-GAP-TEF       NULL
+  L-RUN-TEF       NULL
+  N-CORE          NULL
+  N-ROLL          NULL
+  CANDIDATE is not a ship. Nothing ships from a research-tier study, and a
+  RE-WRAP or BREACH-DOMINATED cell closes its own thread for these dates.
+per-row per-cell results: 2947 rows -> backtests/study_output/ladder_overlay-rows.csv
+```
+

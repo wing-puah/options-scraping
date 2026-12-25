@@ -49,3 +49,23 @@ VERDICT
   Nothing ships from this study (calendar_drift.md).
 ```
 
+
+## era none · inputs c989e42 · sha e8626ed — recorded 2026-12-25
+<!-- key era=none sha=e8626ed inputs=c989e42 -->
+
+population  8,524 SPY · 313 fomc-history · 237 macro-events  (inputs dated 2026-11-27 17:05 … 2026-12-10 12:10)
+run         2026-12-25 20:59:59 · git e8626ed (main, working tree clean) · exit 0 · 1.5s
+command     python -m scripts.backtest_study.f1_selection.signal.calendar_drift
+excerpt     verdict
+
+```
+VERDICT
+  GRADED: PF 118 decision days from 2012-01-01, TOM 214 month turns from 2009-01-01, through 2026-11-27; SPY sessions to 2026-12-09; 10000 cycle draw…
+  >>> calendar_drift PF (SPY decision-day close-to-close return, net 2 bps a side, vs other days, 2012 on, Holm m=2): NULL <<<
+  >>> calendar_drift TOM (SPY last session plus first three of the month, net 2 bps a side, vs other days, 2009 on, Holm m=2): NULL <<<
+  >>> calendar_drift FORWARD (events after the registration date): PF STILL-OPEN TOM STILL-OPEN <<<
+  STILL-PAYS needs the CI wholly above 0, a Holm-adjusted p below 0.05, and GL, GP
+  and GV all passing. PRIOR lines are never graded.
+  Nothing ships from this study (calendar_drift.md).
+```
+

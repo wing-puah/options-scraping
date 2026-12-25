@@ -22,3 +22,21 @@ VERDICT
   positions CSV: backtests/study_output/exit_mark_clock-latest.csv
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:17:35 · git e8626ed (main, working tree clean) · exit 0 · 19.5s
+command     python -m scripts.backtest_study.f2_management.exit_mark_clock
+excerpt     verdict
+
+```
+VERDICT
+  PRIMARY   UNDERPOWERED  — G-THIN not met: 21 affected dates (need 25)
+  SECONDARY UNDERPOWERED  — G-THIN not met: 1 affected dates (need 25)
+  The SECONDARY verdict never moves the PRIMARY one. Nothing ships by itself;
+  CANDIDATE lets the operator rule on the junk-day mark.
+  positions CSV: backtests/study_output/exit_mark_clock-latest.csv
+```
+

@@ -193,3 +193,22 @@ DECISION (pre-registered rule, addendum 13)
     VERDICT: NO ACTION
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:28:45 · git e8626ed (main, working tree clean) · exit 0 · 79.8s
+command     python -m scripts.backtest_study.f1_selection.bear.bear_position_study
+excerpt     verdict
+
+```
+DECISION (pre-registered rule, addendum 13)
+    DEMOTE requires all three:
+      [PASS]  ex-window mean E < 0            (-0.124)
+      [PASS]  bootstrap 95% CI upper < 0      ([-0.211, -0.031])
+      [FAIL]  both time halves negative       (early -0.347, late +0.056)
+    CONSTRAIN candidates (n>=30, both halves positive, EX-W): NONE
+    VERDICT: NO ACTION
+```
+

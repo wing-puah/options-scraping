@@ -65,3 +65,24 @@ VERDICT
   Nothing ships from this study (tail_rebound.md).
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:59:31 · git e8626ed (main, working tree clean) · exit 0 · 3.6s
+command     python -m scripts.backtest_study.f1_selection.regime.tail_rebound
+excerpt     verdict
+
+```
+VERDICT
+  sample 1993-01-29 -> 2026-11-15; 10000 cluster draws, seed 20261115
+  >>> tail_rebound A21 (SPY 21-session total return after an intraday 2x-VIX breach, first of each episode, vs unconditional, 1993 on): NO-EDGE <<<
+  >>> tail_rebound B21 (SPY 21-session total return after a completed 5% fall, first of each episode, vs unconditional, 1993 on): NO-EDGE <<<
+  >>> tail_rebound SECONDARY (h = 5 and 63, Holm m=4): A5 NO-EDGE A63 NO-EDGE B5 NO-EDGE B63 NO-EDGE <<<
+  >>> tail_rebound FORWARD (entries after the registration date): A21 STILL-OPEN B21 STILL-OPEN <<<
+  REBOUND needs the 95% cluster-bootstrap CI on the excess wholly above 0 and a Holm p
+  below 0.05 (A21/B21 m=2; secondaries m=4); CONTINUATION the mirror. It prices no option.
+  Nothing ships from this study (tail_rebound.md).
+```
+

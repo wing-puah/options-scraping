@@ -64,3 +64,23 @@ excerpt     tail
   smaller than the count. Nothing in this report is a shippable rule.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:11:07 · git e8626ed (main, working tree clean) · exit 0 · 301.7s
+command     python -m scripts.backtest_study.f4_deployment.pbo_ledger
+excerpt     tail
+
+```
+  PRIMARY | ledger + ticker-cap + F3   N=62  PBO[total] 86.9%  PBO[maxdd] 0.4%  PBO[meanR] 49.4%  PBO[bar] 47.1%
+  SECONDARY | ledger                   N=51  PBO[total] 75.6%  PBO[maxdd] 0.1%  PBO[meanR] 50.1%  PBO[bar] 23.2%
+  SECONDARY | ledger + ticker-cap      N=59  PBO[total] 66.9%  PBO[maxdd] 0.2%  PBO[meanR] 31.7%  PBO[bar] 24.6%
+  SECONDARY | ledger + ticker-cap + F3 N=63  PBO[total] 66.1%  PBO[maxdd] 0.2%  PBO[meanR] 30.3%  PBO[bar] 23.8%
+  Caveats: one market path; CSCV assumes the S blocks are exchangeable,
+  which serial dependence in open positions strains; many configurations
+  differ by one knob, so their series are correlated and the effective N is
+  smaller than the count. Nothing in this report is a shippable rule.
+```
+

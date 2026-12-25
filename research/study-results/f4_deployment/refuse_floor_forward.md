@@ -63,3 +63,23 @@ CLOSE
   Nothing in this report is a shippable rule.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:19:14 · git e8626ed (main, working tree clean) · exit 0 · 16.9s
+command     python -m scripts.backtest_study.f4_deployment.refuse_floor_forward
+excerpt     tail
+
+```
+  none
+CLOSE
+  (R, F2, $500): STILL-OPEN
+  (R, F3, $500): AWAITING SCRAPE
+  declared secondary (R, F3, $500) + 20% net floor: AWAITING SCRAPE
+  gates: G2-G5 PASS  FW2 PASS  FW4 PASS  GN5 FIRES
+  look logged to research/study-results/f4_deployment/refuse_floor_forward-looks.jsonl
+  Nothing in this report is a shippable rule.
+```
+

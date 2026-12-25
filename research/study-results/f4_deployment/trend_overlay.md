@@ -68,3 +68,27 @@ VERDICT
   Nothing ships from this study (trend_overlay.md).
 ```
 
+
+## era none · inputs cf8c5bb · sha 78dbb6d — recorded 2026-12-25
+<!-- key era=none sha=78dbb6d inputs=cf8c5bb -->
+
+population  19,846 GSPC · 8,512 SPY · 16,708 IRX  (inputs dated 2026-11-21 23:12)
+run         2026-12-25 23:43:43 · git 78dbb6d (main, working tree clean) · exit 0 · 115.2s
+command     python -m scripts.backtest_study.f4_deployment.trend_overlay
+excerpt     verdict
+
+```
+VERDICT
+  >>> trend_overlay A DISCOVERY (T-10M vs long SPY, 1993-02-01 to 2026-09-22, 10 bp, cash 0%): NO-DRAWDOWN-BENEFIT <<<
+      dMDD +0.273 [-0.009, +0.457]  dCAGR -0.0153 [-0.0517, +0.0296]  whipsaw/yr -0.0309  episodes 4
+  >>> trend_overlay A HOLDOUT (T-10M vs long ^GSPC price-only, 1950-01-03 to 1992-12-31, 10 bp, cash 0%): NO-DRAWDOWN-BENEFIT <<<
+      dMDD +0.150 [-0.042, +0.335]  dCAGR -0.0138 [-0.0405, +0.0148]  whipsaw/yr -0.0228  episodes 7
+  >>> trend_overlay A AGREEMENT: AGREES <<<
+  >>> trend_overlay A SECONDARY (not graded): T-200D NO-DRAWDOWN-BENEFIT/CUTS-DRAWDOWN-AT-A-COST  T-12M NO-DRAWDOWN-BENEFIT/NO-DRAWDOWN-BENEFIT <<<
+  >>> trend_overlay PBO: discovery 0.828 holdout 0.261 <<<
+  >>> trend_overlay B (net cap 2.50 -> 1.00 while T-10M is OUT, v4 book to 2026-09-22): UNDERPOWERED <<<
+  >>> trend_overlay FORWARD (T-10M vs long SPY from 2026-11-21, sunset 2029-11-21): STILL-OPEN <<<
+  CUTS-DRAWDOWN-* needs the dMDD CI above 0, dCAGR at or above -2.0 points a year and a Calmar above LONG's.
+  Nothing ships from this study (trend_overlay.md).
+```
+

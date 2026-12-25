@@ -61,3 +61,24 @@ VERDICT
   Nothing ships from this study (signal_call_calendar.md).
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:58:55 · git e8626ed (main, working tree clean) · exit 0 · 3.8s
+command     python -m scripts.backtest_study.f1_selection.regime.signal_call_calendar
+excerpt     verdict
+
+```
+VERDICT: NOT BUILT — AWAITING SCRAPE
+  HEADLINE: NOT BUILT — AWAITING SCRAPE — 38 headline entries await a fetch.
+  No outcome was computed for any arm: no R, no P&L, no CI.
+  Operator-run steps, in order (none runs from here):
+    1. python3 scripts/collector/study_legs/f1_selection/fetch_signal_call_calendar_legs.py --dry-run   (then --limit N)
+    2. python3 scripts/backup_research_caches.py push
+    3. re-run this study; a fetch can expose a nearer strike or prove one unlisted,
+       so steps 1-3 repeat until no headline entry awaits
+  It does not run beside another option-cache writer: one writer.
+```
+

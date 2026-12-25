@@ -247,3 +247,36 @@ VERDICT (pre-registered grammar, pre-registrations/f5_hedging/hedge_timing.md)
   4-5-day streak rule is not testable at this book's emission density.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 78dbb6d — recorded 2026-12-25
+<!-- key era=v4 sha=78dbb6d inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:49:11 · git 78dbb6d (main, working tree clean) · exit 0 · 12.0s
+command     python -m scripts.backtest_study.f5_hedging.hedge_timing
+excerpt     verdict
+
+```
+VERDICT (pre-registered grammar, pre-registrations/f5_hedging/hedge_timing.md)
+  ARM H1-CHOP        : NULL
+  ARM H3-CHOP        : UNSTABLE
+  ARM H4-CHOP        : NULL
+  ARM H2-CHOP        : NULL   (control, not a headline)
+  ARM H1-GAP         : NULL
+  ARM H3-GAP         : NULL
+  ARM H4-GAP         : NULL
+  ARM H2-GAP         : UNSTABLE   (control, not a headline)
+  ARM H1-DECLINE     : NULL
+  ARM H3-DECLINE     : NULL
+  ARM H4-DECLINE     : NULL
+  ARM H2-DECLINE     : NULL   (control, not a headline)
+  headline tests: 9 (3 families x H1/H3/H4, fixed at registration)
+  TIMING-CANDIDATE survivors: 0  (~0.45 expected by chance at 5%)
+  Sensitivities and secondaries carry NO verdict and may never promote one.
+  NOTHING SHIPS FROM THIS STUDY UNDER ANY OUTCOME. A TIMING-CANDIDATE queues an
+  independent-window confirmation; a CONTRARY drafts a deployment-rules §4
+  prohibition and HOLDS it for the operator; an all-NULL/UNDERPOWERED read adds
+  one subtraction sentence to §4 plus the standing census finding that the
+  4-5-day streak rule is not testable at this book's emission density.
+```
+

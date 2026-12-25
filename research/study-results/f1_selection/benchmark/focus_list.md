@@ -64,3 +64,21 @@ VERDICT
   In-sample only. The list was chosen after trading these names, so only the forward read can confirm it. Nothing ships.
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 20:30:12 · git e8626ed (main, working tree clean) · exit 0 · 9.4s
+command     python -m scripts.backtest_study.f1_selection.benchmark.focus_list
+excerpt     verdict
+
+```
+VERDICT
+  P1  gain +0.125  CI95 [+0.048, +0.204]  dates 196  ARM F positions 324
+  criteria  1 Y  2 Y  3 Y  4 Y  5 Y  6 Y
+>>> focus_list P1 (ARM F minus ARM C, paired by date, in-sample v4): FOCUS-BEATS-CARD <<<
+>>> focus_list FORWARD (one read from 2026-11-16): STILL-OPEN <<<
+  In-sample only. The list was chosen after trading these names, so only the forward read can confirm it. Nothing ships.
+```
+

@@ -59,3 +59,21 @@ VERDICT
   run time 463s
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 23:19:35 · git e8626ed (main, working tree dirty) · exit 0 · 1424.0s
+command     python -m scripts.backtest_study.f4_deployment.ruin_bound
+excerpt     verdict
+
+```
+VERDICT
+  HEADLINE ($500 budget and stop): >>> SAFEST ELIGIBLE CELL: N250-F2 G-none <<<
+  DECLARED SECONDARY ($1,000 budget and stop): NO CELL MEETS THE BOUNDS
+  A reading for the operator. The tracked cap in config/account-sim.yml
+  is unchanged whatever these lines say.
+  run time 1,423s
+```
+

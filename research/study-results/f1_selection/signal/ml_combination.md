@@ -243,3 +243,27 @@ PHASE 5 — ship decision, pre-registered BEFORE the run (pre-registrations/f1_s
 Dataset written to /Users/wing/claude_playground/options-trading/backtests/study_output/dataset.csv
 ```
 
+
+## era v4 · inputs 2f409ba · sha e8626ed — recorded 2026-12-25
+<!-- key era=v4 sha=e8626ed inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-25 16:41)
+run         2026-12-25 21:01:40 · git e8626ed (main, working tree clean) · exit 0 · 148.9s
+command     python -m scripts.backtest_study.f1_selection.signal.ml_combination
+excerpt     verdict
+
+```
+PHASE 5 — ship decision, pre-registered BEFORE the run (pre-registrations/f1_selection/signal/ml_combination.md)
+  M3 out-of-fold paired R gain vs B0: -0.033 CI95 [-0.114, +0.046]  -> CI excludes zero: False
+  positive in >=2 of 3 years: False  ({'2024': -0.09629113924050633, '2025': 0.16856434426229508, '2026': -0.26819604395604396})
+  survives both ex-window cuts: False
+  B1  gain -0.059 CI [-0.148, +0.022]
+  B2  gain -0.049 CI [-0.129, +0.029]
+  M1  gain -0.017 CI [-0.088, +0.053]
+  M2  gain -0.046 CI [-0.136, +0.037]
+  VERDICT: NULL RESULT — the ladder is at/near the ceiling of this data
+  (ADOPT-AS-TIE-BREAK requires a within-tier ordering gain at the same CI standard —
+   evaluate only if a model's gain CI excludes zero while M3's does not.)
+Dataset written to /Users/wing/claude_playground/options-trading/backtests/study_output/dataset.csv
+```
+
