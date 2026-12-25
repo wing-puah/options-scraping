@@ -76,7 +76,7 @@ study. It adds to the [2026-10-13 plan](#plan-20261013) and replaces none of it.
 | Step | What | Waits on |
 |---|---|---|
 | S1 | DONE 2026-12-10 — backtest and proxy ran from 2026-10-26, the exports were refreshed and the cache was backed up. The watchdog fails only on 2026-12-09, whose compile had not yet run | one more pass after the 2026-12-09 analysis |
-| S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
+| S2 | DONE 2026-12-10 — `calendar_drift` prints `NULL` on both arms, forward `STILL-OPEN`; recorded and graded ([entry](archive/29-calendar-drift.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)) | nothing |
 | S3 | DONE 2026-12-10 — [the table](pre-registrations/README.md#open-forward-reads) holds 37 open reads; 14 rows need a ruling (item 26) | nothing |
 | S4 | DONE 2026-12-10 — both owed parts of `tier_contrast_forward` are built and reviewed, and suite looks are logged by hand ([item 25](#tier-contrast-forward)) | nothing |
 | S5 | DONE 2026-12-10 — [`operator_read`](pre-registrations/f4_deployment/operator_read.md) is registered forward-only and built; first run `STILL-OPEN` ([§2.5](#s2-5)) | forward dates |
@@ -657,7 +657,7 @@ Decisions owed. None of these is a study.
     | Rule on the DBC 2024-12-23 distribution in `multi_asset_trend` (gate GB passed it on a feed-implied jump; see the 2026-11-27 entry). The review confirms the distribution is real and worth 0.003 Sharpe at most; dropping DBC would make the study `UNDERPOWERED` | Ruling stands as built | Leaving the study `REFUSED` is the stricter choice |
 
     The rerun ran on 2026-12-10: `calendar_drift` prints `NULL` on both arms
-    ([entry](current.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)).
+    ([entry](archive/29-calendar-drift.md#2026-12-10--calendar_drift-neither-calendar-window-still-pays-on-spy)).
     Later forward runs use `python3 -m scripts.backtest_study run calendar_drift --refresh`.
     The runner passes `--` through, so the flag goes without it.
 
@@ -2257,6 +2257,112 @@ The fix is to watch every strike the substitution walk could pick, not only the 
 Minutes dates are entered only once released. `macro_event_study` refuses with `G0 REFUSAL`
 when the book outruns the last entry. On 2026-11-27 the Sep and Oct 2026 minutes (Oct 7,
 Nov 18) were added from the Fed's calendar pages. The next ones fall about 2026-12-30.
+
+The 2026-12-25 suite run met this refusal, as expected: the book now reaches 2026-12-22 and
+the December minutes are not out.
+
+<a id="s2-37"></a>
+### 2.37 The stale-cache watcher cannot read a one-digit hour — OPEN, filed 2026-12-26
+
+**The watcher that re-prices a finished row after its cache changes skips most rows.** Sheets
+hands back `created_datetime` as `2026-11-27 6:19:25`. `parse_created`
+(`scripts/backtest/shared/identity.py`) returns `None` for an hour without a leading zero, and
+`cache_changed_keys` then skips the row.
+
+| Export, 2026-12-26 | Rows | Unreadable `created_datetime` |
+|---|---|---|
+| `BacktestResults` | 1,337 | 228 |
+| `BacktestProxy` | 2,356 | 2,217 |
+
+Found on the 2026-12-25 suite run: `narrow_to_fit` GN3 failed on MSFT 11-03 and MU 11-11,
+whose leg files were rewritten after the rows were written. Neither row was flagged.
+
+- **The fix is small.** Parse the stamp with a format that accepts a one-digit hour.
+- **The fix has a cost, so it waits for the operator.** A re-priced finished row rewrites
+  `daily_price_csv`, and MFE and MAE scan the whole mark grid, past the data end. On MU 11-11
+  the rebuilt tail holds `0.0000` marks and would move MAE from -3,497.5 to -4,707.5.
+  Bounding MFE and MAE at the data end first is cleaner, and it changes stored columns across
+  the book.
+- A subagent replayed the results tab with the stamp read correctly: 13 more rows count as
+  changed and 9 would be replaced. None changes its exit or its P&L. The proxy tab was not
+  replayed.
+
+<a id="s2-38"></a>
+### 2.38 An open row is re-priced on today's nearest expiry — OPEN, filed 2026-12-26
+
+**A re-priced open row can be rebuilt on a different contract and then kept as stale.** When
+the play text names no expiry, the backtest takes the nearest cached one. `pin_stored_expiry`
+holds the stored expiry for finished rows only (`scripts/backtest/core.py`). For an open row a
+later fetch can change the answer.
+
+One row shows it, GLD 2026-08-11 (bull call spread, 400/420):
+
+| Build | Expiry | Exit | P&L | Data end |
+|---|---|---|---|---|
+| Stored row | 2027-01-15 | `cap_open` | -530.1 | 2026-10-20 |
+| Production re-price today | 2027-02-19 | `cap_open` | -425.1 | 2026-10-20 |
+| Stored legs, cache as it stands | 2027-01-15 | `stop_loss` | -776.6 | 2026-11-20 |
+
+The re-price saw the same data end and exit on the February contract, so it kept the old row.
+The stored row is stale: on its own legs it is a stop-loss, $246 worse.
+
+- **Fix: pin the stored expiry for open rows too,** then re-price. In a replay of the 198 open
+  rows since 2026-01-01, only this row is then replaced. Check `proxy.py` for the same gap.
+- **Do not use `--redo` on this date.** It does not pin, so it would store the February
+  contract.
+
+<a id="s2-39"></a>
+### 2.39 The daily loop stops re-pricing an open row after 45 days — OPEN, filed 2026-12-26
+
+**An open row can stay inside its path window for 120 days, and the loop looks back 45.**
+`scripts/daily_loop.sh` sets `START` to today minus 45 days and passes it to both writers. Only
+plays dated from `START` are candidates for a re-price. On 2026-12-26, 70 open results rows
+were older than the cutoff, and 34 of those were still inside their window.
+
+A second gap sits beside it. `--cache-only` skips the forward-stale check, so a leg whose file
+ends early is never refetched on a cache-only run. Two rows carry such a leg:
+
+| Row | Lagging leg | Its file ends | Other leg ends |
+|---|---|---|---|
+| AMZN 2026-08-19 | 285C | 2026-10-20 | 2026-12-24 |
+| AMD 2026-08-20 | 470C | 2026-09-22 | 2026-11-25 |
+
+- **On 2026-12-26 a cache-only re-price from 2026-01-01 was run by hand.** `hedge_structure`
+  R2 then passed. The count of rows it replaced:
+
+  | Tab | Rows checked | Replaced |
+  |---|---|---|
+  | `BacktestResults` | 216 | 7 |
+  | `BacktestProxy` | 90 | 4 |
+
+- **Still owed:** fetch the lagging legs of the two rows above, then re-price. A run from
+  2026-08-19 without `--cache-only` does it and queues about 115 contracts.
+- **The loop fix is the operator's:** a wider default `START`, or a separate pass over every
+  open row whatever its date.
+
+<a id="s2-40"></a>
+### 2.40 `narrow_to_fit` GN3 compares marks past the data end — OPEN, filed 2026-12-26
+
+**GN3 fails on rows whose entry, exit and P&L all reproduce.** It compares the whole
+`daily_price_csv` string. Past `path_data_end` a stored row carries its last mark forward, and
+a rebuild on a longer cache does not. MSFT 2026-11-03 and MU 2026-11-11 fail this way, from
+mark 17 and mark 11.
+
+The gate failed on the 2026-12-25 suite run and again after the re-price, on five rows:
+
+| Row | Cause | Filed |
+|---|---|---|
+| GLD 2026-08-11 | stale row, other expiry re-priced | [§2.38](#s2-38) |
+| AMZN 2026-08-19, AMD 2026-08-20 | one leg's file ends early | [§2.39](#s2-39) |
+| MSFT 2026-11-03, MU 2026-11-11 | marks differ only past the data end | this item |
+
+- **Proposed:** compare marks up to `path_data_end`, and also require the same
+  `path_data_end`, `path_status` and exit. Without the second clause GLD would pass, because
+  its first differing mark sits just past its stored end.
+- **This needs a ruling.** The registration says "daily marks" with no limit, so the change is
+  a dated `Resolved at build` note in
+  [`narrow_to_fit.md`](pre-registrations/f4_deployment/narrow_to_fit.md), not a silent edit.
+- Until then `narrow_to_fit` exits non-zero and its report is not promoted.
 
 ## 3. Standing rules — settled, do not re-open
 

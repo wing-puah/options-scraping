@@ -7,7 +7,7 @@ foot of this page.
 
 **Every volume carries a status line** directly under its title. It reads
 `_Status: historical (covers …). Conclusions stand as of <date>._`, or says the
-volume was cut without a review (volumes 22 to 28, 2026-12-22), or names
+volume was cut without a review (volumes 22 to 28, 2026-12-22; volume 29, 2026-12-26), or names
 what superseded it after a `Superseded / qualified by:` label, as a link to the
 document and section that changed plus a few words on what changed. Read the top
 of any volume for the shape. The line exists because an agent sometimes reaches
@@ -52,6 +52,7 @@ code they name is now under `scripts/backtest_study/`.
 | [`26-profit-factor-review-and-the-tail-studies.md`](26-profit-factor-review-and-the-tail-studies.md) | 2026-10-29 to 11-18 | Profit-factor review, `mechanical_baseline`, the tail and rebound studies, and `focus_list` |
 | [`27-trend-overlay-state-map-and-the-mechanical-rules.md`](27-trend-overlay-state-map-and-the-mechanical-rules.md) | 2026-11-21 to 11-28 | `trend_overlay`, `state_map`, the unsealed-date suite re-run, and the mechanical rules off the picks |
 | [`28-state-of-play-headlines-and-the-2026-09-20-block.md`](28-state-of-play-headlines-and-the-2026-09-20-block.md) | 2026-08-31 to 2026-11-28 (headlines) and 2026-09-20 (block) | The state-of-play headline list through 2026-11-28, and the 2026-09-20 block |
+| [`29-calendar-drift.md`](29-calendar-drift.md) | 2026-12-10 | `calendar_drift`: neither calendar window still pays on SPY |
 
 ## Section index
 
@@ -266,3 +267,4 @@ code they name is now under `scripts/backtest_study/`.
 | 2026-11-21 — signal_call_calendar: no edge after a bear or extreme-vol signal | [archive/27](27-trend-overlay-state-map-and-the-mechanical-rules.md) |
 | 2026-11-21 — state_map: no market state warned before a top | [archive/27](27-trend-overlay-state-map-and-the-mechanical-rules.md) |
 | 2026-11-21 — bear strategies in 2026: peek, ungraded, sealed dates | [archive/27](27-trend-overlay-state-map-and-the-mechanical-rules.md) |
+| 2026-12-10 — calendar_drift: neither calendar window still pays on SPY | [archive/29](29-calendar-drift.md) |
