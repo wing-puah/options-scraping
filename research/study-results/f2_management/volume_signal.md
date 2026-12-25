@@ -179,3 +179,19 @@ VERDICT (grammar pre-registered; operationalizations coded before first run)
 G4 note: no annualised return, Sharpe, or time-to-recover is printed anywhere above, by design.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:27:59 · git 79e087e (main, working tree clean) · exit 0 · 10.7s
+command     python -m scripts.backtest_study.f2_management.volume_signal
+excerpt     verdict
+
+```
+VERDICT (grammar pre-registered; operationalizations coded before first run)
+  components: H1a readable=True r_sep=-0.1300  exit_ok=False  amihud_collapse=False  mfe/mae mirrored=False
+  VERDICT: NULL — the volume column is CLOSED; the live pipeline never pays the version bump.
+G4 note: no annualised return, Sharpe, or time-to-recover is printed anywhere above, by design.
+```
+

@@ -196,3 +196,21 @@ VERDICT (PRIMARY dense episodes — grammar worded in the pre-registration)
   >>> NOISE — no arm exceeds ARM N's 95th percentile and ARM D's bands do not separate within their cells. Recorded; thread closed for these dates. <…
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:38:21 · git 79e087e (main, working tree clean) · exit 0 · 28.4s
+command     python -m scripts.backtest_study.f4_deployment.portfolio_delta
+excerpt     verdict
+
+```
+VERDICT (PRIMARY dense episodes — grammar worded in the pre-registration)
+  arms powered (G-INVENTORY): B ceiling 1.00, B ceiling 1.50, B ceiling 2.00, B ceiling inf, H* target 1.00, H* target 1.50, H* target 2.00
+  arms clearing the whole bar:  none
+  ARM D readable bands: [0.0,0.5), [0.5,1.0), [1.0,2.0), [2.0,inf)   shape: not monotone / not readable
+  census: long-only book: True   negative-delta picks 0 of 674   per-date net/equity range [+0.00, +2.50]
+  >>> NOISE — no arm exceeds ARM N's 95th percentile and ARM D's bands do not separate within their cells. Recorded; thread closed for these dates. <…
+```
+

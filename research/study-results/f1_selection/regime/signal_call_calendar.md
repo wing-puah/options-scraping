@@ -82,3 +82,22 @@ VERDICT: NOT BUILT — AWAITING SCRAPE
   It does not run beside another option-cache writer: one writer.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:14:18 · git 79e087e (main, working tree clean) · exit 0 · 7.6s
+command     python -m scripts.backtest_study.f1_selection.regime.signal_call_calendar
+excerpt     verdict
+
+```
+VERDICT
+  >>> signal_call_calendar K-BEAR (call calendar after S-BEAR, 1.03 strike, 30/60 DTE, 21 sessions or short expiry, 2022-02-01 to 2026-09-22): NULL <…
+  >>> signal_call_calendar K-EVOL (call calendar after S-EVOL, 1.03 strike, 30/60 DTE, 21 sessions or short expiry, 2022-02-01 to 2026-09-22): NULL <…
+  >>> signal_call_calendar PBO: 0.452 <<<  [second structure on one signal set; geometry set after Q4]
+  >>> signal_call_calendar FORWARD (onsets from 2026-11-21, current sell-off out): K-BEAR STILL-OPEN K-EVOL STILL-OPEN <<<  [second structure on one …
+  CALENDAR-PAYS files 'to be tested' in deployment-evidence.md, pending the forward read.
+  Nothing ships from this study (signal_call_calendar.md).
+```
+

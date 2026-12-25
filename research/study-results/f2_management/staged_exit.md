@@ -413,3 +413,56 @@ VERDICT SUMMARY — every cell in the frozen grid
   T     5  R <= -0.25   arm trail 0.50/0.50             26         26  UNDERPOWERED
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:25:46 · git 79e087e (main, working tree clean) · exit 0 · 131.0s
+command     python -m scripts.backtest_study.f2_management.staged_exit
+excerpt     verdict  (40 of 106 block lines; 66 not quoted)
+tally       UNDERPOWERED 36, NULL 2, CANDIDATE 1  (39 of 106 lines carried a token)
+
+```
+VERDICT SUMMARY — every cell in the frozen grid
+  arm   X  condition    action                    aff rows  aff dates  verdict
+  E     5  R >= +0.50   exit now                        81         62  -
+  E     5  R >= +0.25   exit now                       333        193  -
+  E     5  R <= -0.25   exit now                       441        238  -
+  E     5  R <= -0.50   exit now                       143        107  -
+  E     5  $ >= +250    exit now                       299        192  -
+  E     5  $ >= +500    exit now                       107         90  -
+  E     5  $ <= -250    exit now                       466        250  -
+  E     5  $ <= -500    exit now                       170        126  -
+  E    10  R >= +0.50   exit now                       108         95  -
+  E    10  R >= +0.25   exit now                       337        202  -
+  E    10  R <= -0.25   exit now                       501        263  -
+  E    10  R <= -0.50   exit now                       197        148  -
+  E    10  $ >= +250    exit now                       312        192  -
+  E    10  $ >= +500    exit now                       136        102  -
+  E    10  $ <= -250    exit now                       499        254  -
+  E    10  $ <= -500    exit now                       225        165  -
+  E    15  R >= +0.50   exit now                       113         93  -
+  E    15  R >= +0.25   exit now                       322        201  -
+  E    15  R <= -0.25   exit now                       474        252  -
+  E    15  R <= -0.50   exit now                       221        155  -
+  E    15  $ >= +250    exit now                       288        186  NULL
+  E    15  $ >= +500    exit now                       135        103  NULL
+  E    15  $ <= -250    exit now                       470        246  -
+  E    15  $ <= -500    exit now                       229        166  -
+  E    20  R >= +0.50   exit now                       102         84  -
+  E    20  R >= +0.25   exit now                       271        182  -
+  E    20  R <= -0.25   exit now                       420        240  -
+  E    20  R <= -0.50   exit now                       209        159  -
+  E    20  $ >= +250    exit now                       245        174  -
+  E    20  $ >= +500    exit now                       109         94  -
+  E    20  $ <= -250    exit now                       408        233  -
+  E    20  $ <= -500    exit now                       195        142  -
+  T     5  R >= +0.50   tighten stop to -0.40            9          7  UNDERPOWERED
+  T     5  R >= +0.50   arm trail 0.50/0.50             28         25  UNDERPOWERED
+  T     5  R >= +0.25   tighten stop to -0.40           91         77  -
+  T     5  R >= +0.25   arm trail 0.50/0.50             90         70  -
+  T     5  R <= -0.25   tighten stop to -0.40          398        224  -
+  T     5  R <= -0.25   arm trail 0.50/0.50             26         26  UNDERPOWERED
+```
+

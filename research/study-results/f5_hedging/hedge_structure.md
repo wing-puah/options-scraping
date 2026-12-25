@@ -246,3 +246,23 @@ VERDICT
   a candidate. Nothing here changes config/backtest.yml.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 02:11:05 · git 79e087e (main, working tree dirty) · exit 0 · 46.3s
+command     python -m scripts.backtest_study.f5_hedging.hedge_structure
+excerpt     verdict
+
+```
+VERDICT
+  H0 FILL           MET
+  H2 (primary)      NOT MET
+  H2 under hold     NOT MET   (sensitivity — may not change the verdict)
+  Ship ceiling per the pre-registration: an optional second hedge sleeve
+  in docs/deployment-rules.md §4, requiring H0 MET and H0b not flipping
+  the verdict and H2 MET and H3 deployable at f >= 0.25. Anything less is
+  a candidate. Nothing here changes config/backtest.yml.
+```
+

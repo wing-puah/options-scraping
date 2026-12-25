@@ -191,3 +191,23 @@ VERDICTS (worded in the pre-registration; nothing here is a ship)
   No annualised figure, Sharpe, or time-to-recover is printed above, by design.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:15:36 · git 79e087e (main, working tree clean) · exit 0 · 22.4s
+command     python -m scripts.backtest_study.f1_selection.signal.emission_timing
+excerpt     verdict
+
+```
+VERDICTS (worded in the pre-registration; nothing here is a ship)
+  ARM P: NULL (no persistence effect) — no cell separates repeats from firsts
+  ARM L: STALE-ENTRY-PENALTY (CANDIDATE, NOT A SHIP) — a lag reliably loses under the full
+      conjunction; proposes a candidate INTAKE rule (fill same session), queued for an
+      independent-window confirmation
+  Worst-decile reads are FORBIDDEN as criteria by the registration (the 2026-08-13
+  nine-date decile wall) and are not computed anywhere in this study.
+  No annualised figure, Sharpe, or time-to-recover is printed above, by design.
+```
+

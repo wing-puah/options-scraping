@@ -341,3 +341,33 @@ CAPITAL LADDER — operator note, printed because the verdict is NOT FEASIBLE
   smallest capital passing A1 AND A2 AND A3 (disclosed addition): none of the three
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:33:14 · git 79e087e (main, working tree clean) · exit 0 · 16.8s
+command     python -m scripts.backtest_study.f4_deployment.account_sim --compounding
+excerpt     verdict
+
+```
+CAPITAL LADDER — operator note, printed because the verdict is NOT FEASIBLE
+  Same anti-tuning rule: this is the smallest capital in {$25k, $35k, $50k} at
+  which A1 AND A2 pass, not a recommendation to trade any of them. A rung whose
+  dollar stop does not divide the frozen $1,000 harness stop evenly (e.g. $700
+  on a $35k rung at 2%) is rounded UP to a TIGHTER stop, the conservative
+  direction, and the affected position count is printed.
+  The maxDD and A3 columns and the A3 summary line below are DISCLOSED
+  ADDITIONS (2026-09-20), not part of the registered operator note: the
+  registration names A1 AND A2 only, and a verdict can be NOT FEASIBLE on A3
+  alone. No threshold moved — A3 here is `a3_no_blowup`, the clause
+  `evaluate()` scores, measured against the RUNG's capital. Read a rung that
+  passes A1 AND A2 while failing A3 as an account size that keeps the edge and
+  still breaches the drawdown bar, never as a feasible one.
+  $ 25,000  n= 398  $       241  meanR +0.067 CI-lo -0.025  attrition  -58%  maxDD 151.7%  A1 no   A2 no   A3 no   [273 inexact-stop positions]
+  $ 35,000  n= 427  $    -4,324  meanR +0.060 CI-lo -0.031  attrition   37%  maxDD 116.9%  A1 no   A2 no   A3 no   [219 inexact-stop positions]
+  $ 50,000  n= 461  $   -11,535  meanR +0.040 CI-lo -0.051  attrition   49%  maxDD 118.1%  A1 no   A2 no   A3 no   [6 inexact-stop positions]
+  smallest capital passing A1 AND A2: none of the three
+  smallest capital passing A1 AND A2 AND A3 (disclosed addition): none of the three
+```
+

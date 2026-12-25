@@ -134,3 +134,23 @@ VERDICT
   trades -> backtests/study_output/selloff_put_diagonal-trades.csv
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:13:55 · git 79e087e (main, working tree clean) · exit 0 · 20.9s
+command     python -m scripts.backtest_study.f1_selection.regime.selloff_put_diagonal
+excerpt     verdict
+
+```
+VERDICT
+  ARM K vs zero          PAYS (PROVISIONAL)
+  ARM K vs ARM C         NULL (PROVISIONAL)
+  put contribution       NULL (PROVISIONAL)
+  STUDY                  NO-EDGE (PROVISIONAL)
+  FORWARD                STILL-OPEN  (1 forward triggers, 0 closed and priced; confirmation needs 3)
+  Nothing ships from this study.
+  trades -> backtests/study_output/selloff_put_diagonal-trades.csv
+```
+

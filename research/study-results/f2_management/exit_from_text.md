@@ -365,3 +365,56 @@ VERDICT SUMMARY — every cell, every arm, regardless of outcome
   E1  CROSS  bull_call_spread|RB_EVOL              buf1%/ne_strike   UNDERPOWERED
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:23:25 · git 79e087e (main, working tree clean) · exit 0 · 92.4s
+command     python -m scripts.backtest_study.f2_management.exit_from_text
+excerpt     verdict  (40 of 374 block lines; 334 not quoted)
+tally       UNDERPOWERED 302, NULL 42, CONTRARY 12, CANDIDATE 1  (357 of 374 lines carried a token)
+
+```
+VERDICT SUMMARY — every cell, every arm, regardless of outcome
+  arm family cell                                  grid              verdict
+  E1  ALL    ALL                                   buf0%/breakeven   UNDERPOWERED
+  E1  ALL    ALL                                   buf0%/eq_strike   NOT A CRITERION (pooled): NULL
+  E1  ALL    ALL                                   buf0%/ne_strike   NOT A CRITERION (pooled): CONTRARY
+  E1  ALL    ALL                                   buf1%/breakeven   UNDERPOWERED
+  E1  ALL    ALL                                   buf1%/eq_strike   NOT A CRITERION (pooled): NULL
+  E1  ALL    ALL                                   buf1%/ne_strike   NOT A CRITERION (pooled): NULL
+  E1  ALL    ALL                                   buf2%/breakeven   UNDERPOWERED
+  E1  ALL    ALL                                   buf2%/eq_strike   NOT A CRITERION (pooled): CONTRARY
+  E1  ALL    ALL                                   buf2%/ne_strike   NOT A CRITERION (pooled): NULL
+  E1  CROSS  bear_put_spread|BEAR_HE               buf0%/ne_strike   NULL
+  E1  CROSS  bear_put_spread|BEAR_HE               buf1%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|BEAR_HE               buf2%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|LVOL                  buf0%/eq_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|LVOL                  buf0%/ne_strike   NULL
+  E1  CROSS  bear_put_spread|LVOL                  buf1%/eq_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|LVOL                  buf1%/ne_strike   NULL
+  E1  CROSS  bear_put_spread|LVOL                  buf2%/eq_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|LVOL                  buf2%/ne_strike   NULL
+  E1  CROSS  bear_put_spread|PROD                  buf0%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|PROD                  buf1%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|PROD                  buf2%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|RB_EVOL               buf0%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|RB_EVOL               buf1%/ne_strike   UNDERPOWERED
+  E1  CROSS  bear_put_spread|RB_EVOL               buf2%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|BEAR_HE              buf0%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|BEAR_HE              buf1%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|BEAR_HE              buf2%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|LVOL                 buf0%/eq_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|LVOL                 buf0%/ne_strike   NULL
+  E1  CROSS  bull_call_spread|LVOL                 buf1%/eq_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|LVOL                 buf1%/ne_strike   NULL
+  E1  CROSS  bull_call_spread|LVOL                 buf2%/eq_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|LVOL                 buf2%/ne_strike   NULL
+  E1  CROSS  bull_call_spread|PROD                 buf0%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|PROD                 buf1%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|PROD                 buf2%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|RB_EVOL              buf0%/ne_strike   UNDERPOWERED
+  E1  CROSS  bull_call_spread|RB_EVOL              buf1%/ne_strike   UNDERPOWERED
+```
+

@@ -82,3 +82,19 @@ VERDICT-SECONDARY (secondary: ungraded C4 dropped from the verdict): Tier A VANI
 SWEEP: graded (G4 PASS)
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:22:30 · git 79e087e (main, working tree clean) · exit 0 · 17.4s
+command     python -m scripts.backtest_study.f2_management.cost_sensitivity
+excerpt     verdict
+
+```
+VERDICTS — one per tier, graded on ARM X
+VERDICT (headline: ungraded C4 counts as not holding): Tier A VANISHES · Tier B VANISHES
+VERDICT-SECONDARY (secondary: ungraded C4 dropped from the verdict): Tier A VANISHES · Tier B VANISHES
+SWEEP: graded (G4 PASS)
+```
+

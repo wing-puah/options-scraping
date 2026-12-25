@@ -91,3 +91,18 @@ VERDICT: NOT BUILT — AWAITING SCRAPE
   It does not run while mechanical_benchmark's ARM U loop runs: one writer.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 5c68114 — recorded 2026-12-26
+<!-- key era=v4 sha=5c68114 inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 00:30:27 · git 5c68114 (main, working tree clean) · exit 0 · 902.3s
+command     python -m scripts.backtest_study.f1_selection.benchmark.mechanical_baseline
+excerpt     verdict
+
+```
+VERDICT: NOT BUILT — AWAITING SCRAPE
+  ARM X NULL  ·  ARM H NEGATIVE-ALPHA  ·  ARM RND NOT BUILT — AWAITING SCRAPE (not in the study token)  ·  ARM BK NOT BUILT — AWAITING SCRAPE
+  BOOK-BETTER takes precedence. Nothing ships from the retrospective.
+```
+

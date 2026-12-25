@@ -168,3 +168,18 @@ VERDICT (pre-registered rules, pre-registrations/f1_selection/bear/bear_arm.md)
   B2 EXIT FIX: see the per-side criteria lines above
 ```
 
+
+## era v4 · inputs 2f409ba · sha 78dbb6d — recorded 2026-12-26
+<!-- key era=v4 sha=78dbb6d inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 00:28:45 · git 78dbb6d (main, working tree dirty) · exit 0 · 51.1s
+command     python -m scripts.backtest_study.f1_selection.bear.bear_arm
+excerpt     verdict
+
+```
+VERDICT (pre-registered rules, pre-registrations/f1_selection/bear/bear_arm.md)
+  B1 KEEP-CONDITIONED: NOT met — 0 subset(s) passed all criteria
+  B2 EXIT FIX: see the per-side criteria lines above
+```
+

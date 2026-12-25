@@ -223,3 +223,23 @@ excerpt     tail
   ARM R population note: 1859 of 2199 book rows carry a day-0 move; the rest are counted in the coverage table above.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:25:33 · git 79e087e (main, working tree clean) · exit 0 · 10.7s
+command     python -m scripts.backtest_study.f2_management.next_day_move
+excerpt     tail
+
+```
+  inside apply_day0_cut, not by pre-filtering the row list. Pre-filtering would
+  make this vacuous — the rule could not touch a row it was never handed. Here
+  it could, and must not.
+  cut when wrong sign                         bear rows changed  387   non-bear changed    0   OK
+  cut when worse than -0.5 sigma              bear rows changed  147   non-bear changed    0   OK
+  cut when inside the flat band (+0.5 sigma)  bear rows changed  590   non-bear changed    0   OK
+  0 in the non-bear column is the only acceptable number.
+  ARM R population note: 1862 of 2203 book rows carry a day-0 move; the rest are counted in the coverage table above.
+```
+

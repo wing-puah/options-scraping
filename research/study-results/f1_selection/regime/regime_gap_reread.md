@@ -223,3 +223,23 @@ excerpt     tail
     iv_spread vs mae_pct | bear_put_spread, pooled          n=  823  rho= 0.0010  p= 0.9766
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:13:48 · git 79e087e (main, working tree clean) · exit 0 · 1.3s
+command     python -m scripts.backtest_study.f1_selection.regime.regime_gap_reread
+excerpt     tail
+
+```
+    |delta| vs mfe_pct | side=debit                         n= 1838  rho= 0.0421  p= 0.0712
+    |delta| vs mae_pct | side=debit                         n= 1838  rho=-0.0690  p= 0.0031
+5c. real-priced bull_put iv_skew vs realized — all rows
+    iv_skew vs realized_pnl_pct | real-priced bull_put_spread, all n=  282  rho= 0.1541  p= 0.0095
+5c. real-priced bull_put iv_skew vs realized — post-13c
+    iv_skew vs realized_pnl_pct | real-priced bull_put_spread, post-13c n=  282  rho= 0.1541  p= 0.0095
+5d. bear_put_spread x iv_spread vs mae_pct — pooled (continuity check of Tier-C rule)
+    iv_spread vs mae_pct | bear_put_spread, pooled          n=  823  rho= 0.0009  p= 0.9798
+```
+

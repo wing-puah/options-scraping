@@ -94,3 +94,21 @@ VERDICT
   Nothing ships from this study. An ADAPTS lets the operator consider a deployment-rules change.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:13:03 · git 79e087e (main, working tree clean) · exit 0 · 2.3s
+command     python -m scripts.backtest_study.f1_selection.regime.adaptive_ladder
+excerpt     verdict
+
+```
+VERDICT
+  >>> adaptive_ladder WALK-FORWARD (in-sample dates, v4, adapter - M0): NULL <<<
+  oracle (hindsight): M5; switches 1; PBO 0.763
+  >>> adaptive_ladder FORWARD (adapter - M0): HURTS <<<
+  The forward verdict of record is the first run printing a token other than STILL-OPEN.
+  Nothing ships from this study. An ADAPTS lets the operator consider a deployment-rules change.
+```
+

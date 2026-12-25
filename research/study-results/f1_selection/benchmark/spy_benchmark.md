@@ -110,3 +110,22 @@ VERDICT: NOT BUILT — AWAITING SCRAPE
     3. re-run this study; a fetch can expose nearer strikes, so steps 1-3 repeat until nothing awaits
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:12:04 · git 79e087e (main, working tree clean) · exit 0 · 14.1s
+command     python -m scripts.backtest_study.f1_selection.benchmark.spy_benchmark
+excerpt     verdict
+
+```
+VERDICT: NOT BUILT — AWAITING SCRAPE
+  The census is the recorded result. No outcome was computed: no SPY
+  wrap was priced or replayed.
+  Operator-run steps, in order (none runs from here):
+    1. python3 scripts/collector/study_legs/f1_selection/fetch_mechanical_legs.py --arms SPY --no-v3 --dry-run   (approve the count, then --limit N)
+    2. python3 scripts/backup_research_caches.py push
+    3. re-run this study; a fetch can expose nearer strikes, so steps 1-3 repeat until nothing awaits
+```
+

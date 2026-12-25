@@ -117,3 +117,25 @@ VERDICT
   Nothing ships from this study (state_map.md).
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:14:28 · git 79e087e (main, working tree clean) · exit 0 · 7.4s
+command     python -m scripts.backtest_study.f1_selection.regime.state_map
+excerpt     verdict
+
+```
+VERDICT
+  >>> state_map Q2 READ (state variables before E-DD8 onsets, 10-session lead, test 2016-01-01 to 2026-09-22): COINCIDENT <<<
+  >>> state_map Q2 CANDIDATES (Holm m=9): C1 COINCIDENT C2 COINCIDENT C3 COINCIDENT C4 COINCIDENT C5 NO-FORECAST C6 NO-FORECAST C7 NO-FORECAST C8 NO-…
+  >>> state_map Q3 READ (B10: SPY 10 sessions after a mech BEAR onset vs other days, test 2016-01-01 to 2026-09-22): NULL <<<
+  >>> state_map Q3 CELLS (Holm m=6): B5 NULL B10 NULL B21 NULL V5 NULL V10 NULL V21 NULL <<<
+  >>> state_map PBO: Q2 0.395 Q3 0.603 <<<
+  >>> state_map Q4 (SPY put spread on Q3 signals, 2022 on): DESCRIPTIVE <<<
+  >>> state_map FORWARD (episodes and onsets after 2026-11-20): Q2 STILL-OPEN Q3 STILL-OPEN <<<
+  LEADS needs the lead lift's CI above 0, a Holm p below 0.05, a positive discovery lift and PBO <= 0.50.
+  Nothing ships from this study (state_map.md).
+```
+

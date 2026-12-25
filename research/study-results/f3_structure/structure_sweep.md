@@ -73,3 +73,26 @@ VERDICT
   Nothing ships whatever this prints; a CANDIDATE earns a forward registration.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:31:46 · git 79e087e (main, working tree clean) · exit 0 · 60.9s
+command     python -m scripts.backtest_study.f3_structure.structure_sweep
+excerpt     verdict
+
+```
+VERDICT
+  ARM F flipped                S1 n=271/81d  dR +0.104 [-0.010, +0.220]  Holm p 0.532  S2 n=295  -> NULL
+  ARM T type swap              S1 n= 34/28d  dR -0.076 [-0.459, +0.388]  Holm p 1.000  S2 n=270  -> NULL
+  ARM C short iron condor      S1 n= 27/23d  dR +0.052 [-0.653, +0.465]  Holm p 1.000  S2 n=249  -> NULL
+  ARM B short iron butterfly   S1 n= 53/36d  dR +0.768 [-0.109, +1.787]  Holm p 0.557  S2 n=298  -> NULL
+  ARM D long straddle          S1 n= 84/45d  dR +0.002 [-0.174, +0.177]  Holm p 1.000  S2 n=288  -> NULL
+  ARM G long strangle          S1 n= 63/37d  dR +0.028 [-0.215, +0.285]  Holm p 1.000  S2 n=303  -> NULL
+  ARM K long ATM call calendar S1 n= 46/32d  dR -0.077 [-0.398, +0.205]  Holm p 1.000  S2 n=284  -> NULL
+  PBO 0.204 (threshold < 0.5)   Holm family 7 arm(s), alpha 0.05
+>>> structure_sweep WIDE-NET-NULL <<<
+  Nothing ships whatever this prints; a CANDIDATE earns a forward registration.
+```
+

@@ -129,3 +129,24 @@ VERDICT
   Nothing ships from this study.
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:12:34 · git 79e087e (main, working tree clean) · exit 0 · 23.0s
+command     python -m scripts.backtest_study.f1_selection.benchmark.ticker_pattern
+excerpt     verdict
+
+```
+VERDICT
+>>> ticker_pattern P1 (omnibus, ten names, v4): TICKER-EFFECT <<<
+>>> ticker_pattern P2 (per-name, Holm m=10, split-half): none flagged <<<
+>>> ticker_pattern PBO (CSCV, pick-the-best-name): 0.328 <<<
+  P1 p = 0.0411 (T 0.862); selection fragile
+  gates: GP0 10/10 names at the floor (bar 8) pass; GP1 share 0.848 pass; GP2 power 0.945 pass
+  PBO reading: 0.25-0.50: selection fragile
+  step 3: file one 'to be tested' line in research/deployment-evidence.md; step 3 stops
+  Nothing ships from this study.
+```
+

@@ -238,3 +238,21 @@ excerpt     matched
   P2 correlation with deployed sleeve: -0.113 over 91 shared dates   -> MET
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 02:06:05 · git 79e087e (main, working tree dirty) · exit 0 · 298.3s
+command     python -m scripts.backtest_study.f3_structure.bear_rewrap
+excerpt     matched
+
+```
+  P1 worst-decile: n= 51  meanR +0.082  CI [-0.152, +0.339]  $+5,158   -> not met
+  P2 correlation with deployed sleeve: -0.216 over 208 shared dates   -> MET
+  P1 worst-decile: n= 36  meanR +0.025  CI [-0.232, +0.306]  $-1,847   -> not met
+  P2 correlation with deployed sleeve: -0.089 over 181 shared dates   -> MET
+  P1 worst-decile: n=  6  meanR -0.024  CI [-0.299, +0.595]  $-743   -> not met
+  P2 correlation with deployed sleeve: -0.113 over 91 shared dates   -> MET
+```
+

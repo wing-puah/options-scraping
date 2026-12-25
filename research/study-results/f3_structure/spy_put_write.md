@@ -71,3 +71,23 @@ VERDICT: NULL
   Nothing ships from the retrospective.
 ```
 
+
+## era none · inputs 7808e86 · sha 79e087e — recorded 2026-12-26
+<!-- key era=none sha=79e087e inputs=7808e86 -->
+
+population  8,471 spy_base_rate_daily · 899 spy_vix_daily_full · 484 backtest · 91,713 _unlisted  (inputs dated 2026-10-09 23:05 … 2026-12-26 00:20)
+run         2026-12-26 01:31:17 · git 79e087e (main, working tree clean) · exit 0 · 25.8s
+command     python -m scripts.backtest_study.f3_structure.spy_put_write
+excerpt     verdict
+
+```
+VERDICT: NULL
+  window   signal weeks 2022-01-31 -> 2026-11-23; era none (option cache only)
+  >>> spy_put_write PRIMARY (at spot   w10% hold): NULL <<<  (first failed criterion C1 (ARM Z); ARM H NO-ALPHA)
+  ARM Z NULL: cycle-mean R +0.019 CI95 [-0.070, +0.094] on 232 trades, 55 cycles
+  ARM H NO-ALPHA: alpha/month -0.03410 CI95 [-0.06864, +0.00043], beta +4.4910 CI95 [+3.7564, +5.4183], 54 months
+  C4 PBO 0.817  ·  C0a PASS  ·  FORWARD STILL-OPEN
+  Descriptive cells (no verdict): [at spot   w 5% hold: Z NULL H NEGATIVE-ALPHA]  [at spot   w 5% target: Z NULL H NO-ALPHA]  [at spot   w10% target:…
+  Nothing ships from the retrospective.
+```
+

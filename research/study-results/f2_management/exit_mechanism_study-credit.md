@@ -162,3 +162,23 @@ excerpt     tail
          +2062  2025-03-06 TSLA  short_put          dollar_stop($-2362 d2) → underlying_stop($-300 d1)
 ```
 
+
+## era v4 · inputs 2f409ba · sha 79e087e — recorded 2026-12-26
+<!-- key era=v4 sha=79e087e inputs=2f409ba -->
+
+population  1,337 results · 2,356 proxy · 4,038 analysis · 899 spy_vix_daily_full · 722 BaselineDaily  (inputs dated 2026-12-25 07:17 … 2026-12-26 00:25)
+run         2026-12-26 01:25:21 · git 79e087e (main, working tree clean) · exit 0 · 0.8s
+command     python -m scripts.backtest_study.f2_management.exit_mechanism_study --side credit
+excerpt     tail
+
+```
+    per-month Δ vs prod: 2024-02:+328  2024-03:-2177  2024-04:-6694  2024-06:-378  2024-07:-2666  2024-08:-1017  2024-09:+594  2024-10:+555  2024-11:…
+    biggest movers (144 rows changed):
+         -9560  2025-08-01 UNH   short_put          expired($+9485 d35) → underlying_stop($-75 d1)
+         -7390  2024-04-15 TSLA  short_put          profit_target($+7390 d59) → underlying_stop($+0 d1)
+         -1888  2026-07-08 SMH   iron_condor        profit_target($+1432 d53) → underlying_stop($-455 d15)
+         +1221  2026-07-13 META  bull_put_spread    dollar_stop($-1722 d13) → underlying_stop($-500 d8)
+         +1345  2026-10-12 META  bull_put_spread    dollar_stop($-2053 d8) → underlying_stop($-707 d5)
+         +2062  2025-03-06 TSLA  short_put          dollar_stop($-2362 d2) → underlying_stop($-300 d1)
+```
+
